@@ -132,6 +132,68 @@ namespace WhoisFreaks.Api
         /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
         /// <returns>ApiResponse of ReverseWhoisResponse</returns>
         ApiResponse<ReverseWhoisResponse> WhoisReverseWithHttpInfo(string? keyword = default(string?), int? page = default(int?), string? format = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?));
+        /// <summary>
+        /// Count reverse WHOIS matches
+        /// </summary>
+        /// <remarks>
+        /// Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ReverseWhoisCountResponse</returns>
+        ReverseWhoisCountResponse WhoisReverseCount(string? keyword = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), string? includes = default(string?), string? format = default(string?));
+
+        /// <summary>
+        /// Count reverse WHOIS matches
+        /// </summary>
+        /// <remarks>
+        /// Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of ReverseWhoisCountResponse</returns>
+        ApiResponse<ReverseWhoisCountResponse> WhoisReverseCountWithHttpInfo(string? keyword = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), string? includes = default(string?), string? format = default(string?));
+        /// <summary>
+        /// Reverse WHOIS lookup by email (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="email">Email address to search for, matched exactly or with * as a wildcard.</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="pageToken">nextPageToken from the previous response. Leave out for the first page. (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ReverseWhoisV3Response</returns>
+        ReverseWhoisV3Response WhoisReverseV3(string email, string? includes = default(string?), string? pageToken = default(string?), string? format = default(string?));
+
+        /// <summary>
+        /// Reverse WHOIS lookup by email (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="email">Email address to search for, matched exactly or with * as a wildcard.</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="pageToken">nextPageToken from the previous response. Leave out for the first page. (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of ReverseWhoisV3Response</returns>
+        ApiResponse<ReverseWhoisV3Response> WhoisReverseV3WithHttpInfo(string email, string? includes = default(string?), string? pageToken = default(string?), string? format = default(string?));
         #endregion Synchronous Operations
     }
 
@@ -253,6 +315,72 @@ namespace WhoisFreaks.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ReverseWhoisResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<ReverseWhoisResponse>> WhoisReverseWithHttpInfoAsync(string? keyword = default(string?), int? page = default(int?), string? format = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Count reverse WHOIS matches
+        /// </summary>
+        /// <remarks>
+        /// Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReverseWhoisCountResponse</returns>
+        System.Threading.Tasks.Task<ReverseWhoisCountResponse> WhoisReverseCountAsync(string? keyword = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), string? includes = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Count reverse WHOIS matches
+        /// </summary>
+        /// <remarks>
+        /// Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReverseWhoisCountResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ReverseWhoisCountResponse>> WhoisReverseCountWithHttpInfoAsync(string? keyword = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), string? includes = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Reverse WHOIS lookup by email (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="email">Email address to search for, matched exactly or with * as a wildcard.</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="pageToken">nextPageToken from the previous response. Leave out for the first page. (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReverseWhoisV3Response</returns>
+        System.Threading.Tasks.Task<ReverseWhoisV3Response> WhoisReverseV3Async(string email, string? includes = default(string?), string? pageToken = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Reverse WHOIS lookup by email (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="email">Email address to search for, matched exactly or with * as a wildcard.</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="pageToken">nextPageToken from the previous response. Leave out for the first page. (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReverseWhoisV3Response)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ReverseWhoisV3Response>> WhoisReverseV3WithHttpInfoAsync(string email, string? includes = default(string?), string? pageToken = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -1096,6 +1224,382 @@ namespace WhoisFreaks.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("WhoisReverse", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Count reverse WHOIS matches Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ReverseWhoisCountResponse</returns>
+        public ReverseWhoisCountResponse WhoisReverseCount(string? keyword = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), string? includes = default(string?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<ReverseWhoisCountResponse> localVarResponse = WhoisReverseCountWithHttpInfo(keyword, email, owner, company, mode, exact, includes, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Count reverse WHOIS matches Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of ReverseWhoisCountResponse</returns>
+        public WhoisFreaks.Client.ApiResponse<ReverseWhoisCountResponse> WhoisReverseCountWithHttpInfo(string? keyword = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), string? includes = default(string?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (keyword != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "keyword", keyword));
+            }
+            if (email != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "email", email));
+            }
+            if (owner != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "owner", owner));
+            }
+            if (company != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "company", company));
+            }
+            if (mode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "mode", mode));
+            }
+            if (exact != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "exact", exact));
+            }
+            if (includes != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "includes", includes));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.0/whois/reverse/count";
+
+            var localVarResponse = this.Client.Get<ReverseWhoisCountResponse>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WhoisReverseCount", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Count reverse WHOIS matches Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReverseWhoisCountResponse</returns>
+        public async System.Threading.Tasks.Task<ReverseWhoisCountResponse> WhoisReverseCountAsync(string? keyword = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), string? includes = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<ReverseWhoisCountResponse> localVarResponse = await WhoisReverseCountWithHttpInfoAsync(keyword, email, owner, company, mode, exact, includes, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Count reverse WHOIS matches Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReverseWhoisCountResponse)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<ReverseWhoisCountResponse>> WhoisReverseCountWithHttpInfoAsync(string? keyword = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), string? includes = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (keyword != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "keyword", keyword));
+            }
+            if (email != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "email", email));
+            }
+            if (owner != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "owner", owner));
+            }
+            if (company != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "company", company));
+            }
+            if (mode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "mode", mode));
+            }
+            if (exact != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "exact", exact));
+            }
+            if (includes != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "includes", includes));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.0/whois/reverse/count";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ReverseWhoisCountResponse>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WhoisReverseCount", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Reverse WHOIS lookup by email (v3.0) Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="email">Email address to search for, matched exactly or with * as a wildcard.</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="pageToken">nextPageToken from the previous response. Leave out for the first page. (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ReverseWhoisV3Response</returns>
+        public ReverseWhoisV3Response WhoisReverseV3(string email, string? includes = default(string?), string? pageToken = default(string?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<ReverseWhoisV3Response> localVarResponse = WhoisReverseV3WithHttpInfo(email, includes, pageToken, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reverse WHOIS lookup by email (v3.0) Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="email">Email address to search for, matched exactly or with * as a wildcard.</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="pageToken">nextPageToken from the previous response. Leave out for the first page. (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of ReverseWhoisV3Response</returns>
+        public WhoisFreaks.Client.ApiResponse<ReverseWhoisV3Response> WhoisReverseV3WithHttpInfo(string email, string? includes = default(string?), string? pageToken = default(string?), string? format = default(string?))
+        {
+            // verify the required parameter 'email' is set
+            if (email == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'email' when calling WHOISApi->WhoisReverseV3");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "email", email));
+            if (includes != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "includes", includes));
+            }
+            if (pageToken != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pageToken", pageToken));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v3.0/whois/reverse";
+
+            var localVarResponse = this.Client.Get<ReverseWhoisV3Response>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WhoisReverseV3", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Reverse WHOIS lookup by email (v3.0) Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="email">Email address to search for, matched exactly or with * as a wildcard.</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="pageToken">nextPageToken from the previous response. Leave out for the first page. (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReverseWhoisV3Response</returns>
+        public async System.Threading.Tasks.Task<ReverseWhoisV3Response> WhoisReverseV3Async(string email, string? includes = default(string?), string? pageToken = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<ReverseWhoisV3Response> localVarResponse = await WhoisReverseV3WithHttpInfoAsync(email, includes, pageToken, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reverse WHOIS lookup by email (v3.0) Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="email">Email address to search for, matched exactly or with * as a wildcard.</param>
+        /// <param name="includes">Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to &quot;registrant&quot;)</param>
+        /// <param name="pageToken">nextPageToken from the previous response. Leave out for the first page. (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReverseWhoisV3Response)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<ReverseWhoisV3Response>> WhoisReverseV3WithHttpInfoAsync(string email, string? includes = default(string?), string? pageToken = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'email' is set
+            if (email == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'email' when calling WHOISApi->WhoisReverseV3");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "email", email));
+            if (includes != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "includes", includes));
+            }
+            if (pageToken != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pageToken", pageToken));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v3.0/whois/reverse";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ReverseWhoisV3Response>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WhoisReverseV3", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

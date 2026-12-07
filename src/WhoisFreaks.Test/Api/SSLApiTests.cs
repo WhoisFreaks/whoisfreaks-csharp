@@ -68,5 +68,20 @@ namespace WhoisFreaks.Test.Api
             //var response = instance.SslLookup(domainName, chain, sslRaw, format);
             //Assert.IsType<SslResponse>(response);
         }
+
+        /// <summary>
+        /// Test SslLookupV2
+        /// </summary>
+        [Fact]
+        public void SslLookupV2Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string domainName = null;
+            //bool? chain = null;
+            //bool? sslRaw = null;
+            //string? format = null;
+            //var response = instance.SslLookupV2(domainName, chain, sslRaw, format);
+            //Assert.IsType<SslResponseV2>(response);
+        }
     }
 }

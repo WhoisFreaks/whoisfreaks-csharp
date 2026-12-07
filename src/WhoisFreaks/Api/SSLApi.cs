@@ -55,6 +55,33 @@ namespace WhoisFreaks.Api
         /// <param name="format"> (optional, default to json)</param>
         /// <returns>ApiResponse of SslResponse</returns>
         ApiResponse<SslResponse> SslLookupWithHttpInfo(string domainName, bool? chain = default(bool?), bool? sslRaw = default(bool?), string? format = default(string?));
+        /// <summary>
+        /// SSL certificate lookup (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to fetch the certificates for</param>
+        /// <param name="chain">Set true to include the full certificate chain, up to the root. (optional, default to false)</param>
+        /// <param name="sslRaw">Set true to include the raw PEM text of the certificates. (optional, default to false)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>SslResponseV2</returns>
+        SslResponseV2 SslLookupV2(string domainName, bool? chain = default(bool?), bool? sslRaw = default(bool?), string? format = default(string?));
+
+        /// <summary>
+        /// SSL certificate lookup (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to fetch the certificates for</param>
+        /// <param name="chain">Set true to include the full certificate chain, up to the root. (optional, default to false)</param>
+        /// <param name="sslRaw">Set true to include the raw PEM text of the certificates. (optional, default to false)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of SslResponseV2</returns>
+        ApiResponse<SslResponseV2> SslLookupV2WithHttpInfo(string domainName, bool? chain = default(bool?), bool? sslRaw = default(bool?), string? format = default(string?));
         #endregion Synchronous Operations
     }
 
@@ -93,6 +120,35 @@ namespace WhoisFreaks.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SslResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<SslResponse>> SslLookupWithHttpInfoAsync(string domainName, bool? chain = default(bool?), bool? sslRaw = default(bool?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// SSL certificate lookup (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to fetch the certificates for</param>
+        /// <param name="chain">Set true to include the full certificate chain, up to the root. (optional, default to false)</param>
+        /// <param name="sslRaw">Set true to include the raw PEM text of the certificates. (optional, default to false)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SslResponseV2</returns>
+        System.Threading.Tasks.Task<SslResponseV2> SslLookupV2Async(string domainName, bool? chain = default(bool?), bool? sslRaw = default(bool?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// SSL certificate lookup (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to fetch the certificates for</param>
+        /// <param name="chain">Set true to include the full certificate chain, up to the root. (optional, default to false)</param>
+        /// <param name="sslRaw">Set true to include the raw PEM text of the certificates. (optional, default to false)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SslResponseV2)</returns>
+        System.Threading.Tasks.Task<ApiResponse<SslResponseV2>> SslLookupV2WithHttpInfoAsync(string domainName, bool? chain = default(bool?), bool? sslRaw = default(bool?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -465,6 +521,171 @@ namespace WhoisFreaks.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SslLookup", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// SSL certificate lookup (v2.0) Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to fetch the certificates for</param>
+        /// <param name="chain">Set true to include the full certificate chain, up to the root. (optional, default to false)</param>
+        /// <param name="sslRaw">Set true to include the raw PEM text of the certificates. (optional, default to false)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>SslResponseV2</returns>
+        public SslResponseV2 SslLookupV2(string domainName, bool? chain = default(bool?), bool? sslRaw = default(bool?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<SslResponseV2> localVarResponse = SslLookupV2WithHttpInfo(domainName, chain, sslRaw, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// SSL certificate lookup (v2.0) Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to fetch the certificates for</param>
+        /// <param name="chain">Set true to include the full certificate chain, up to the root. (optional, default to false)</param>
+        /// <param name="sslRaw">Set true to include the raw PEM text of the certificates. (optional, default to false)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of SslResponseV2</returns>
+        public WhoisFreaks.Client.ApiResponse<SslResponseV2> SslLookupV2WithHttpInfo(string domainName, bool? chain = default(bool?), bool? sslRaw = default(bool?), string? format = default(string?))
+        {
+            // verify the required parameter 'domainName' is set
+            if (domainName == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'domainName' when calling SSLApi->SslLookupV2");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domainName", domainName));
+            if (chain != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "chain", chain));
+            }
+            if (sslRaw != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sslRaw", sslRaw));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.0/ssl/live";
+
+            var localVarResponse = this.Client.Get<SslResponseV2>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SslLookupV2", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// SSL certificate lookup (v2.0) Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to fetch the certificates for</param>
+        /// <param name="chain">Set true to include the full certificate chain, up to the root. (optional, default to false)</param>
+        /// <param name="sslRaw">Set true to include the raw PEM text of the certificates. (optional, default to false)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SslResponseV2</returns>
+        public async System.Threading.Tasks.Task<SslResponseV2> SslLookupV2Async(string domainName, bool? chain = default(bool?), bool? sslRaw = default(bool?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<SslResponseV2> localVarResponse = await SslLookupV2WithHttpInfoAsync(domainName, chain, sslRaw, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// SSL certificate lookup (v2.0) Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to fetch the certificates for</param>
+        /// <param name="chain">Set true to include the full certificate chain, up to the root. (optional, default to false)</param>
+        /// <param name="sslRaw">Set true to include the raw PEM text of the certificates. (optional, default to false)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SslResponseV2)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<SslResponseV2>> SslLookupV2WithHttpInfoAsync(string domainName, bool? chain = default(bool?), bool? sslRaw = default(bool?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'domainName' is set
+            if (domainName == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'domainName' when calling SSLApi->SslLookupV2");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domainName", domainName));
+            if (chain != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "chain", chain));
+            }
+            if (sslRaw != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sslRaw", sslRaw));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.0/ssl/live";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<SslResponseV2>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SslLookupV2", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

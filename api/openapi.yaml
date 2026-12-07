@@ -1186,6 +1186,67 @@ paths:
       summary: SSL Certificate Lookup
       tags:
       - SSL
+  /v2.0/ssl/live:
+    get:
+      description: "Real-time SSL certificates for a domain, fetched both with SNI\
+        \ and without SNI from the domain's IP address. 1 credit per certificate returned,\
+        \ or 0.5 per certificate with chain=true."
+      operationId: sslLookupV2
+      parameters:
+      - description: Domain to fetch the certificates for
+        example: whoisfreaks.com
+        explode: true
+        in: query
+        name: domainName
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: "Set true to include the full certificate chain, up to the root."
+        explode: true
+        in: query
+        name: chain
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: Set true to include the raw PEM text of the certificates.
+        explode: true
+        in: query
+        name: sslRaw
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - explode: true
+        in: query
+        name: format
+        required: false
+        schema:
+          default: json
+          enum:
+          - json
+          - xml
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SslResponseV2'
+          description: SNI and non-SNI SSL certificates
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: SSL certificate lookup (v2.0)
+      tags:
+      - SSL
   /v1.0/geolocation:
     get:
       description: "Get location, ASN, currency for an IP. 1 credit."
@@ -3365,6 +3426,178 @@ paths:
                 $ref: '#/components/schemas/ReverseWhoisResponse'
           description: Reverse WHOIS results (paginated)
       summary: "Reverse WHOIS lookup by keyword, email, owner or company"
+      tags:
+      - WHOIS
+  /v2.0/whois/reverse/count:
+    get:
+      description: "Count the domains a reverse WHOIS search by keyword, email, owner\
+        \ or company would return, without fetching them. Pass exactly one of keyword,\
+        \ email, owner or company. Above 500,000 matches the count is an estimate.\
+        \ 5 credits per call."
+      operationId: whoisReverseCount
+      parameters:
+      - description: Domain keyword to search for. Matches every domain that contains
+          it unless exact is true.
+        example: whoisfreaks
+        explode: true
+        in: query
+        name: keyword
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Email address in the WHOIS record, matched exactly or with *\
+          \ as a wildcard."
+        explode: true
+        in: query
+        name: email
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Owner (registrant) name in the WHOIS record. Matched as a phrase
+          unless exact is true.
+        explode: true
+        in: query
+        name: owner
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Company name in the WHOIS record. Matched as a phrase unless
+          exact is true.
+        explode: true
+        in: query
+        name: company
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Count with the same matching as the default or mini reverse WHOIS
+          mode. In mini mode an email search looks in the registrant contact only.
+        explode: true
+        in: query
+        name: mode
+        required: false
+        schema:
+          default: default
+          enum:
+          - default
+          - mini
+          type: string
+        style: form
+      - description: "Set true to match keyword, owner or company exactly. Defaults\
+          \ to false."
+        explode: true
+        in: query
+        name: exact
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Contact types an email search looks in: a comma-separated list\
+          \ of registrant, technical, admin and billing, or all. Defaults to registrant.\
+          \ Not available with mode=mini."
+        explode: true
+        in: query
+        name: includes
+        required: false
+        schema:
+          default: registrant
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: format
+        required: false
+        schema:
+          default: json
+          enum:
+          - json
+          - xml
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                count: 1520
+              schema:
+                $ref: '#/components/schemas/ReverseWhoisCountResponse'
+          description: Number of matching domains
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Count reverse WHOIS matches
+      tags:
+      - WHOIS
+  /v3.0/whois/reverse:
+    get:
+      description: "Find every domain whose WHOIS contacts carry an email address,\
+        \ from the search index. Results come 50 domains per page; pass nextPageToken\
+        \ from one response as pageToken to get the next page. totalRecords is approximate.\
+        \ 5 credits per page."
+      operationId: whoisReverseV3
+      parameters:
+      - description: "Email address to search for, matched exactly or with * as a\
+          \ wildcard."
+        example: admin@example.com
+        explode: true
+        in: query
+        name: email
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: "Contact types an email search looks in: a comma-separated list\
+          \ of registrant, technical, admin and billing, or all. Defaults to registrant."
+        explode: true
+        in: query
+        name: includes
+        required: false
+        schema:
+          default: registrant
+          type: string
+        style: form
+      - description: nextPageToken from the previous response. Leave out for the first
+          page.
+        explode: true
+        in: query
+        name: pageToken
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: format
+        required: false
+        schema:
+          default: json
+          enum:
+          - json
+          - xml
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReverseWhoisV3Response'
+          description: Reverse WHOIS results (cursor paginated)
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Reverse WHOIS lookup by email (v3.0)
       tags:
       - WHOIS
   /v3.4/download/threat-feed/phishing:
@@ -5670,6 +5903,905 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
       description: Error response (4XX)
   schemas:
+    ReverseWhoisCountResponse:
+      example:
+        count: 0
+      properties:
+        count:
+          description: "Number of matching domains. An estimate above 500,000."
+          format: int64
+          type: integer
+      type: object
+    ReverseWhoisV3Response:
+      example:
+        totalRecords: 0
+        data:
+        - updateDate: updateDate
+          registrantContact:
+            zipCode: zipCode
+            idType: idType
+            city: city
+            handle: handle
+            emailAddress: emailAddress
+            phone: phone
+            mailingAddress: mailingAddress
+            street: street
+            countryCode: countryCode
+            name: name
+            company: company
+            id: id
+            state: state
+            countryName: countryName
+            fax: fax
+          billingContact:
+            zipCode: zipCode
+            idType: idType
+            city: city
+            handle: handle
+            emailAddress: emailAddress
+            phone: phone
+            mailingAddress: mailingAddress
+            street: street
+            countryCode: countryCode
+            name: name
+            company: company
+            id: id
+            state: state
+            countryName: countryName
+            fax: fax
+          domainStatus:
+          - domainStatus
+          - domainStatus
+          secureDns: true
+          abuseContact:
+            idType: idType
+            rdapServer: rdapServer
+            organizationNumber: organizationNumber
+            registrarName: registrarName
+            registryId: registryId
+            handle: handle
+            whoisServer: whoisServer
+            ianaId: ianaId
+            emailAddress: emailAddress
+            phoneNumber: phoneNumber
+            websiteUrl: websiteUrl
+            authoritativeRegistryName: authoritativeRegistryName
+            id: id
+            normalizedName: normalizedName
+            isSponsor: true
+            status: status
+          nameServers:
+          - nameServers
+          - nameServers
+          technicalContact:
+            zipCode: zipCode
+            idType: idType
+            city: city
+            handle: handle
+            emailAddress: emailAddress
+            phone: phone
+            mailingAddress: mailingAddress
+            street: street
+            countryCode: countryCode
+            name: name
+            company: company
+            id: id
+            state: state
+            countryName: countryName
+            fax: fax
+          expiryDate: expiryDate
+          domainName: domainName
+          queryTime: queryTime
+          domainRegistrar:
+            idType: idType
+            rdapServer: rdapServer
+            organizationNumber: organizationNumber
+            registrarName: registrarName
+            registryId: registryId
+            handle: handle
+            whoisServer: whoisServer
+            ianaId: ianaId
+            emailAddress: emailAddress
+            phoneNumber: phoneNumber
+            websiteUrl: websiteUrl
+            authoritativeRegistryName: authoritativeRegistryName
+            id: id
+            normalizedName: normalizedName
+            isSponsor: true
+            status: status
+          administrativeContact:
+            zipCode: zipCode
+            idType: idType
+            city: city
+            handle: handle
+            emailAddress: emailAddress
+            phone: phone
+            mailingAddress: mailingAddress
+            street: street
+            countryCode: countryCode
+            name: name
+            company: company
+            id: id
+            state: state
+            countryName: countryName
+            fax: fax
+          resellerContact:
+            emailAddress: emailAddress
+            phone: phone
+            name: name
+          eligibilityInfo:
+            name: name
+            id: id
+            type: type
+          domainHandle: domainHandle
+          createDate: createDate
+        - updateDate: updateDate
+          registrantContact:
+            zipCode: zipCode
+            idType: idType
+            city: city
+            handle: handle
+            emailAddress: emailAddress
+            phone: phone
+            mailingAddress: mailingAddress
+            street: street
+            countryCode: countryCode
+            name: name
+            company: company
+            id: id
+            state: state
+            countryName: countryName
+            fax: fax
+          billingContact:
+            zipCode: zipCode
+            idType: idType
+            city: city
+            handle: handle
+            emailAddress: emailAddress
+            phone: phone
+            mailingAddress: mailingAddress
+            street: street
+            countryCode: countryCode
+            name: name
+            company: company
+            id: id
+            state: state
+            countryName: countryName
+            fax: fax
+          domainStatus:
+          - domainStatus
+          - domainStatus
+          secureDns: true
+          abuseContact:
+            idType: idType
+            rdapServer: rdapServer
+            organizationNumber: organizationNumber
+            registrarName: registrarName
+            registryId: registryId
+            handle: handle
+            whoisServer: whoisServer
+            ianaId: ianaId
+            emailAddress: emailAddress
+            phoneNumber: phoneNumber
+            websiteUrl: websiteUrl
+            authoritativeRegistryName: authoritativeRegistryName
+            id: id
+            normalizedName: normalizedName
+            isSponsor: true
+            status: status
+          nameServers:
+          - nameServers
+          - nameServers
+          technicalContact:
+            zipCode: zipCode
+            idType: idType
+            city: city
+            handle: handle
+            emailAddress: emailAddress
+            phone: phone
+            mailingAddress: mailingAddress
+            street: street
+            countryCode: countryCode
+            name: name
+            company: company
+            id: id
+            state: state
+            countryName: countryName
+            fax: fax
+          expiryDate: expiryDate
+          domainName: domainName
+          queryTime: queryTime
+          domainRegistrar:
+            idType: idType
+            rdapServer: rdapServer
+            organizationNumber: organizationNumber
+            registrarName: registrarName
+            registryId: registryId
+            handle: handle
+            whoisServer: whoisServer
+            ianaId: ianaId
+            emailAddress: emailAddress
+            phoneNumber: phoneNumber
+            websiteUrl: websiteUrl
+            authoritativeRegistryName: authoritativeRegistryName
+            id: id
+            normalizedName: normalizedName
+            isSponsor: true
+            status: status
+          administrativeContact:
+            zipCode: zipCode
+            idType: idType
+            city: city
+            handle: handle
+            emailAddress: emailAddress
+            phone: phone
+            mailingAddress: mailingAddress
+            street: street
+            countryCode: countryCode
+            name: name
+            company: company
+            id: id
+            state: state
+            countryName: countryName
+            fax: fax
+          resellerContact:
+            emailAddress: emailAddress
+            phone: phone
+            name: name
+          eligibilityInfo:
+            name: name
+            id: id
+            type: type
+          domainHandle: domainHandle
+          createDate: createDate
+        hasNextPage: true
+        nextPageToken: nextPageToken
+        totalPages: 1
+        currentPage: 6
+        status: true
+      properties:
+        status:
+          type: boolean
+        totalRecords:
+          description: Approximate number of distinct matching domains
+          format: int64
+          type: integer
+        currentPage:
+          format: int64
+          type: integer
+        totalPages:
+          format: int64
+          type: integer
+        hasNextPage:
+          description: True when nextPageToken is set. The page after the last full
+            page can come back empty.
+          type: boolean
+        nextPageToken:
+          description: Pass as pageToken to get the next page
+          type: string
+        data:
+          items:
+            $ref: '#/components/schemas/WhoisRecordV3'
+          type: array
+      type: object
+    WhoisRecordV3:
+      example:
+        updateDate: updateDate
+        registrantContact:
+          zipCode: zipCode
+          idType: idType
+          city: city
+          handle: handle
+          emailAddress: emailAddress
+          phone: phone
+          mailingAddress: mailingAddress
+          street: street
+          countryCode: countryCode
+          name: name
+          company: company
+          id: id
+          state: state
+          countryName: countryName
+          fax: fax
+        billingContact:
+          zipCode: zipCode
+          idType: idType
+          city: city
+          handle: handle
+          emailAddress: emailAddress
+          phone: phone
+          mailingAddress: mailingAddress
+          street: street
+          countryCode: countryCode
+          name: name
+          company: company
+          id: id
+          state: state
+          countryName: countryName
+          fax: fax
+        domainStatus:
+        - domainStatus
+        - domainStatus
+        secureDns: true
+        abuseContact:
+          idType: idType
+          rdapServer: rdapServer
+          organizationNumber: organizationNumber
+          registrarName: registrarName
+          registryId: registryId
+          handle: handle
+          whoisServer: whoisServer
+          ianaId: ianaId
+          emailAddress: emailAddress
+          phoneNumber: phoneNumber
+          websiteUrl: websiteUrl
+          authoritativeRegistryName: authoritativeRegistryName
+          id: id
+          normalizedName: normalizedName
+          isSponsor: true
+          status: status
+        nameServers:
+        - nameServers
+        - nameServers
+        technicalContact:
+          zipCode: zipCode
+          idType: idType
+          city: city
+          handle: handle
+          emailAddress: emailAddress
+          phone: phone
+          mailingAddress: mailingAddress
+          street: street
+          countryCode: countryCode
+          name: name
+          company: company
+          id: id
+          state: state
+          countryName: countryName
+          fax: fax
+        expiryDate: expiryDate
+        domainName: domainName
+        queryTime: queryTime
+        domainRegistrar:
+          idType: idType
+          rdapServer: rdapServer
+          organizationNumber: organizationNumber
+          registrarName: registrarName
+          registryId: registryId
+          handle: handle
+          whoisServer: whoisServer
+          ianaId: ianaId
+          emailAddress: emailAddress
+          phoneNumber: phoneNumber
+          websiteUrl: websiteUrl
+          authoritativeRegistryName: authoritativeRegistryName
+          id: id
+          normalizedName: normalizedName
+          isSponsor: true
+          status: status
+        administrativeContact:
+          zipCode: zipCode
+          idType: idType
+          city: city
+          handle: handle
+          emailAddress: emailAddress
+          phone: phone
+          mailingAddress: mailingAddress
+          street: street
+          countryCode: countryCode
+          name: name
+          company: company
+          id: id
+          state: state
+          countryName: countryName
+          fax: fax
+        resellerContact:
+          emailAddress: emailAddress
+          phone: phone
+          name: name
+        eligibilityInfo:
+          name: name
+          id: id
+          type: type
+        domainHandle: domainHandle
+        createDate: createDate
+      properties:
+        domainName:
+          type: string
+        queryTime:
+          description: yyyy-MM-dd HH:mm:ss
+          type: string
+        secureDns:
+          type: boolean
+        domainHandle:
+          type: string
+        createDate:
+          type: string
+        updateDate:
+          type: string
+        expiryDate:
+          type: string
+        domainRegistrar:
+          $ref: '#/components/schemas/RegistrarInformationV3'
+        resellerContact:
+          $ref: '#/components/schemas/ResellerContactV3'
+        registrantContact:
+          $ref: '#/components/schemas/ContactV3'
+        administrativeContact:
+          $ref: '#/components/schemas/ContactV3'
+        technicalContact:
+          $ref: '#/components/schemas/ContactV3'
+        billingContact:
+          $ref: '#/components/schemas/ContactV3'
+        eligibilityInfo:
+          $ref: '#/components/schemas/EligibilityInfoV3'
+        abuseContact:
+          $ref: '#/components/schemas/RegistrarInformationV3'
+        nameServers:
+          items:
+            type: string
+          type: array
+        domainStatus:
+          items:
+            type: string
+          type: array
+      type: object
+    RegistrarInformationV3:
+      example:
+        idType: idType
+        rdapServer: rdapServer
+        organizationNumber: organizationNumber
+        registrarName: registrarName
+        registryId: registryId
+        handle: handle
+        whoisServer: whoisServer
+        ianaId: ianaId
+        emailAddress: emailAddress
+        phoneNumber: phoneNumber
+        websiteUrl: websiteUrl
+        authoritativeRegistryName: authoritativeRegistryName
+        id: id
+        normalizedName: normalizedName
+        isSponsor: true
+        status: status
+      properties:
+        id:
+          type: string
+        idType:
+          type: string
+        ianaId:
+          type: string
+        registryId:
+          type: string
+        handle:
+          type: string
+        status:
+          type: string
+        registrarName:
+          type: string
+        normalizedName:
+          type: string
+        whoisServer:
+          type: string
+        rdapServer:
+          type: string
+        websiteUrl:
+          type: string
+        emailAddress:
+          type: string
+        phoneNumber:
+          type: string
+        authoritativeRegistryName:
+          type: string
+        organizationNumber:
+          type: string
+        isSponsor:
+          type: boolean
+      type: object
+    ContactV3:
+      example:
+        zipCode: zipCode
+        idType: idType
+        city: city
+        handle: handle
+        emailAddress: emailAddress
+        phone: phone
+        mailingAddress: mailingAddress
+        street: street
+        countryCode: countryCode
+        name: name
+        company: company
+        id: id
+        state: state
+        countryName: countryName
+        fax: fax
+      properties:
+        id:
+          type: string
+        idType:
+          type: string
+        handle:
+          type: string
+        name:
+          type: string
+        company:
+          type: string
+        street:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zipCode:
+          type: string
+        countryName:
+          type: string
+        countryCode:
+          type: string
+        emailAddress:
+          type: string
+        phone:
+          type: string
+        fax:
+          type: string
+        mailingAddress:
+          type: string
+      type: object
+    ResellerContactV3:
+      example:
+        emailAddress: emailAddress
+        phone: phone
+        name: name
+      properties:
+        name:
+          type: string
+        emailAddress:
+          type: string
+        phone:
+          type: string
+      type: object
+    EligibilityInfoV3:
+      example:
+        name: name
+        id: id
+        type: type
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+      type: object
+    SslResponseV2:
+      example:
+        sniSslCertificates:
+        - pemRaw: pemRaw
+          extensions:
+            keyUsages:
+            - keyUsages
+            - keyUsages
+            authorityKeyIdentifier: authorityKeyIdentifier
+            authorityInfoAccess:
+              ocsp:
+              - ocsp
+              - ocsp
+              issuers:
+              - issuers
+              - issuers
+            subjectAlternativeNames:
+              uris:
+              - uris
+              - uris
+              emailAddresses:
+              - emailAddresses
+              - emailAddresses
+              dnsNames:
+              - dnsNames
+              - dnsNames
+              ipAddresses:
+              - ipAddresses
+              - ipAddresses
+            extendedKeyUsages:
+            - extendedKeyUsages
+            - extendedKeyUsages
+            certificatePolicies:
+            - policyId: policyId
+              policyQualifier: "{}"
+            - policyId: policyId
+              policyQualifier: "{}"
+            subjectKeyIdentifier: subjectKeyIdentifier
+            crlDistributionPoints:
+            - crlDistributionPoints
+            - crlDistributionPoints
+          validityStartDate: validityStartDate
+          serialNumber: serialNumber
+          subject:
+            commonName: commonName
+            country: country
+            incCountry: incCountry
+            incState: incState
+            serialNumber: serialNumber
+            street: street
+            organization: organization
+            postalCode: postalCode
+            locality: locality
+            businessCategory: businessCategory
+            state: state
+            organizationalUnit: organizationalUnit
+          chainOrder: chainOrder
+          authenticationType: authenticationType
+          publicKey:
+            pemRaw: pemRaw
+            keyAlgorithm: keyAlgorithm
+            keySize: keySize
+          validityEndDate: validityEndDate
+          signatureAlgorithm: signatureAlgorithm
+          issuer:
+            commonName: commonName
+            country: country
+            incCountry: incCountry
+            incState: incState
+            serialNumber: serialNumber
+            street: street
+            organization: organization
+            postalCode: postalCode
+            locality: locality
+            businessCategory: businessCategory
+            state: state
+            organizationalUnit: organizationalUnit
+        - pemRaw: pemRaw
+          extensions:
+            keyUsages:
+            - keyUsages
+            - keyUsages
+            authorityKeyIdentifier: authorityKeyIdentifier
+            authorityInfoAccess:
+              ocsp:
+              - ocsp
+              - ocsp
+              issuers:
+              - issuers
+              - issuers
+            subjectAlternativeNames:
+              uris:
+              - uris
+              - uris
+              emailAddresses:
+              - emailAddresses
+              - emailAddresses
+              dnsNames:
+              - dnsNames
+              - dnsNames
+              ipAddresses:
+              - ipAddresses
+              - ipAddresses
+            extendedKeyUsages:
+            - extendedKeyUsages
+            - extendedKeyUsages
+            certificatePolicies:
+            - policyId: policyId
+              policyQualifier: "{}"
+            - policyId: policyId
+              policyQualifier: "{}"
+            subjectKeyIdentifier: subjectKeyIdentifier
+            crlDistributionPoints:
+            - crlDistributionPoints
+            - crlDistributionPoints
+          validityStartDate: validityStartDate
+          serialNumber: serialNumber
+          subject:
+            commonName: commonName
+            country: country
+            incCountry: incCountry
+            incState: incState
+            serialNumber: serialNumber
+            street: street
+            organization: organization
+            postalCode: postalCode
+            locality: locality
+            businessCategory: businessCategory
+            state: state
+            organizationalUnit: organizationalUnit
+          chainOrder: chainOrder
+          authenticationType: authenticationType
+          publicKey:
+            pemRaw: pemRaw
+            keyAlgorithm: keyAlgorithm
+            keySize: keySize
+          validityEndDate: validityEndDate
+          signatureAlgorithm: signatureAlgorithm
+          issuer:
+            commonName: commonName
+            country: country
+            incCountry: incCountry
+            incState: incState
+            serialNumber: serialNumber
+            street: street
+            organization: organization
+            postalCode: postalCode
+            locality: locality
+            businessCategory: businessCategory
+            state: state
+            organizationalUnit: organizationalUnit
+        domainName: domainName
+        queryTime: queryTime
+        ipAddress: ipAddress
+        nonSniSslRaw: nonSniSslRaw
+        sniSslRaw: sniSslRaw
+        nonSniSslCertificates:
+        - pemRaw: pemRaw
+          extensions:
+            keyUsages:
+            - keyUsages
+            - keyUsages
+            authorityKeyIdentifier: authorityKeyIdentifier
+            authorityInfoAccess:
+              ocsp:
+              - ocsp
+              - ocsp
+              issuers:
+              - issuers
+              - issuers
+            subjectAlternativeNames:
+              uris:
+              - uris
+              - uris
+              emailAddresses:
+              - emailAddresses
+              - emailAddresses
+              dnsNames:
+              - dnsNames
+              - dnsNames
+              ipAddresses:
+              - ipAddresses
+              - ipAddresses
+            extendedKeyUsages:
+            - extendedKeyUsages
+            - extendedKeyUsages
+            certificatePolicies:
+            - policyId: policyId
+              policyQualifier: "{}"
+            - policyId: policyId
+              policyQualifier: "{}"
+            subjectKeyIdentifier: subjectKeyIdentifier
+            crlDistributionPoints:
+            - crlDistributionPoints
+            - crlDistributionPoints
+          validityStartDate: validityStartDate
+          serialNumber: serialNumber
+          subject:
+            commonName: commonName
+            country: country
+            incCountry: incCountry
+            incState: incState
+            serialNumber: serialNumber
+            street: street
+            organization: organization
+            postalCode: postalCode
+            locality: locality
+            businessCategory: businessCategory
+            state: state
+            organizationalUnit: organizationalUnit
+          chainOrder: chainOrder
+          authenticationType: authenticationType
+          publicKey:
+            pemRaw: pemRaw
+            keyAlgorithm: keyAlgorithm
+            keySize: keySize
+          validityEndDate: validityEndDate
+          signatureAlgorithm: signatureAlgorithm
+          issuer:
+            commonName: commonName
+            country: country
+            incCountry: incCountry
+            incState: incState
+            serialNumber: serialNumber
+            street: street
+            organization: organization
+            postalCode: postalCode
+            locality: locality
+            businessCategory: businessCategory
+            state: state
+            organizationalUnit: organizationalUnit
+        - pemRaw: pemRaw
+          extensions:
+            keyUsages:
+            - keyUsages
+            - keyUsages
+            authorityKeyIdentifier: authorityKeyIdentifier
+            authorityInfoAccess:
+              ocsp:
+              - ocsp
+              - ocsp
+              issuers:
+              - issuers
+              - issuers
+            subjectAlternativeNames:
+              uris:
+              - uris
+              - uris
+              emailAddresses:
+              - emailAddresses
+              - emailAddresses
+              dnsNames:
+              - dnsNames
+              - dnsNames
+              ipAddresses:
+              - ipAddresses
+              - ipAddresses
+            extendedKeyUsages:
+            - extendedKeyUsages
+            - extendedKeyUsages
+            certificatePolicies:
+            - policyId: policyId
+              policyQualifier: "{}"
+            - policyId: policyId
+              policyQualifier: "{}"
+            subjectKeyIdentifier: subjectKeyIdentifier
+            crlDistributionPoints:
+            - crlDistributionPoints
+            - crlDistributionPoints
+          validityStartDate: validityStartDate
+          serialNumber: serialNumber
+          subject:
+            commonName: commonName
+            country: country
+            incCountry: incCountry
+            incState: incState
+            serialNumber: serialNumber
+            street: street
+            organization: organization
+            postalCode: postalCode
+            locality: locality
+            businessCategory: businessCategory
+            state: state
+            organizationalUnit: organizationalUnit
+          chainOrder: chainOrder
+          authenticationType: authenticationType
+          publicKey:
+            pemRaw: pemRaw
+            keyAlgorithm: keyAlgorithm
+            keySize: keySize
+          validityEndDate: validityEndDate
+          signatureAlgorithm: signatureAlgorithm
+          issuer:
+            commonName: commonName
+            country: country
+            incCountry: incCountry
+            incState: incState
+            serialNumber: serialNumber
+            street: street
+            organization: organization
+            postalCode: postalCode
+            locality: locality
+            businessCategory: businessCategory
+            state: state
+            organizationalUnit: organizationalUnit
+      properties:
+        domainName:
+          type: string
+        queryTime:
+          description: yyyy-MM-dd HH:mm:ss
+          type: string
+        ipAddress:
+          description: IP address the non-SNI certificates were fetched from
+          type: string
+        sniSslCertificates:
+          items:
+            $ref: '#/components/schemas/SslCertificate'
+          type: array
+        nonSniSslCertificates:
+          items:
+            $ref: '#/components/schemas/SslCertificate'
+          type: array
+        sniSslRaw:
+          description: "Raw PEM of the SNI certificates, with sslRaw=true"
+          type: string
+        nonSniSslRaw:
+          description: "Raw PEM of the non-SNI certificates, with sslRaw=true"
+          type: string
+      type: object
     RegistrarInformation:
       additionalProperties: true
       description: "Registrar details (used by domain_registrar, abuse_contact)."

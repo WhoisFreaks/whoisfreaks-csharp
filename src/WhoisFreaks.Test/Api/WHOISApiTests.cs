@@ -111,5 +111,39 @@ namespace WhoisFreaks.Test.Api
             //var response = instance.WhoisReverse(keyword, page, format, email, owner, company, mode, exact);
             //Assert.IsType<ReverseWhoisResponse>(response);
         }
+
+        /// <summary>
+        /// Test WhoisReverseCount
+        /// </summary>
+        [Fact]
+        public void WhoisReverseCountTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string? keyword = null;
+            //string? email = null;
+            //string? owner = null;
+            //string? company = null;
+            //string? mode = null;
+            //bool? exact = null;
+            //string? includes = null;
+            //string? format = null;
+            //var response = instance.WhoisReverseCount(keyword, email, owner, company, mode, exact, includes, format);
+            //Assert.IsType<ReverseWhoisCountResponse>(response);
+        }
+
+        /// <summary>
+        /// Test WhoisReverseV3
+        /// </summary>
+        [Fact]
+        public void WhoisReverseV3Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string email = null;
+            //string? includes = null;
+            //string? pageToken = null;
+            //string? format = null;
+            //var response = instance.WhoisReverseV3(email, includes, pageToken, format);
+            //Assert.IsType<ReverseWhoisV3Response>(response);
+        }
     }
 }

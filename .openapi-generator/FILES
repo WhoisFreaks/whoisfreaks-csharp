@@ -23,6 +23,7 @@ docs/BulkWhoisResponse.md
 docs/ContactDetail.md
 docs/ContactDetailsApi.md
 docs/ContactDetailsResponse.md
+docs/ContactV3.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DNSApi.md
@@ -53,6 +54,7 @@ docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
 docs/EligibilityInfo.md
+docs/EligibilityInfoV3.md
 docs/ErrorResponse.md
 docs/EvidenceSummary.md
 docs/GeoAsn.md
@@ -76,6 +78,7 @@ docs/NewlyStatus.md
 docs/PersonalInformation.md
 docs/PivotMatch.md
 docs/RegistrarInformation.md
+docs/RegistrarInformationV3.md
 docs/RegistryData.md
 docs/RelatedIoc.md
 docs/ReputationIndicators.md
@@ -83,10 +86,13 @@ docs/ReputationIntelligence.md
 docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
+docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
+docs/ReverseWhoisV3Response.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SSLApi.md
@@ -107,6 +113,7 @@ docs/SslCertificatePolicy.md
 docs/SslExtensionsInfo.md
 docs/SslPublicKeyInfo.md
 docs/SslResponse.md
+docs/SslResponseV2.md
 docs/SslUnitInfo.md
 docs/Subdomain.md
 docs/SubdomainsApi.md
@@ -125,6 +132,7 @@ docs/WhoisHistoricalItem.md
 docs/WhoisHistoricalResponse.md
 docs/WhoisOrganization.md
 docs/WhoisPerson.md
+docs/WhoisRecordV3.md
 docs/WhoisResponse.md
 docs/WhoisRole.md
 git_push.sh
@@ -169,6 +177,7 @@ src/WhoisFreaks.Test/Model/BulkWhoisRequestTests.cs
 src/WhoisFreaks.Test/Model/BulkWhoisResponseTests.cs
 src/WhoisFreaks.Test/Model/ContactDetailTests.cs
 src/WhoisFreaks.Test/Model/ContactDetailsResponseTests.cs
+src/WhoisFreaks.Test/Model/ContactV3Tests.cs
 src/WhoisFreaks.Test/Model/CountryMetadataTests.cs
 src/WhoisFreaks.Test/Model/CurrencyTests.cs
 src/WhoisFreaks.Test/Model/DatabaseFileStatusTests.cs
@@ -185,6 +194,7 @@ src/WhoisFreaks.Test/Model/DomainAvailabilityResponseTests.cs
 src/WhoisFreaks.Test/Model/DomainReputationInputTests.cs
 src/WhoisFreaks.Test/Model/DomainReputationResponseTests.cs
 src/WhoisFreaks.Test/Model/EligibilityInfoTests.cs
+src/WhoisFreaks.Test/Model/EligibilityInfoV3Tests.cs
 src/WhoisFreaks.Test/Model/ErrorResponseTests.cs
 src/WhoisFreaks.Test/Model/EvidenceSummaryTests.cs
 src/WhoisFreaks.Test/Model/GeoAsnTests.cs
@@ -205,6 +215,7 @@ src/WhoisFreaks.Test/Model/NewlyStatusTests.cs
 src/WhoisFreaks.Test/Model/PersonalInformationTests.cs
 src/WhoisFreaks.Test/Model/PivotMatchTests.cs
 src/WhoisFreaks.Test/Model/RegistrarInformationTests.cs
+src/WhoisFreaks.Test/Model/RegistrarInformationV3Tests.cs
 src/WhoisFreaks.Test/Model/RegistryDataTests.cs
 src/WhoisFreaks.Test/Model/RelatedIocTests.cs
 src/WhoisFreaks.Test/Model/ReputationIndicatorsTests.cs
@@ -212,10 +223,13 @@ src/WhoisFreaks.Test/Model/ReputationIntelligenceTests.cs
 src/WhoisFreaks.Test/Model/ReputationSignalTests.cs
 src/WhoisFreaks.Test/Model/ReputationSignalsTests.cs
 src/WhoisFreaks.Test/Model/ResellerContactTests.cs
+src/WhoisFreaks.Test/Model/ResellerContactV3Tests.cs
 src/WhoisFreaks.Test/Model/ReverseDnsResponseTests.cs
 src/WhoisFreaks.Test/Model/ReverseDnsResponseV22Tests.cs
 src/WhoisFreaks.Test/Model/ReverseDnsResponseV23Tests.cs
+src/WhoisFreaks.Test/Model/ReverseWhoisCountResponseTests.cs
 src/WhoisFreaks.Test/Model/ReverseWhoisResponseTests.cs
+src/WhoisFreaks.Test/Model/ReverseWhoisV3ResponseTests.cs
 src/WhoisFreaks.Test/Model/RiskCategoryTests.cs
 src/WhoisFreaks.Test/Model/RouteTests.cs
 src/WhoisFreaks.Test/Model/SignupFraudDomainReputationPivotMatchesInnerTests.cs
@@ -234,6 +248,7 @@ src/WhoisFreaks.Test/Model/SslCertificateTests.cs
 src/WhoisFreaks.Test/Model/SslExtensionsInfoTests.cs
 src/WhoisFreaks.Test/Model/SslPublicKeyInfoTests.cs
 src/WhoisFreaks.Test/Model/SslResponseTests.cs
+src/WhoisFreaks.Test/Model/SslResponseV2Tests.cs
 src/WhoisFreaks.Test/Model/SslUnitInfoTests.cs
 src/WhoisFreaks.Test/Model/SubdomainTests.cs
 src/WhoisFreaks.Test/Model/SubdomainsResponseTests.cs
@@ -249,6 +264,7 @@ src/WhoisFreaks.Test/Model/WhoisHistoricalItemTests.cs
 src/WhoisFreaks.Test/Model/WhoisHistoricalResponseTests.cs
 src/WhoisFreaks.Test/Model/WhoisOrganizationTests.cs
 src/WhoisFreaks.Test/Model/WhoisPersonTests.cs
+src/WhoisFreaks.Test/Model/WhoisRecordV3Tests.cs
 src/WhoisFreaks.Test/Model/WhoisResponseTests.cs
 src/WhoisFreaks.Test/Model/WhoisRoleTests.cs
 src/WhoisFreaks.Test/WhoisFreaks.Test.csproj
@@ -311,6 +327,7 @@ src/WhoisFreaks/Model/BulkWhoisRequest.cs
 src/WhoisFreaks/Model/BulkWhoisResponse.cs
 src/WhoisFreaks/Model/ContactDetail.cs
 src/WhoisFreaks/Model/ContactDetailsResponse.cs
+src/WhoisFreaks/Model/ContactV3.cs
 src/WhoisFreaks/Model/CountryMetadata.cs
 src/WhoisFreaks/Model/Currency.cs
 src/WhoisFreaks/Model/DatabaseFileStatus.cs
@@ -327,6 +344,7 @@ src/WhoisFreaks/Model/DomainAvailabilityResponse.cs
 src/WhoisFreaks/Model/DomainReputationInput.cs
 src/WhoisFreaks/Model/DomainReputationResponse.cs
 src/WhoisFreaks/Model/EligibilityInfo.cs
+src/WhoisFreaks/Model/EligibilityInfoV3.cs
 src/WhoisFreaks/Model/ErrorResponse.cs
 src/WhoisFreaks/Model/EvidenceSummary.cs
 src/WhoisFreaks/Model/GeoAsn.cs
@@ -347,6 +365,7 @@ src/WhoisFreaks/Model/NewlyStatus.cs
 src/WhoisFreaks/Model/PersonalInformation.cs
 src/WhoisFreaks/Model/PivotMatch.cs
 src/WhoisFreaks/Model/RegistrarInformation.cs
+src/WhoisFreaks/Model/RegistrarInformationV3.cs
 src/WhoisFreaks/Model/RegistryData.cs
 src/WhoisFreaks/Model/RelatedIoc.cs
 src/WhoisFreaks/Model/ReputationIndicators.cs
@@ -354,10 +373,13 @@ src/WhoisFreaks/Model/ReputationIntelligence.cs
 src/WhoisFreaks/Model/ReputationSignal.cs
 src/WhoisFreaks/Model/ReputationSignals.cs
 src/WhoisFreaks/Model/ResellerContact.cs
+src/WhoisFreaks/Model/ResellerContactV3.cs
 src/WhoisFreaks/Model/ReverseDnsResponse.cs
 src/WhoisFreaks/Model/ReverseDnsResponseV22.cs
 src/WhoisFreaks/Model/ReverseDnsResponseV23.cs
+src/WhoisFreaks/Model/ReverseWhoisCountResponse.cs
 src/WhoisFreaks/Model/ReverseWhoisResponse.cs
+src/WhoisFreaks/Model/ReverseWhoisV3Response.cs
 src/WhoisFreaks/Model/RiskCategory.cs
 src/WhoisFreaks/Model/Route.cs
 src/WhoisFreaks/Model/SignupFraudDomain.cs
@@ -376,6 +398,7 @@ src/WhoisFreaks/Model/SslCertificatePolicy.cs
 src/WhoisFreaks/Model/SslExtensionsInfo.cs
 src/WhoisFreaks/Model/SslPublicKeyInfo.cs
 src/WhoisFreaks/Model/SslResponse.cs
+src/WhoisFreaks/Model/SslResponseV2.cs
 src/WhoisFreaks/Model/SslUnitInfo.cs
 src/WhoisFreaks/Model/Subdomain.cs
 src/WhoisFreaks/Model/SubdomainsResponse.cs
@@ -391,6 +414,7 @@ src/WhoisFreaks/Model/WhoisHistoricalItem.cs
 src/WhoisFreaks/Model/WhoisHistoricalResponse.cs
 src/WhoisFreaks/Model/WhoisOrganization.cs
 src/WhoisFreaks/Model/WhoisPerson.cs
+src/WhoisFreaks/Model/WhoisRecordV3.cs
 src/WhoisFreaks/Model/WhoisResponse.cs
 src/WhoisFreaks/Model/WhoisRole.cs
 src/WhoisFreaks/WhoisFreaks.csproj
