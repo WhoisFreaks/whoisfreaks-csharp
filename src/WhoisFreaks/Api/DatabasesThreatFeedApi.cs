@@ -49,6 +49,9 @@ namespace WhoisFreaks.Api
         /// <summary>
         /// Download a sample of the malware threat feed (CSV)
         /// </summary>
+        /// <remarks>
+        /// Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
+        /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>FileParameter</returns>
         FileParameter DownloadThreatFeedMalwareSample();
@@ -57,7 +60,7 @@ namespace WhoisFreaks.Api
         /// Download a sample of the malware threat feed (CSV)
         /// </summary>
         /// <remarks>
-        /// 
+        /// Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of FileParameter</returns>
@@ -83,6 +86,9 @@ namespace WhoisFreaks.Api
         /// <summary>
         /// Download a sample of the phishing threat feed (CSV)
         /// </summary>
+        /// <remarks>
+        /// Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
+        /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>FileParameter</returns>
         FileParameter DownloadThreatFeedPhishingSample();
@@ -91,7 +97,7 @@ namespace WhoisFreaks.Api
         /// Download a sample of the phishing threat feed (CSV)
         /// </summary>
         /// <remarks>
-        /// 
+        /// Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of FileParameter</returns>
@@ -117,6 +123,9 @@ namespace WhoisFreaks.Api
         /// <summary>
         /// Download a sample of the spam threat feed (CSV)
         /// </summary>
+        /// <remarks>
+        /// Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
+        /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>FileParameter</returns>
         FileParameter DownloadThreatFeedSpamSample();
@@ -125,7 +134,7 @@ namespace WhoisFreaks.Api
         /// Download a sample of the spam threat feed (CSV)
         /// </summary>
         /// <remarks>
-        /// 
+        /// Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of FileParameter</returns>
@@ -166,7 +175,7 @@ namespace WhoisFreaks.Api
         /// Download a sample of the malware threat feed (CSV)
         /// </summary>
         /// <remarks>
-        /// 
+        /// Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -177,7 +186,7 @@ namespace WhoisFreaks.Api
         /// Download a sample of the malware threat feed (CSV)
         /// </summary>
         /// <remarks>
-        /// 
+        /// Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -210,7 +219,7 @@ namespace WhoisFreaks.Api
         /// Download a sample of the phishing threat feed (CSV)
         /// </summary>
         /// <remarks>
-        /// 
+        /// Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -221,7 +230,7 @@ namespace WhoisFreaks.Api
         /// Download a sample of the phishing threat feed (CSV)
         /// </summary>
         /// <remarks>
-        /// 
+        /// Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -254,7 +263,7 @@ namespace WhoisFreaks.Api
         /// Download a sample of the spam threat feed (CSV)
         /// </summary>
         /// <remarks>
-        /// 
+        /// Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -265,7 +274,7 @@ namespace WhoisFreaks.Api
         /// Download a sample of the spam threat feed (CSV)
         /// </summary>
         /// <remarks>
-        /// 
+        /// Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -630,7 +639,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the malware threat feed (CSV) 
+        /// Download a sample of the malware threat feed (CSV) Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>FileParameter</returns>
@@ -641,7 +650,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the malware threat feed (CSV) 
+        /// Download a sample of the malware threat feed (CSV) Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of FileParameter</returns>
@@ -665,11 +674,6 @@ namespace WhoisFreaks.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
 
-            // authentication (ApiKeyAuth) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
-            {
-                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
-            }
 
             // make the HTTP request
             var localVarPath = "/v3.4/download/threat-feed/malware/sample";
@@ -694,7 +698,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the malware threat feed (CSV) 
+        /// Download a sample of the malware threat feed (CSV) Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -706,7 +710,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the malware threat feed (CSV) 
+        /// Download a sample of the malware threat feed (CSV) Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -733,11 +737,6 @@ namespace WhoisFreaks.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
 
-            // authentication (ApiKeyAuth) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
-            {
-                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
-            }
 
             // make the HTTP request
             var localVarPath = "/v3.4/download/threat-feed/malware/sample";
@@ -908,7 +907,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the phishing threat feed (CSV) 
+        /// Download a sample of the phishing threat feed (CSV) Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>FileParameter</returns>
@@ -919,7 +918,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the phishing threat feed (CSV) 
+        /// Download a sample of the phishing threat feed (CSV) Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of FileParameter</returns>
@@ -943,11 +942,6 @@ namespace WhoisFreaks.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
 
-            // authentication (ApiKeyAuth) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
-            {
-                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
-            }
 
             // make the HTTP request
             var localVarPath = "/v3.4/download/threat-feed/phishing/sample";
@@ -972,7 +966,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the phishing threat feed (CSV) 
+        /// Download a sample of the phishing threat feed (CSV) Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -984,7 +978,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the phishing threat feed (CSV) 
+        /// Download a sample of the phishing threat feed (CSV) Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1011,11 +1005,6 @@ namespace WhoisFreaks.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
 
-            // authentication (ApiKeyAuth) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
-            {
-                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
-            }
 
             // make the HTTP request
             var localVarPath = "/v3.4/download/threat-feed/phishing/sample";
@@ -1186,7 +1175,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the spam threat feed (CSV) 
+        /// Download a sample of the spam threat feed (CSV) Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>FileParameter</returns>
@@ -1197,7 +1186,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the spam threat feed (CSV) 
+        /// Download a sample of the spam threat feed (CSV) Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of FileParameter</returns>
@@ -1221,11 +1210,6 @@ namespace WhoisFreaks.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
 
-            // authentication (ApiKeyAuth) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
-            {
-                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
-            }
 
             // make the HTTP request
             var localVarPath = "/v3.4/download/threat-feed/spam/sample";
@@ -1250,7 +1234,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the spam threat feed (CSV) 
+        /// Download a sample of the spam threat feed (CSV) Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1262,7 +1246,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Download a sample of the spam threat feed (CSV) 
+        /// Download a sample of the spam threat feed (CSV) Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1289,11 +1273,6 @@ namespace WhoisFreaks.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
 
-            // authentication (ApiKeyAuth) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
-            {
-                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
-            }
 
             // make the HTTP request
             var localVarPath = "/v3.4/download/threat-feed/spam/sample";

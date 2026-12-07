@@ -117,6 +117,8 @@ catch (ApiException e)
 
 Download a sample of the malware threat feed (CSV)
 
+Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
+
 ### Example
 ```csharp
 using System;
@@ -135,11 +137,6 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://api.whoisfreaks.com";
-            // Configure API key authorization: ApiKeyAuth
-            config.AddApiKey("apiKey", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("apiKey", "Bearer");
-
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             HttpClient httpClient = new HttpClient(httpClientHandler);
@@ -190,7 +187,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -312,6 +309,8 @@ catch (ApiException e)
 
 Download a sample of the phishing threat feed (CSV)
 
+Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
+
 ### Example
 ```csharp
 using System;
@@ -330,11 +329,6 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://api.whoisfreaks.com";
-            // Configure API key authorization: ApiKeyAuth
-            config.AddApiKey("apiKey", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("apiKey", "Bearer");
-
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             HttpClient httpClient = new HttpClient(httpClientHandler);
@@ -385,7 +379,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -507,6 +501,8 @@ catch (ApiException e)
 
 Download a sample of the spam threat feed (CSV)
 
+Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
+
 ### Example
 ```csharp
 using System;
@@ -525,11 +521,6 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://api.whoisfreaks.com";
-            // Configure API key authorization: ApiKeyAuth
-            config.AddApiKey("apiKey", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("apiKey", "Bearer");
-
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             HttpClient httpClient = new HttpClient(httpClientHandler);
@@ -580,7 +571,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 

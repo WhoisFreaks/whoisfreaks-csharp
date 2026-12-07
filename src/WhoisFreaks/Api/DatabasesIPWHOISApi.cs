@@ -53,7 +53,7 @@ namespace WhoisFreaks.Api
         /// IP WHOIS Snapshot Status
         /// </summary>
         /// <remarks>
-        /// IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        /// Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>SnapshotStatus</returns>
@@ -63,7 +63,7 @@ namespace WhoisFreaks.Api
         /// IP WHOIS Snapshot Status
         /// </summary>
         /// <remarks>
-        /// IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        /// Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of SnapshotStatus</returns>
@@ -104,7 +104,7 @@ namespace WhoisFreaks.Api
         /// IP WHOIS Snapshot Status
         /// </summary>
         /// <remarks>
-        /// IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        /// Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -115,7 +115,7 @@ namespace WhoisFreaks.Api
         /// IP WHOIS Snapshot Status
         /// </summary>
         /// <remarks>
-        /// IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        /// Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -474,7 +474,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// IP WHOIS Snapshot Status IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        /// IP WHOIS Snapshot Status Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>SnapshotStatus</returns>
@@ -485,7 +485,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// IP WHOIS Snapshot Status IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        /// IP WHOIS Snapshot Status Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of SnapshotStatus</returns>
@@ -508,11 +508,6 @@ namespace WhoisFreaks.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
 
-            // authentication (ApiKeyAuth) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
-            {
-                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
-            }
 
             // make the HTTP request
             var localVarPath = "/v3.3/status/snapshot/ip/whois";
@@ -537,7 +532,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// IP WHOIS Snapshot Status IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        /// IP WHOIS Snapshot Status Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -549,7 +544,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// IP WHOIS Snapshot Status IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        /// IP WHOIS Snapshot Status Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -575,11 +570,6 @@ namespace WhoisFreaks.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
 
-            // authentication (ApiKeyAuth) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
-            {
-                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
-            }
 
             // make the HTTP request
             var localVarPath = "/v3.3/status/snapshot/ip/whois";

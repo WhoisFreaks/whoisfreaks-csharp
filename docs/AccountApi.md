@@ -203,7 +203,7 @@ No authorization required
 
 Rotate API Key
 
-Rotate API Key. Returns the file/snapshot described by this operation.
+Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
 
 ### Example
 ```csharp
@@ -289,8 +289,7 @@ This endpoint does not need any parameter.
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Key rotated |  -  |
-| **401** | Not allowed |  -  |
+| **200** | Plain-text result. The status is always 200, so read the text: success is &#x60;API Key Rotated Successfully! New API Key: &lt;new key&gt;&#x60;, an unknown key is &#x60;API Key does not exist&#x60;, and a key that cannot rotate yet gets a message saying why. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

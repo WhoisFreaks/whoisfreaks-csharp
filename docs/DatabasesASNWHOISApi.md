@@ -115,7 +115,7 @@ catch (ApiException e)
 
 ASN WHOIS Snapshot Status
 
-ASN WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+Latest ASN WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Example
 ```csharp
@@ -135,11 +135,6 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://api.whoisfreaks.com";
-            // Configure API key authorization: ApiKeyAuth
-            config.AddApiKey("apiKey", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("apiKey", "Bearer");
-
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             HttpClient httpClient = new HttpClient(httpClientHandler);
@@ -190,7 +185,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 

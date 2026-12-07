@@ -70,7 +70,7 @@ namespace WhoisFreaks.Api
         /// Rotate API Key
         /// </summary>
         /// <remarks>
-        /// Rotate API Key. Returns the file/snapshot described by this operation.
+        /// Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>string</returns>
@@ -80,7 +80,7 @@ namespace WhoisFreaks.Api
         /// Rotate API Key
         /// </summary>
         /// <remarks>
-        /// Rotate API Key. Returns the file/snapshot described by this operation.
+        /// Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of string</returns>
@@ -140,7 +140,7 @@ namespace WhoisFreaks.Api
         /// Rotate API Key
         /// </summary>
         /// <remarks>
-        /// Rotate API Key. Returns the file/snapshot described by this operation.
+        /// Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -151,7 +151,7 @@ namespace WhoisFreaks.Api
         /// Rotate API Key
         /// </summary>
         /// <remarks>
-        /// Rotate API Key. Returns the file/snapshot described by this operation.
+        /// Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -607,7 +607,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Rotate API Key Rotate API Key. Returns the file/snapshot described by this operation.
+        /// Rotate API Key Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>string</returns>
@@ -618,7 +618,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Rotate API Key Rotate API Key. Returns the file/snapshot described by this operation.
+        /// Rotate API Key Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of string</returns>
@@ -662,7 +662,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Rotate API Key Rotate API Key. Returns the file/snapshot described by this operation.
+        /// Rotate API Key Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -674,7 +674,7 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Rotate API Key Rotate API Key. Returns the file/snapshot described by this operation.
+        /// Rotate API Key Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

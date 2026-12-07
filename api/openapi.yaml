@@ -2152,7 +2152,8 @@ paths:
       - IP WHOIS
   /v1.0/api-key/rotate:
     get:
-      description: Rotate API Key. Returns the file/snapshot described by this operation.
+      description: "Replaces your API key with a new one. The old key keeps working\
+        \ for 7 more days, and the key cannot be rotated again until then."
       operationId: rotateApiKey
       parameters: []
       responses:
@@ -2161,13 +2162,10 @@ paths:
             text/plain:
               schema:
                 type: string
-          description: Key rotated
-        "401":
-          content:
-            text/plain:
-              schema:
-                type: string
-          description: Not allowed
+          description: "Plain-text result. The status is always 200, so read the text:\
+            \ success is `API Key Rotated Successfully! New API Key: <new key>`, an\
+            \ unknown key is `API Key does not exist`, and a key that cannot rotate\
+            \ yet gets a message saying why."
       summary: Rotate API Key
       tags:
       - Account
@@ -3009,8 +3007,8 @@ paths:
     - url: https://files.whoisfreaks.com
   /v3.3/status/snapshot/ip/country:
     get:
-      description: IP to Country Snapshot Status. Returns the file/snapshot described
-        by this operation.
+      description: "Latest IP to country snapshot: its file name, the date it was\
+        \ created and the date it will be deleted. No API key required."
       operationId: dbIpCountryStatus
       parameters: []
       responses:
@@ -3026,6 +3024,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Error response (4XX)
+      security: []
       summary: IP to Country Snapshot Status
       tags:
       - Databases - IP Geolocation
@@ -3067,8 +3066,8 @@ paths:
     - url: https://files.whoisfreaks.com
   /v3.3/status/snapshot/ip/city:
     get:
-      description: IP to City Snapshot Status. Returns the file/snapshot described
-        by this operation.
+      description: "Latest IP to city snapshot: its file name, the date it was created\
+        \ and the date it will be deleted. No API key required."
       operationId: dbIpCityStatus
       parameters: []
       responses:
@@ -3084,6 +3083,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Error response (4XX)
+      security: []
       summary: IP to City Snapshot Status
       tags:
       - Databases - IP Geolocation
@@ -3159,8 +3159,8 @@ paths:
     - url: https://files.whoisfreaks.com
   /v3.3/status/snapshot/asn/whois:
     get:
-      description: ASN WHOIS Snapshot Status. Returns the file/snapshot described
-        by this operation.
+      description: "Latest ASN WHOIS snapshot: its file name, the date it was created\
+        \ and the date it will be deleted. No API key required."
       operationId: dbAsnWhoisStatus
       parameters: []
       responses:
@@ -3176,6 +3176,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Error response (4XX)
+      security: []
       summary: ASN WHOIS Snapshot Status
       tags:
       - Databases - ASN WHOIS
@@ -3217,8 +3218,8 @@ paths:
     - url: https://files.whoisfreaks.com
   /v3.3/status/snapshot/ip/whois:
     get:
-      description: IP WHOIS Snapshot Status. Returns the file/snapshot described by
-        this operation.
+      description: "Latest IP WHOIS snapshot: its file name, the date it was created\
+        \ and the date it will be deleted. No API key required."
       operationId: dbIpWhoisStatus
       parameters: []
       responses:
@@ -3234,6 +3235,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Error response (4XX)
+      security: []
       summary: IP WHOIS Snapshot Status
       tags:
       - Databases - IP WHOIS
@@ -3275,8 +3277,8 @@ paths:
     - url: https://files.whoisfreaks.com
   /v3.3/status/snapshot/ip/security:
     get:
-      description: IP Security Snapshot Status. Returns the file/snapshot described
-        by this operation.
+      description: "Latest IP security snapshot: its file name, the date it was created\
+        \ and the date it will be deleted. No API key required."
       operationId: dbIpSecurityStatus
       parameters: []
       responses:
@@ -3292,6 +3294,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Error response (4XX)
+      security: []
       summary: IP Security Snapshot Status
       tags:
       - Databases - IP Security
@@ -3634,6 +3637,8 @@ paths:
     - url: https://files.whoisfreaks.com
   /v3.4/download/threat-feed/phishing/sample:
     get:
+      description: Downloads a fixed sample of the phishing threat feed. No API key
+        and no date are needed.
       operationId: downloadThreatFeedPhishingSample
       parameters: []
       responses:
@@ -3650,6 +3655,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Error response (4XX)
+      security: []
       summary: Download a sample of the phishing threat feed (CSV)
       tags:
       - Databases - Threat Feed
@@ -3689,6 +3695,8 @@ paths:
     - url: https://files.whoisfreaks.com
   /v3.4/download/threat-feed/malware/sample:
     get:
+      description: Downloads a fixed sample of the malware threat feed. No API key
+        and no date are needed.
       operationId: downloadThreatFeedMalwareSample
       parameters: []
       responses:
@@ -3705,6 +3713,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Error response (4XX)
+      security: []
       summary: Download a sample of the malware threat feed (CSV)
       tags:
       - Databases - Threat Feed
@@ -3744,6 +3753,8 @@ paths:
     - url: https://files.whoisfreaks.com
   /v3.4/download/threat-feed/spam/sample:
     get:
+      description: Downloads a fixed sample of the spam threat feed. No API key and
+        no date are needed.
       operationId: downloadThreatFeedSpamSample
       parameters: []
       responses:
@@ -3760,6 +3771,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Error response (4XX)
+      security: []
       summary: Download a sample of the spam threat feed (CSV)
       tags:
       - Databases - Threat Feed
