@@ -19,6 +19,9 @@ docs/BulkGeolocationRequest.md
 docs/BulkWhoisItem.md
 docs/BulkWhoisRequest.md
 docs/BulkWhoisResponse.md
+docs/ContactDetail.md
+docs/ContactDetailsApi.md
+docs/ContactDetailsResponse.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DNSApi.md
@@ -81,6 +84,15 @@ docs/ReverseWhoisResponse.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SSLApi.md
+docs/SignupFraudDetectionApi.md
+docs/SignupFraudDomain.md
+docs/SignupFraudDomainReputation.md
+docs/SignupFraudDomainReputationPivotMatchesInner.md
+docs/SignupFraudEmail.md
+docs/SignupFraudIp.md
+docs/SignupFraudReason.md
+docs/SignupFraudRequest.md
+docs/SignupFraudResponse.md
 docs/SnapshotStatus.md
 docs/SslAlternateNames.md
 docs/SslAuthorityInfo.md
@@ -110,6 +122,7 @@ docs/WhoisRole.md
 git_push.sh
 src/WhoisFreaks.Test/Api/ASNWHOISApiTests.cs
 src/WhoisFreaks.Test/Api/AccountApiTests.cs
+src/WhoisFreaks.Test/Api/ContactDetailsApiTests.cs
 src/WhoisFreaks.Test/Api/DNSApiTests.cs
 src/WhoisFreaks.Test/Api/DatabasesASNWHOISApiTests.cs
 src/WhoisFreaks.Test/Api/DatabasesDNSApiTests.cs
@@ -127,6 +140,7 @@ src/WhoisFreaks.Test/Api/GeolocationApiTests.cs
 src/WhoisFreaks.Test/Api/IPReputationApiTests.cs
 src/WhoisFreaks.Test/Api/IPWHOISApiTests.cs
 src/WhoisFreaks.Test/Api/SSLApiTests.cs
+src/WhoisFreaks.Test/Api/SignupFraudDetectionApiTests.cs
 src/WhoisFreaks.Test/Api/SubdomainsApiTests.cs
 src/WhoisFreaks.Test/Api/TyposquattingApiTests.cs
 src/WhoisFreaks.Test/Api/WHOISApiTests.cs
@@ -143,6 +157,8 @@ src/WhoisFreaks.Test/Model/BulkGeolocationRequestTests.cs
 src/WhoisFreaks.Test/Model/BulkWhoisItemTests.cs
 src/WhoisFreaks.Test/Model/BulkWhoisRequestTests.cs
 src/WhoisFreaks.Test/Model/BulkWhoisResponseTests.cs
+src/WhoisFreaks.Test/Model/ContactDetailTests.cs
+src/WhoisFreaks.Test/Model/ContactDetailsResponseTests.cs
 src/WhoisFreaks.Test/Model/CountryMetadataTests.cs
 src/WhoisFreaks.Test/Model/CurrencyTests.cs
 src/WhoisFreaks.Test/Model/DatabaseFileStatusTests.cs
@@ -188,6 +204,14 @@ src/WhoisFreaks.Test/Model/ReverseDnsResponseTests.cs
 src/WhoisFreaks.Test/Model/ReverseWhoisResponseTests.cs
 src/WhoisFreaks.Test/Model/RiskCategoryTests.cs
 src/WhoisFreaks.Test/Model/RouteTests.cs
+src/WhoisFreaks.Test/Model/SignupFraudDomainReputationPivotMatchesInnerTests.cs
+src/WhoisFreaks.Test/Model/SignupFraudDomainReputationTests.cs
+src/WhoisFreaks.Test/Model/SignupFraudDomainTests.cs
+src/WhoisFreaks.Test/Model/SignupFraudEmailTests.cs
+src/WhoisFreaks.Test/Model/SignupFraudIpTests.cs
+src/WhoisFreaks.Test/Model/SignupFraudReasonTests.cs
+src/WhoisFreaks.Test/Model/SignupFraudRequestTests.cs
+src/WhoisFreaks.Test/Model/SignupFraudResponseTests.cs
 src/WhoisFreaks.Test/Model/SnapshotStatusTests.cs
 src/WhoisFreaks.Test/Model/SslAlternateNamesTests.cs
 src/WhoisFreaks.Test/Model/SslAuthorityInfoTests.cs
@@ -214,6 +238,7 @@ src/WhoisFreaks.Test/Model/WhoisRoleTests.cs
 src/WhoisFreaks.Test/WhoisFreaks.Test.csproj
 src/WhoisFreaks/Api/ASNWHOISApi.cs
 src/WhoisFreaks/Api/AccountApi.cs
+src/WhoisFreaks/Api/ContactDetailsApi.cs
 src/WhoisFreaks/Api/DNSApi.cs
 src/WhoisFreaks/Api/DatabasesASNWHOISApi.cs
 src/WhoisFreaks/Api/DatabasesDNSApi.cs
@@ -231,6 +256,7 @@ src/WhoisFreaks/Api/GeolocationApi.cs
 src/WhoisFreaks/Api/IPReputationApi.cs
 src/WhoisFreaks/Api/IPWHOISApi.cs
 src/WhoisFreaks/Api/SSLApi.cs
+src/WhoisFreaks/Api/SignupFraudDetectionApi.cs
 src/WhoisFreaks/Api/SubdomainsApi.cs
 src/WhoisFreaks/Api/TyposquattingApi.cs
 src/WhoisFreaks/Api/WHOISApi.cs
@@ -265,6 +291,8 @@ src/WhoisFreaks/Model/BulkGeolocationRequest.cs
 src/WhoisFreaks/Model/BulkWhoisItem.cs
 src/WhoisFreaks/Model/BulkWhoisRequest.cs
 src/WhoisFreaks/Model/BulkWhoisResponse.cs
+src/WhoisFreaks/Model/ContactDetail.cs
+src/WhoisFreaks/Model/ContactDetailsResponse.cs
 src/WhoisFreaks/Model/CountryMetadata.cs
 src/WhoisFreaks/Model/Currency.cs
 src/WhoisFreaks/Model/DatabaseFileStatus.cs
@@ -310,6 +338,14 @@ src/WhoisFreaks/Model/ReverseDnsResponse.cs
 src/WhoisFreaks/Model/ReverseWhoisResponse.cs
 src/WhoisFreaks/Model/RiskCategory.cs
 src/WhoisFreaks/Model/Route.cs
+src/WhoisFreaks/Model/SignupFraudDomain.cs
+src/WhoisFreaks/Model/SignupFraudDomainReputation.cs
+src/WhoisFreaks/Model/SignupFraudDomainReputationPivotMatchesInner.cs
+src/WhoisFreaks/Model/SignupFraudEmail.cs
+src/WhoisFreaks/Model/SignupFraudIp.cs
+src/WhoisFreaks/Model/SignupFraudReason.cs
+src/WhoisFreaks/Model/SignupFraudRequest.cs
+src/WhoisFreaks/Model/SignupFraudResponse.cs
 src/WhoisFreaks/Model/SnapshotStatus.cs
 src/WhoisFreaks/Model/SslAlternateNames.cs
 src/WhoisFreaks/Model/SslAuthorityInfo.cs
