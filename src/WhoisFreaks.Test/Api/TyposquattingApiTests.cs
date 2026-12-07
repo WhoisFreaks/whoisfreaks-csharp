@@ -55,6 +55,21 @@ namespace WhoisFreaks.Test.Api
         }
 
         /// <summary>
+        /// Test SubdomainTyposquatting
+        /// </summary>
+        [Fact]
+        public void SubdomainTyposquattingTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string? keyword = null;
+            //string? pattern = null;
+            //string? pageToken = null;
+            //int? fetchSize = null;
+            //var response = instance.SubdomainTyposquatting(keyword, pattern, pageToken, fetchSize);
+            //Assert.IsType<TyposquatSubdomainsResponse>(response);
+        }
+
+        /// <summary>
         /// Test Typosquatting
         /// </summary>
         [Fact]

@@ -100,10 +100,15 @@ namespace WhoisFreaks.Test.Api
         public void WhoisReverseTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //string keyword = null;
+            //string? keyword = null;
             //int? page = null;
             //string? format = null;
-            //var response = instance.WhoisReverse(keyword, page, format);
+            //string? email = null;
+            //string? owner = null;
+            //string? company = null;
+            //string? mode = null;
+            //bool? exact = null;
+            //var response = instance.WhoisReverse(keyword, page, format, email, owner, company, mode, exact);
             //Assert.IsType<ReverseWhoisResponse>(response);
         }
     }

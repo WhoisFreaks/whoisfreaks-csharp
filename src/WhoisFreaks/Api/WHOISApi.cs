@@ -98,27 +98,40 @@ namespace WhoisFreaks.Api
         /// <returns>ApiResponse of WhoisResponse</returns>
         ApiResponse<WhoisResponse> WhoisLiveWithHttpInfo(string domainName, string? format = default(string?));
         /// <summary>
-        /// Reverse WHOIS lookup by keyword
-        /// </summary>
-        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyword">Keyword to search across WHOIS records</param>
-        /// <param name="page">Page number (optional)</param>
-        /// <param name="format"> (optional)</param>
-        /// <returns>ReverseWhoisResponse</returns>
-        ReverseWhoisResponse WhoisReverse(string keyword, int? page = default(int?), string? format = default(string?));
-
-        /// <summary>
-        /// Reverse WHOIS lookup by keyword
+        /// Reverse WHOIS lookup by keyword, email, owner or company
         /// </summary>
         /// <remarks>
-        /// 
+        /// Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyword">Keyword to search across WHOIS records</param>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
         /// <param name="page">Page number (optional)</param>
         /// <param name="format"> (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or as a regex. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
+        /// <returns>ReverseWhoisResponse</returns>
+        ReverseWhoisResponse WhoisReverse(string? keyword = default(string?), int? page = default(int?), string? format = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?));
+
+        /// <summary>
+        /// Reverse WHOIS lookup by keyword, email, owner or company
+        /// </summary>
+        /// <remarks>
+        /// Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
+        /// <param name="page">Page number (optional)</param>
+        /// <param name="format"> (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or as a regex. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
         /// <returns>ApiResponse of ReverseWhoisResponse</returns>
-        ApiResponse<ReverseWhoisResponse> WhoisReverseWithHttpInfo(string keyword, int? page = default(int?), string? format = default(string?));
+        ApiResponse<ReverseWhoisResponse> WhoisReverseWithHttpInfo(string? keyword = default(string?), int? page = default(int?), string? format = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?));
         #endregion Synchronous Operations
     }
 
@@ -204,32 +217,42 @@ namespace WhoisFreaks.Api
         /// <returns>Task of ApiResponse (WhoisResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<WhoisResponse>> WhoisLiveWithHttpInfoAsync(string domainName, string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
-        /// Reverse WHOIS lookup by keyword
+        /// Reverse WHOIS lookup by keyword, email, owner or company
         /// </summary>
         /// <remarks>
-        /// 
+        /// Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyword">Keyword to search across WHOIS records</param>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
         /// <param name="page">Page number (optional)</param>
         /// <param name="format"> (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or as a regex. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ReverseWhoisResponse</returns>
-        System.Threading.Tasks.Task<ReverseWhoisResponse> WhoisReverseAsync(string keyword, int? page = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ReverseWhoisResponse> WhoisReverseAsync(string? keyword = default(string?), int? page = default(int?), string? format = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
-        /// Reverse WHOIS lookup by keyword
+        /// Reverse WHOIS lookup by keyword, email, owner or company
         /// </summary>
         /// <remarks>
-        /// 
+        /// Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyword">Keyword to search across WHOIS records</param>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
         /// <param name="page">Page number (optional)</param>
         /// <param name="format"> (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or as a regex. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ReverseWhoisResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReverseWhoisResponse>> WhoisReverseWithHttpInfoAsync(string keyword, int? page = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ReverseWhoisResponse>> WhoisReverseWithHttpInfoAsync(string? keyword = default(string?), int? page = default(int?), string? format = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -869,33 +892,39 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Reverse WHOIS lookup by keyword 
+        /// Reverse WHOIS lookup by keyword, email, owner or company Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyword">Keyword to search across WHOIS records</param>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
         /// <param name="page">Page number (optional)</param>
         /// <param name="format"> (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or as a regex. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
         /// <returns>ReverseWhoisResponse</returns>
-        public ReverseWhoisResponse WhoisReverse(string keyword, int? page = default(int?), string? format = default(string?))
+        public ReverseWhoisResponse WhoisReverse(string? keyword = default(string?), int? page = default(int?), string? format = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?))
         {
-            WhoisFreaks.Client.ApiResponse<ReverseWhoisResponse> localVarResponse = WhoisReverseWithHttpInfo(keyword, page, format);
+            WhoisFreaks.Client.ApiResponse<ReverseWhoisResponse> localVarResponse = WhoisReverseWithHttpInfo(keyword, page, format, email, owner, company, mode, exact);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Reverse WHOIS lookup by keyword 
+        /// Reverse WHOIS lookup by keyword, email, owner or company Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyword">Keyword to search across WHOIS records</param>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
         /// <param name="page">Page number (optional)</param>
         /// <param name="format"> (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or as a regex. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
         /// <returns>ApiResponse of ReverseWhoisResponse</returns>
-        public WhoisFreaks.Client.ApiResponse<ReverseWhoisResponse> WhoisReverseWithHttpInfo(string keyword, int? page = default(int?), string? format = default(string?))
+        public WhoisFreaks.Client.ApiResponse<ReverseWhoisResponse> WhoisReverseWithHttpInfo(string? keyword = default(string?), int? page = default(int?), string? format = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?))
         {
-            // verify the required parameter 'keyword' is set
-            if (keyword == null)
-                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'keyword' when calling WHOISApi->WhoisReverse");
-
             WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
@@ -912,7 +941,10 @@ namespace WhoisFreaks.Api
             var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "keyword", keyword));
+            if (keyword != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "keyword", keyword));
+            }
             if (page != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
@@ -920,6 +952,26 @@ namespace WhoisFreaks.Api
             if (format != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (email != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "email", email));
+            }
+            if (owner != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "owner", owner));
+            }
+            if (company != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "company", company));
+            }
+            if (mode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "mode", mode));
+            }
+            if (exact != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "exact", exact));
             }
 
             // authentication (ApiKeyAuth) required
@@ -943,35 +995,41 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
-        /// Reverse WHOIS lookup by keyword 
+        /// Reverse WHOIS lookup by keyword, email, owner or company Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyword">Keyword to search across WHOIS records</param>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
         /// <param name="page">Page number (optional)</param>
         /// <param name="format"> (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or as a regex. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ReverseWhoisResponse</returns>
-        public async System.Threading.Tasks.Task<ReverseWhoisResponse> WhoisReverseAsync(string keyword, int? page = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ReverseWhoisResponse> WhoisReverseAsync(string? keyword = default(string?), int? page = default(int?), string? format = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            WhoisFreaks.Client.ApiResponse<ReverseWhoisResponse> localVarResponse = await WhoisReverseWithHttpInfoAsync(keyword, page, format, cancellationToken).ConfigureAwait(false);
+            WhoisFreaks.Client.ApiResponse<ReverseWhoisResponse> localVarResponse = await WhoisReverseWithHttpInfoAsync(keyword, page, format, email, owner, company, mode, exact, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Reverse WHOIS lookup by keyword 
+        /// Reverse WHOIS lookup by keyword, email, owner or company Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyword">Keyword to search across WHOIS records</param>
+        /// <param name="keyword">Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)</param>
         /// <param name="page">Page number (optional)</param>
         /// <param name="format"> (optional)</param>
+        /// <param name="email">Email address in the WHOIS record, matched exactly or as a regex. (optional)</param>
+        /// <param name="owner">Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="company">Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)</param>
+        /// <param name="mode">default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)</param>
+        /// <param name="exact">Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ReverseWhoisResponse)</returns>
-        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<ReverseWhoisResponse>> WhoisReverseWithHttpInfoAsync(string keyword, int? page = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<ReverseWhoisResponse>> WhoisReverseWithHttpInfoAsync(string? keyword = default(string?), int? page = default(int?), string? format = default(string?), string? email = default(string?), string? owner = default(string?), string? company = default(string?), string? mode = default(string?), bool? exact = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            // verify the required parameter 'keyword' is set
-            if (keyword == null)
-                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'keyword' when calling WHOISApi->WhoisReverse");
-
 
             WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
 
@@ -990,7 +1048,10 @@ namespace WhoisFreaks.Api
             var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "keyword", keyword));
+            if (keyword != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "keyword", keyword));
+            }
             if (page != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
@@ -998,6 +1059,26 @@ namespace WhoisFreaks.Api
             if (format != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (email != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "email", email));
+            }
+            if (owner != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "owner", owner));
+            }
+            if (company != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "company", company));
+            }
+            if (mode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "mode", mode));
+            }
+            if (exact != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "exact", exact));
             }
 
             // authentication (ApiKeyAuth) required

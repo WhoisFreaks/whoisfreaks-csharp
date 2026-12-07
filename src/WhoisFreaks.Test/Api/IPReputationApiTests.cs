@@ -67,6 +67,18 @@ namespace WhoisFreaks.Test.Api
         }
 
         /// <summary>
+        /// Test BulkIpReputationV2
+        /// </summary>
+        [Fact]
+        public void BulkIpReputationV2Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //BulkIpReputationV2Request bulkIpReputationV2Request = null;
+            //var response = instance.BulkIpReputationV2(bulkIpReputationV2Request);
+            //Assert.IsType<List<IpReputationResponse>>(response);
+        }
+
+        /// <summary>
         /// Test IpReputation
         /// </summary>
         [Fact]
@@ -75,6 +87,18 @@ namespace WhoisFreaks.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string ip = null;
             //var response = instance.IpReputation(ip);
+            //Assert.IsType<IpReputationResponse>(response);
+        }
+
+        /// <summary>
+        /// Test IpReputationV2
+        /// </summary>
+        [Fact]
+        public void IpReputationV2Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string ip = null;
+            //var response = instance.IpReputationV2(ip);
             //Assert.IsType<IpReputationResponse>(response);
         }
     }

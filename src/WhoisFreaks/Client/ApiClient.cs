@@ -198,6 +198,43 @@ namespace WhoisFreaks.Client
     {
         private readonly string _baseUrl;
 
+        private static readonly AsyncLocal<StreamTarget> _streamTarget = new AsyncLocal<StreamTarget>();
+
+        private sealed class StreamTarget
+        {
+            public Stream Body;
+        }
+
+        public static async Task<Stream> StreamAsync(Func<Task> call)
+        {
+            var target = new StreamTarget();
+            _streamTarget.Value = target;
+            try
+            {
+                await call().ConfigureAwait(false);
+            }
+            finally
+            {
+                _streamTarget.Value = null;
+            }
+            return target.Body;
+        }
+
+        public static Stream Stream(Action call)
+        {
+            var target = new StreamTarget();
+            _streamTarget.Value = target;
+            try
+            {
+                call();
+            }
+            finally
+            {
+                _streamTarget.Value = null;
+            }
+            return target.Body;
+        }
+
         private readonly HttpClientHandler _httpClientHandler;
         private readonly HttpClient _httpClient;
         private readonly bool _disposeClient;
@@ -425,10 +462,10 @@ namespace WhoisFreaks.Client
         partial void InterceptRequest(HttpRequestMessage req);
         partial void InterceptResponse(HttpRequestMessage req, HttpResponseMessage response);
 
-        private async Task<ApiResponse<T>> ToApiResponse<T>(HttpResponseMessage response, object responseData, Uri uri)
+        private async Task<ApiResponse<T>> ToApiResponse<T>(HttpResponseMessage response, object responseData, Uri uri, bool readContent = true)
         {
             T result = (T) responseData;
-            string rawContent = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+            string rawContent = readContent ? await response.Content.ReadAsStringAsync().ConfigureAwait(false) : null;
 
             var transformed = new ApiResponse<T>(response.StatusCode, new Multimap<string, string>(), result, rawContent)
             {
@@ -516,12 +553,19 @@ namespace WhoisFreaks.Client
 
                 InterceptRequest(req);
 
+                var streamTarget = _streamTarget.Value;
+                if (streamTarget != null && streamTarget.Body != null)
+                {
+                    streamTarget = null;
+                }
+                var completion = streamTarget != null ? HttpCompletionOption.ResponseHeadersRead : HttpCompletionOption.ResponseContentRead;
+
                 HttpResponseMessage response;
                 if (RetryConfiguration.AsyncRetryPolicy != null)
                 {
                     var policy = RetryConfiguration.AsyncRetryPolicy;
                     var policyResult = await policy
-                        .ExecuteAndCaptureAsync(() => _httpClient.SendAsync(req, finalToken))
+                        .ExecuteAndCaptureAsync(() => _httpClient.SendAsync(req, completion, finalToken))
                         .ConfigureAwait(false);
                     response = (policyResult.Outcome == OutcomeType.Successful) ?
                         policyResult.Result : new HttpResponseMessage()
@@ -532,12 +576,19 @@ namespace WhoisFreaks.Client
                 }
                 else
                 {
-                    response = await _httpClient.SendAsync(req, finalToken).ConfigureAwait(false);
+                    response = await _httpClient.SendAsync(req, completion, finalToken).ConfigureAwait(false);
                 }
 
                 if (!response.IsSuccessStatusCode)
                 {
                     return await ToApiResponse<T>(response, default(T), req.RequestUri).ConfigureAwait(false);
+                }
+
+                if (streamTarget != null)
+                {
+                    streamTarget.Body = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+                    InterceptResponse(req, response);
+                    return await ToApiResponse<T>(response, default(T), req.RequestUri, false).ConfigureAwait(false);
                 }
 
                 object responseData = await deserializer.Deserialize<T>(response).ConfigureAwait(false);

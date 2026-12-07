@@ -84,6 +84,40 @@ namespace WhoisFreaks.Test.Api
         }
 
         /// <summary>
+        /// Test DnsHistoricalV22
+        /// </summary>
+        [Fact]
+        public void DnsHistoricalV22Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string domainName = null;
+            //string type = null;
+            //int? page = null;
+            //string? sort = null;
+            //string? sortBy = null;
+            //string? format = null;
+            //var response = instance.DnsHistoricalV22(domainName, type, page, sort, sortBy, format);
+            //Assert.IsType<HistoricalDnsResponseV22>(response);
+        }
+
+        /// <summary>
+        /// Test DnsHistoricalV23
+        /// </summary>
+        [Fact]
+        public void DnsHistoricalV23Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string domainName = null;
+            //string type = null;
+            //int? page = null;
+            //string? sort = null;
+            //string? sortBy = null;
+            //string? format = null;
+            //var response = instance.DnsHistoricalV23(domainName, type, page, sort, sortBy, format);
+            //Assert.IsType<HistoricalDnsResponseV22>(response);
+        }
+
+        /// <summary>
         /// Test DnsLive
         /// </summary>
         [Fact]
@@ -110,8 +144,45 @@ namespace WhoisFreaks.Test.Api
             //bool? exact = null;
             //int? page = null;
             //string? format = null;
-            //var response = instance.DnsReverse(value, type, exact, page, format);
+            //string? sort = null;
+            //var response = instance.DnsReverse(value, type, exact, page, format, sort);
             //Assert.IsType<ReverseDnsResponse>(response);
+        }
+
+        /// <summary>
+        /// Test DnsReverseV22
+        /// </summary>
+        [Fact]
+        public void DnsReverseV22Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string value = null;
+            //string type = null;
+            //bool? exact = null;
+            //int? page = null;
+            //string? sort = null;
+            //string? sortBy = null;
+            //string? format = null;
+            //var response = instance.DnsReverseV22(value, type, exact, page, sort, sortBy, format);
+            //Assert.IsType<ReverseDnsResponseV22>(response);
+        }
+
+        /// <summary>
+        /// Test DnsReverseV23
+        /// </summary>
+        [Fact]
+        public void DnsReverseV23Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string value = null;
+            //string type = null;
+            //bool? exact = null;
+            //int? page = null;
+            //string? sort = null;
+            //string? sortBy = null;
+            //string? format = null;
+            //var response = instance.DnsReverseV23(value, type, exact, page, sort, sortBy, format);
+            //Assert.IsType<ReverseDnsResponseV23>(response);
         }
     }
 }

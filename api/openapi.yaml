@@ -76,6 +76,9 @@ tags:
   name: Databases - IP Security
 - description: "Daily phishing, malware and spam threat feeds"
   name: Databases - Threat Feed
+- description: Stream database files and threat feeds as plain CSV text instead of
+    downloading a gzip file
+  name: Databases - Streaming
 paths:
   /v2.0/whois/live:
     get:
@@ -319,12 +322,15 @@ paths:
           - soa
           type: string
         style: form
-      - explode: true
+      - description: "Set true to match value exactly. Defaults to false, where value\
+          \ is treated as a pattern and '*' matches any characters. Ignored for A\
+          \ and AAAA records, which always match the IP."
+        explode: true
         in: query
         name: exact
         required: false
         schema:
-          default: true
+          default: false
           type: boolean
         style: form
       - example: 1
@@ -347,6 +353,17 @@ paths:
           - xml
           type: string
         style: form
+      - description: Sort direction. Omit to leave the results unsorted.
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -361,6 +378,403 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Error response (4XX)
       summary: Reverse DNS Lookup
+      tags:
+      - DNS
+  /v2.2/dns/historical:
+    get:
+      description: "Same records as /v2.0/dns/historical, with two differences. Each\
+        \ entry reports firstSeen and lastSeen instead of queryTime, and the results\
+        \ can be sorted. 2 credits per page (100 records/page)."
+      operationId: dnsHistoricalV22
+      parameters:
+      - description: Domain to look up.
+        example: whoisfreaks.com
+        explode: true
+        in: query
+        name: domainName
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: "Comma separated DNS record types to return, for example A,MX,TXT.\
+          \ Defaults to all."
+        example: "A,MX,TXT"
+        explode: true
+        in: query
+        name: type
+        required: true
+        schema:
+          default: all
+          type: string
+        style: form
+      - description: Page of results to return. Defaults to 1.
+        example: 1
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          type: integer
+        style: form
+      - description: Sort direction. Omit to leave the results unsorted.
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+        style: form
+      - description: Field to sort on. Only applies when sort is given.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          default: lastSeen
+          enum:
+          - firstSeen
+          - lastSeen
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: format
+        required: false
+        schema:
+          default: json
+          enum:
+          - json
+          - xml
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoricalDnsResponseV2_2'
+          description: Successful response
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Historical DNS Lookup (v2.2)
+      tags:
+      - DNS
+  /v2.3/dns/historical:
+    get:
+      description: "Same response as /v2.2/dns/historical. The difference is in error\
+        \ handling. Up to v2.2 a query that failed or ran past the server time limit\
+        \ still returned HTTP 200 with totalRecords 0, which was indistinguishable\
+        \ from a domain with no history. From v2.3 that case returns HTTP 408 instead.\
+        \ 2 credits per page (100 records/page)."
+      operationId: dnsHistoricalV23
+      parameters:
+      - description: Domain to look up.
+        example: whoisfreaks.com
+        explode: true
+        in: query
+        name: domainName
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: "Comma separated DNS record types to return, for example A,MX,TXT.\
+          \ Defaults to all."
+        example: "A,MX,TXT"
+        explode: true
+        in: query
+        name: type
+        required: true
+        schema:
+          default: all
+          type: string
+        style: form
+      - description: Page of results to return. Defaults to 1.
+        example: 1
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          type: integer
+        style: form
+      - description: Sort direction. Omit to leave the results unsorted.
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+        style: form
+      - description: Field to sort on. Only applies when sort is given.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          default: lastSeen
+          enum:
+          - firstSeen
+          - lastSeen
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: format
+        required: false
+        schema:
+          default: json
+          enum:
+          - json
+          - xml
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoricalDnsResponseV2_2'
+          description: Successful response
+        "408":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The query ran past the server time limit and was cancelled
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Historical DNS Lookup (v2.3)
+      tags:
+      - DNS
+  /v2.2/dns/reverse:
+    get:
+      description: "Same search as /v2.1/dns/reverse. Each entry reports firstSeen\
+        \ and lastSeen instead of queryTime, and the results can be sorted. 5 credits\
+        \ per page."
+      operationId: dnsReverseV22
+      parameters:
+      - description: "IP, CIDR, or record value"
+        example: 8.8.8.8
+        explode: true
+        in: query
+        name: value
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: DNS record type to search by.
+        explode: true
+        in: query
+        name: type
+        required: true
+        schema:
+          enum:
+          - a
+          - mx
+          - cname
+          - ns
+          - aaaa
+          - txt
+          - soa
+          type: string
+        style: form
+      - description: "Set true to match value exactly. Defaults to false, where value\
+          \ is treated as a pattern and '*' matches any characters. Ignored for A\
+          \ and AAAA records, which always match the IP."
+        explode: true
+        in: query
+        name: exact
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: Page of results to return. Defaults to 1.
+        example: 1
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          type: integer
+        style: form
+      - description: Sort direction. Omit to leave the results unsorted.
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+        style: form
+      - description: Field to sort on. Only applies when sort is given.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          default: lastSeen
+          enum:
+          - firstSeen
+          - lastSeen
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: format
+        required: false
+        schema:
+          default: json
+          enum:
+          - json
+          - xml
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReverseDnsResponseV2_2'
+          description: Successful response
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Reverse DNS Lookup (v2.2)
+      tags:
+      - DNS
+  /v2.3/dns/reverse:
+    get:
+      description: "Same search as /v2.2/dns/reverse, with a bounded total. Counting\
+        \ every match of a broad search can take minutes, so from v2.3 the count stops\
+        \ at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped\
+        \ is true the real total is higher than totalRecords and totalPages is capped\
+        \ with it. Earlier versions still return the exact total. A query that runs\
+        \ past the server time limit returns HTTP 408. 5 credits per page."
+      operationId: dnsReverseV23
+      parameters:
+      - description: "IP, CIDR, or record value"
+        example: 8.8.8.8
+        explode: true
+        in: query
+        name: value
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: DNS record type to search by.
+        explode: true
+        in: query
+        name: type
+        required: true
+        schema:
+          enum:
+          - a
+          - mx
+          - cname
+          - ns
+          - aaaa
+          - txt
+          - soa
+          type: string
+        style: form
+      - description: "Set true to match value exactly. Defaults to false, where value\
+          \ is treated as a pattern and '*' matches any characters. Ignored for A\
+          \ and AAAA records, which always match the IP."
+        explode: true
+        in: query
+        name: exact
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: Page of results to return. Defaults to 1.
+        example: 1
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          type: integer
+        style: form
+      - description: Sort direction. Omit to leave the results unsorted.
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+        style: form
+      - description: Field to sort on. Only applies when sort is given.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          default: lastSeen
+          enum:
+          - firstSeen
+          - lastSeen
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: format
+        required: false
+        schema:
+          default: json
+          enum:
+          - json
+          - xml
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReverseDnsResponseV2_3'
+          description: Successful response
+        "408":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The query ran past the server time limit and was cancelled
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Reverse DNS Lookup (v2.3)
       tags:
       - DNS
   /v2.0/dns/bulk/live:
@@ -594,6 +1008,126 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Invalid API key
       summary: Typosquatting Lookup
+      tags:
+      - Typosquatting
+  /v3.0/subdomains/typos:
+    get:
+      description: "Find subdomains that carry a typo variant of a brand as one of\
+        \ their labels, such as login.paypa1.example.com. Phishing pages often hide\
+        \ the brand in the subdomain of an unrelated domain, so these hosts never\
+        \ show up in a domain typosquatting search. Pass either keyword or pattern,\
+        \ not both. 5 credits per page."
+      operationId: subdomainTyposquatting
+      parameters:
+      - description: "Brand or label to find typo variants for. 3 to 63 characters,\
+          \ letters, digits and hyphens, a single label with no dots, and it cannot\
+          \ start or end with a hyphen."
+        example: paypal
+        explode: true
+        in: query
+        name: keyword
+        required: false
+        schema:
+          maxLength: 63
+          minLength: 3
+          type: string
+        style: form
+      - description: "Wildcard search string, where '*' matches any characters and\
+          \ '?' matches one. At most 2 wildcards, at least 5 characters besides the\
+          \ wildcards, and no more than 63 characters in total."
+        example: paypa*
+        explode: true
+        in: query
+        name: pattern
+        required: false
+        schema:
+          maxLength: 63
+          minLength: 5
+          type: string
+        style: form
+      - description: "Token from nextPageToken in the previous response, needed from\
+          \ page 2 onward. Send it with the original keyword or pattern."
+        explode: true
+        in: query
+        name: pageToken
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Subdomains per page. 100 when the parameter is left out, and\
+          \ values above 10000 are capped at 10000."
+        explode: true
+        in: query
+        name: fetch_size
+        required: false
+        schema:
+          default: 100
+          maximum: 10000
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                status: true
+                totalRecords: 98387
+                currentPage: 1
+                totalPages: 984
+                hasNextPage: true
+                nextPageToken: eyJkb21haW5OYW1lIjoiMTBya3dzd3BxZi5paGdrZ3BucS5wYXlwYXkuY29wcGVycG9pc29uc2t5LmZpdCIsImN1cnJlbnRQYWdlIjoxLCJ0b3RhbFJlY29yZHMiOjk4Mzg3fQ==
+                subdomains:
+                - subdomain: 001.paypal.acruefix.com
+                  domain: acruefix.com
+                  status: inactive
+                  firstSeen: 2023-07-11
+                  lastSeen: 2025-10-01
+                  inactiveFrom: 2025-10-01
+                - subdomain: 017067bc272d5376afa25eb4.pypal.mmscloudtest.com
+                  domain: mmscloudtest.com
+                  status: inactive
+                  firstSeen: 2024-08-12
+                  lastSeen: 2025-11-04
+                  inactiveFrom: 2025-11-04
+                - subdomain: 01reportes.paypal.antimoney-laundering.org
+                  domain: antimoney-laundering.org
+                  status: active
+                  firstSeen: 2026-02-06
+                  lastSeen: 2026-10-02
+                - subdomain: 03c93e5d.paypal.carbonouomo.com.br
+                  domain: carbonouomo.com.br
+                  status: active
+                  firstSeen: 2025-08-26
+                  lastSeen: 2026-07-21
+              schema:
+                $ref: '#/components/schemas/TyposquatSubdomainsResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Invalid API key
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not found
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too many requests
+      summary: Subdomain Typosquatting Lookup
       tags:
       - Typosquatting
   /v1.0/ssl/live:
@@ -841,6 +1375,307 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Error response (4XX)
       summary: Bulk IP Reputation
+      tags:
+      - IP Reputation
+  /v2.0/security:
+    get:
+      description: "Same lookup as /v1.0/security on a restructured response. The\
+        \ ASN block moves to the top level as asn, network gains the announced route\
+        \ prefix with the anycast and CDN flags, and the security block uses the newer\
+        \ field names with the added VPN, relay, residential proxy, bot and corporate\
+        \ gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes,\
+        \ num_of_ipv6_routes and network.company are only in v1.0. 1 credit."
+      operationId: ipReputationV2
+      parameters:
+      - description: IP address to look up.
+        example: 8.8.8.8
+        explode: true
+        in: query
+        name: ip
+        required: true
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                ip: 8.8.8.8
+                security:
+                  threat_score: 5
+                  is_tor: false
+                  is_proxy: false
+                  proxy_provider_names: []
+                  proxy_confidence_score: 0
+                  proxy_last_seen: ""
+                  proxy_days_seen_30d: 0
+                  proxy_days_seen_7d: 0
+                  proxy_provider_count_30d: 0
+                  is_residential_proxy: false
+                  is_vpn: false
+                  vpn_provider_names: []
+                  vpn_confidence_score: 0
+                  vpn_last_seen: ""
+                  is_relay: false
+                  relay_provider_name: ""
+                  is_anonymous: false
+                  is_known_attacker: false
+                  is_bot: false
+                  bot_confidence_score: 0
+                  bot_operator_name: ""
+                  bot_type: ""
+                  is_known_good_bot: false
+                  bot_last_seen: ""
+                  is_spam: false
+                  is_cloud_provider: true
+                  cloud_provider_name: Google LLC
+                  is_corporate_gateway: false
+                  corporate_gateway_type: ""
+                  corporate_gateway_provider_name: ""
+                location:
+                  continent_code: NA
+                  continent_name: North America
+                  country_code2: US
+                  country_code3: USA
+                  country_name: United States
+                  country_name_official: United States of America
+                  country_capital: "Washington, D.C."
+                  state_prov: California
+                  state_code: US-CA
+                  district: Santa Clara
+                  city: Mountain View
+                  locality: Mountain View
+                  accuracy_radius: "26.181"
+                  confidence: low
+                  zipcode: 94043-1351
+                  latitude: "37.42240"
+                  longitude: "-122.08421"
+                  is_eu: false
+                  geoname_id: "6301403"
+                  country_emoji: 🇺🇸
+                network:
+                  connection_type: ""
+                  route: 8.8.8.0/24
+                  is_anycast: true
+                  is_cdn: false
+                  cdn_provider_name: ""
+                asn:
+                  as_number: AS15169
+                  organization: Google LLC
+                  country: US
+                  type: HOSTING
+                  domain: google.com
+                  date_allocated: 2000-03-30
+                  rir: ARIN
+              schema:
+                $ref: '#/components/schemas/IpReputationResponse'
+          description: Successful response
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: IP Reputation Lookup (v2.0)
+      tags:
+      - IP Reputation
+    post:
+      description: "Up to 100 IPs, returning the same entry as GET /v2.0/security\
+        \ for each one. An invalid IP returns an error object for that entry only;\
+        \ the rest are still returned. 1 credit per IP."
+      operationId: bulkIpReputationV2
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            example:
+              ips:
+              - 1.1.1.1
+              - 2.2.2.2
+              - 8.8.8.8
+            schema:
+              $ref: '#/components/schemas/bulkIpReputationV2_request'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+              - ip: 8.8.8.8
+                location:
+                  continent_code: NA
+                  continent_name: North America
+                  country_code2: US
+                  country_code3: USA
+                  country_name: United States
+                  country_name_official: United States of America
+                  country_capital: "Washington, D.C."
+                  state_prov: California
+                  state_code: US-CA
+                  district: Santa Clara
+                  city: Mountain View
+                  locality: Mountain View
+                  accuracy_radius: "38.15"
+                  confidence: low
+                  zipcode: 94043-1351
+                  latitude: "37.42240"
+                  longitude: "-122.08421"
+                  is_eu: false
+                  geoname_id: "6301403"
+                  country_emoji: 🇺🇸
+                network:
+                  connection_type: ""
+                  route: 8.8.8.0/24
+                  is_anycast: true
+                asn:
+                  as_number: AS15169
+                  organization: Google LLC
+                  country: US
+                  type: BUSINESS
+                  domain: google.com
+                  date_allocated: 2000-03-30
+                  rir: ARIN
+                security:
+                  threat_score: 0
+                  is_tor: false
+                  is_proxy: false
+                  proxy_provider_names: []
+                  proxy_confidence_score: 0
+                  proxy_last_seen: ""
+                  is_residential_proxy: false
+                  is_vpn: false
+                  vpn_provider_names: []
+                  vpn_confidence_score: 0
+                  vpn_last_seen: ""
+                  is_relay: false
+                  relay_provider_name: ""
+                  is_anonymous: false
+                  is_known_attacker: false
+                  is_bot: false
+                  is_spam: false
+                  is_cloud_provider: false
+                  cloud_provider_name: ""
+              - ip: 2.2.2.2
+                location:
+                  continent_code: NA
+                  continent_name: North America
+                  country_code2: US
+                  country_code3: USA
+                  country_name: United States
+                  country_name_official: United States of America
+                  country_capital: "Washington, D.C."
+                  state_prov: California
+                  state_code: US-CA
+                  district: Redwood Shores
+                  city: Redwood City
+                  locality: Redwood City
+                  accuracy_radius: "21.997"
+                  confidence: low
+                  zipcode: 94065-1600
+                  latitude: "37.53073"
+                  longitude: "-122.26245"
+                  is_eu: false
+                  geoname_id: "5370560"
+                  country_emoji: 🇺🇸
+                network:
+                  connection_type: ""
+                  route: ""
+                  is_anycast: false
+                asn:
+                  as_number: AS0
+                  organization: ""
+                  country: ""
+                  type: ""
+                  domain: ""
+                  date_allocated: ""
+                  rir: ""
+                security:
+                  threat_score: 30
+                  is_tor: false
+                  is_proxy: false
+                  proxy_provider_names: []
+                  proxy_confidence_score: 0
+                  proxy_last_seen: ""
+                  is_residential_proxy: false
+                  is_vpn: false
+                  vpn_provider_names: []
+                  vpn_confidence_score: 0
+                  vpn_last_seen: ""
+                  is_relay: false
+                  relay_provider_name: ""
+                  is_anonymous: false
+                  is_known_attacker: true
+                  is_bot: false
+                  is_spam: false
+                  is_cloud_provider: false
+                  cloud_provider_name: ""
+              - ip: 1.1.1.1
+                location:
+                  continent_code: OC
+                  continent_name: Oceania
+                  country_code2: AU
+                  country_code3: AUS
+                  country_name: Australia
+                  country_name_official: Commonwealth of Australia
+                  country_capital: Canberra
+                  state_prov: Queensland
+                  state_code: AU-QLD
+                  district: Brisbane
+                  city: South Brisbane
+                  locality: South Brisbane
+                  accuracy_radius: "29.565"
+                  confidence: low
+                  zipcode: "4101"
+                  latitude: "-27.47306"
+                  longitude: "153.01421"
+                  is_eu: false
+                  geoname_id: "10113228"
+                  country_emoji: 🇦🇺
+                network:
+                  connection_type: ""
+                  route: 1.1.1.0/24
+                  is_anycast: true
+                asn:
+                  as_number: AS13335
+                  organization: "Cloudflare, Inc."
+                  country: US
+                  type: BUSINESS
+                  domain: cloudflare.com
+                  date_allocated: 2010-07-14
+                  rir: ARIN
+                security:
+                  threat_score: 5
+                  is_tor: false
+                  is_proxy: false
+                  proxy_provider_names: []
+                  proxy_confidence_score: 0
+                  proxy_last_seen: ""
+                  is_residential_proxy: false
+                  is_vpn: false
+                  vpn_provider_names: []
+                  vpn_confidence_score: 0
+                  vpn_last_seen: ""
+                  is_relay: false
+                  relay_provider_name: ""
+                  is_anonymous: false
+                  is_known_attacker: false
+                  is_bot: false
+                  is_spam: false
+                  is_cloud_provider: true
+                  cloud_provider_name: "Cloudflare, Inc."
+              schema:
+                items:
+                  $ref: '#/components/schemas/IpReputationResponse'
+                type: array
+          description: Successful response
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Bulk IP Reputation (v2.0)
       tags:
       - IP Reputation
   /v1/domain/security:
@@ -2438,14 +3273,18 @@ paths:
       - WHOIS
   /v2.0/whois/reverse:
     get:
+      description: "Find every domain whose WHOIS record carries a keyword, email,\
+        \ owner name or company. Pass exactly one of keyword, email, owner or company.\
+        \ Results are paginated 100 domains per page."
       operationId: whoisReverse
       parameters:
-      - description: Keyword to search across WHOIS records
+      - description: Domain keyword to search for. Matches every domain that contains
+          it unless exact is true.
         example: whoisfreaks
         explode: true
         in: query
         name: keyword
-        required: true
+        required: false
         schema:
           type: string
         style: form
@@ -2468,6 +3307,56 @@ paths:
           - xml
           type: string
         style: form
+      - description: "Email address in the WHOIS record, matched exactly or as a regex."
+        explode: true
+        in: query
+        name: email
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Owner (registrant) name in the WHOIS record. Matched as a phrase
+          unless exact is true.
+        explode: true
+        in: query
+        name: owner
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Company name in the WHOIS record. Matched as a phrase unless
+          exact is true.
+        explode: true
+        in: query
+        name: company
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "default returns each full WHOIS record. mini returns only num,\
+          \ domain_name, create_date, update_date, expiry_date and the registrant's\
+          \ name, email and company_name."
+        explode: true
+        in: query
+        name: mode
+        required: false
+        schema:
+          default: default
+          enum:
+          - default
+          - mini
+          type: string
+        style: form
+      - description: "Set true to match keyword, owner or company exactly. Defaults\
+          \ to false."
+        explode: true
+        in: query
+        name: exact
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
       responses:
         "200":
           content:
@@ -2475,7 +3364,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ReverseWhoisResponse'
           description: Reverse WHOIS results (paginated)
-      summary: Reverse WHOIS lookup by keyword
+      summary: "Reverse WHOIS lookup by keyword, email, owner or company"
       tags:
       - WHOIS
   /v3.4/download/threat-feed/phishing:
@@ -2643,6 +3532,1942 @@ paths:
       - Databases - Threat Feed
     servers:
     - url: https://files.whoisfreaks.com
+  /v3.4/stream/threat-feed/phishing:
+    get:
+      description: "Streams the daily phishing threat feed for a given date. Rows\
+        \ are streamed as plain uncompressed CSV text, so a parser can start on the\
+        \ first row while the rest is still arriving. Use offset and limit to walk\
+        \ the file in pages."
+      operationId: streamThreatFeedPhishing
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream the daily phishing threat feed (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.4/stream/threat-feed/phishing/sample:
+    get:
+      description: "Streams a fixed sample of the phishing threat feed. No API key\
+        \ and no date are needed, so it is the quickest way to check the schema. Rows\
+        \ are streamed as plain uncompressed CSV text, so a parser can start on the\
+        \ first row while the rest is still arriving. Use offset and limit to walk\
+        \ the file in pages."
+      operationId: streamThreatFeedPhishingSample
+      parameters:
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of the phishing threat feed (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.4/stream/threat-feed/malware:
+    get:
+      description: "Streams the daily malware threat feed for a given date. Rows are\
+        \ streamed as plain uncompressed CSV text, so a parser can start on the first\
+        \ row while the rest is still arriving. Use offset and limit to walk the file\
+        \ in pages."
+      operationId: streamThreatFeedMalware
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream the daily malware threat feed (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.4/stream/threat-feed/malware/sample:
+    get:
+      description: "Streams a fixed sample of the malware threat feed. No API key\
+        \ and no date are needed, so it is the quickest way to check the schema. Rows\
+        \ are streamed as plain uncompressed CSV text, so a parser can start on the\
+        \ first row while the rest is still arriving. Use offset and limit to walk\
+        \ the file in pages."
+      operationId: streamThreatFeedMalwareSample
+      parameters:
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of the malware threat feed (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.4/stream/threat-feed/spam:
+    get:
+      description: "Streams the daily spam threat feed for a given date. Rows are\
+        \ streamed as plain uncompressed CSV text, so a parser can start on the first\
+        \ row while the rest is still arriving. Use offset and limit to walk the file\
+        \ in pages."
+      operationId: streamThreatFeedSpam
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream the daily spam threat feed (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.4/stream/threat-feed/spam/sample:
+    get:
+      description: "Streams a fixed sample of the spam threat feed. No API key and\
+        \ no date are needed, so it is the quickest way to check the schema. Rows\
+        \ are streamed as plain uncompressed CSV text, so a parser can start on the\
+        \ first row while the rest is still arriving. Use offset and limit to walk\
+        \ the file in pages."
+      operationId: streamThreatFeedSpamSample
+      parameters:
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of the spam threat feed (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/gtld:
+    get:
+      description: "Streams the daily file of newly registered gTLD domains for a\
+        \ given date. Pass whois=true for the full WHOIS record with a CSV header,\
+        \ or whois=false for domain names only. Rows are streamed as plain uncompressed\
+        \ CSV text, so a parser can start on the first row while the rest is still\
+        \ arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerGtld
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream newly registered gTLD domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/gtld/cleaned:
+    get:
+      description: "Streams the daily file of cleaned newly registered gTLD domains\
+        \ for a given date. Pass whois=true for the full WHOIS record with a CSV header,\
+        \ or whois=false for domain names only. Rows are streamed as plain uncompressed\
+        \ CSV text, so a parser can start on the first row while the rest is still\
+        \ arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerGtldCleaned
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream cleaned newly registered gTLD domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/gtld/cleaned/email:
+    get:
+      description: "Streams the daily file of cleaned newly registered gTLD domains\
+        \ with an email for a given date. Pass whois=true for the full WHOIS record\
+        \ with a CSV header, or whois=false for domain names only. Rows are streamed\
+        \ as plain uncompressed CSV text, so a parser can start on the first row while\
+        \ the rest is still arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerGtldCleanedEmail
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream cleaned newly registered gTLD domains with an email (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/gtld/cleaned/phone:
+    get:
+      description: "Streams the daily file of cleaned newly registered gTLD domains\
+        \ with a phone for a given date. Pass whois=true for the full WHOIS record\
+        \ with a CSV header, or whois=false for domain names only. Rows are streamed\
+        \ as plain uncompressed CSV text, so a parser can start on the first row while\
+        \ the rest is still arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerGtldCleanedPhone
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream cleaned newly registered gTLD domains with a phone (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/cctld:
+    get:
+      description: "Streams the daily file of newly registered ccTLD domains for a\
+        \ given date. Pass whois=true for the full WHOIS record with a CSV header,\
+        \ or whois=false for domain names only. Rows are streamed as plain uncompressed\
+        \ CSV text, so a parser can start on the first row while the rest is still\
+        \ arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerCctld
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream newly registered ccTLD domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/cctld/cleaned:
+    get:
+      description: "Streams the daily file of cleaned newly registered ccTLD domains\
+        \ for a given date. Pass whois=true for the full WHOIS record with a CSV header,\
+        \ or whois=false for domain names only. Rows are streamed as plain uncompressed\
+        \ CSV text, so a parser can start on the first row while the rest is still\
+        \ arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerCctldCleaned
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream cleaned newly registered ccTLD domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/cctld/cleaned/email:
+    get:
+      description: "Streams the daily file of cleaned newly registered ccTLD domains\
+        \ with an email for a given date. Pass whois=true for the full WHOIS record\
+        \ with a CSV header, or whois=false for domain names only. Rows are streamed\
+        \ as plain uncompressed CSV text, so a parser can start on the first row while\
+        \ the rest is still arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerCctldCleanedEmail
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream cleaned newly registered ccTLD domains with an email (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/cctld/cleaned/phone:
+    get:
+      description: "Streams the daily file of cleaned newly registered ccTLD domains\
+        \ with a phone for a given date. Pass whois=true for the full WHOIS record\
+        \ with a CSV header, or whois=false for domain names only. Rows are streamed\
+        \ as plain uncompressed CSV text, so a parser can start on the first row while\
+        \ the rest is still arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerCctldCleanedPhone
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream cleaned newly registered ccTLD domains with a phone (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/expired:
+    get:
+      description: "Streams the daily file of expiring domains for a given date. Pass\
+        \ whois=true for the full WHOIS record with a CSV header, or whois=false for\
+        \ domain names only. Rows are streamed as plain uncompressed CSV text, so\
+        \ a parser can start on the first row while the rest is still arriving. Use\
+        \ offset and limit to walk the file in pages."
+      operationId: streamDomainerExpired
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream expiring domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/expired/cleaned:
+    get:
+      description: "Streams the daily file of cleaned expiring domains for a given\
+        \ date. Pass whois=true for the full WHOIS record with a CSV header, or whois=false\
+        \ for domain names only. Rows are streamed as plain uncompressed CSV text,\
+        \ so a parser can start on the first row while the rest is still arriving.\
+        \ Use offset and limit to walk the file in pages."
+      operationId: streamDomainerExpiredCleaned
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream cleaned expiring domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/expired/cleaned/email:
+    get:
+      description: "Streams the daily file of cleaned expiring domains with an email\
+        \ for a given date. Pass whois=true for the full WHOIS record with a CSV header,\
+        \ or whois=false for domain names only. Rows are streamed as plain uncompressed\
+        \ CSV text, so a parser can start on the first row while the rest is still\
+        \ arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerExpiredCleanedEmail
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream cleaned expiring domains with an email (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/expired/cleaned/phone:
+    get:
+      description: "Streams the daily file of cleaned expiring domains with a phone\
+        \ for a given date. Pass whois=true for the full WHOIS record with a CSV header,\
+        \ or whois=false for domain names only. Rows are streamed as plain uncompressed\
+        \ CSV text, so a parser can start on the first row while the rest is still\
+        \ arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerExpiredCleanedPhone
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream cleaned expiring domains with a phone (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/dropped:
+    get:
+      description: "Streams the daily file of dropped domains for a given date. Pass\
+        \ whois=true for the full WHOIS record with a CSV header, or whois=false for\
+        \ domain names only. Rows are streamed as plain uncompressed CSV text, so\
+        \ a parser can start on the first row while the rest is still arriving. Use\
+        \ offset and limit to walk the file in pages."
+      operationId: streamDomainerDropped
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream dropped domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/dropped/backlinks:
+    get:
+      description: "Streams the daily file of dropped domains with backlinks for a\
+        \ given date. Pass whois=true for the full WHOIS record with a CSV header,\
+        \ or whois=false for domain names only. Rows are streamed as plain uncompressed\
+        \ CSV text, so a parser can start on the first row while the rest is still\
+        \ arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerDroppedBacklinks
+      parameters:
+      - description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+          \ endpoints."
+        example: 2026-10-01
+        explode: true
+        in: query
+        name: date
+        required: true
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      summary: Stream dropped domains with backlinks (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/sample/gtld:
+    get:
+      description: "Streams a fixed sample of newly registered gTLD domains. No API\
+        \ key and no date are needed, so it is the quickest way to check the schema.\
+        \ Rows are streamed as plain uncompressed CSV text, so a parser can start\
+        \ on the first row while the rest is still arriving. Use offset and limit\
+        \ to walk the file in pages."
+      operationId: streamDomainerGtldSample
+      parameters:
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of newly registered gTLD domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/sample/gtld/cleaned:
+    get:
+      description: "Streams a fixed sample of cleaned newly registered gTLD domains.\
+        \ No API key and no date are needed, so it is the quickest way to check the\
+        \ schema. Rows are streamed as plain uncompressed CSV text, so a parser can\
+        \ start on the first row while the rest is still arriving. Use offset and\
+        \ limit to walk the file in pages."
+      operationId: streamDomainerGtldCleanedSample
+      parameters:
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of cleaned newly registered gTLD domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/sample/cctld:
+    get:
+      description: "Streams a fixed sample of newly registered ccTLD domains. No API\
+        \ key and no date are needed, so it is the quickest way to check the schema.\
+        \ Rows are streamed as plain uncompressed CSV text, so a parser can start\
+        \ on the first row while the rest is still arriving. Use offset and limit\
+        \ to walk the file in pages."
+      operationId: streamDomainerCctldSample
+      parameters:
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of newly registered ccTLD domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/sample/cctld/cleaned:
+    get:
+      description: "Streams a fixed sample of cleaned newly registered ccTLD domains.\
+        \ No API key and no date are needed, so it is the quickest way to check the\
+        \ schema. Rows are streamed as plain uncompressed CSV text, so a parser can\
+        \ start on the first row while the rest is still arriving. Use offset and\
+        \ limit to walk the file in pages."
+      operationId: streamDomainerCctldCleanedSample
+      parameters:
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of cleaned newly registered ccTLD domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/sample/expired:
+    get:
+      description: "Streams a fixed sample of expiring domains. No API key and no\
+        \ date are needed, so it is the quickest way to check the schema. Rows are\
+        \ streamed as plain uncompressed CSV text, so a parser can start on the first\
+        \ row while the rest is still arriving. Use offset and limit to walk the file\
+        \ in pages."
+      operationId: streamDomainerExpiredSample
+      parameters:
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of expiring domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/sample/expired/cleaned:
+    get:
+      description: "Streams a fixed sample of cleaned expiring domains. No API key\
+        \ and no date are needed, so it is the quickest way to check the schema. Rows\
+        \ are streamed as plain uncompressed CSV text, so a parser can start on the\
+        \ first row while the rest is still arriving. Use offset and limit to walk\
+        \ the file in pages."
+      operationId: streamDomainerExpiredCleanedSample
+      parameters:
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of cleaned expiring domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/sample/dropped:
+    get:
+      description: "Streams a fixed sample of dropped domains. No API key and no date\
+        \ are needed, so it is the quickest way to check the schema. Rows are streamed\
+        \ as plain uncompressed CSV text, so a parser can start on the first row while\
+        \ the rest is still arriving. Use offset and limit to walk the file in pages."
+      operationId: streamDomainerDroppedSample
+      parameters:
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of dropped domains (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
+  /v3.3/stream/domainer/sample/dropped/backlinks:
+    get:
+      description: "Streams a fixed sample of dropped domains with backlinks. No API\
+        \ key and no date are needed, so it is the quickest way to check the schema.\
+        \ Rows are streamed as plain uncompressed CSV text, so a parser can start\
+        \ on the first row while the rest is still arriving. Use offset and limit\
+        \ to walk the file in pages."
+      operationId: streamDomainerDroppedBacklinksSample
+      parameters:
+      - description: "true streams the full WHOIS record per domain with a CSV header\
+          \ row; false streams only the domain names, one per line and with no header.\
+          \ The cleaned file types exist only in the WHOIS form, so pass true for\
+          \ those."
+        example: true
+        explode: true
+        in: query
+        name: whois
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Data rows to skip from the start of the file. The header row\
+          \ is never counted. Rows are skipped by reading forward, so a large offset\
+          \ costs more than a small one."
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      - description: Maximum data rows to return. Omit for the whole file. limit=0
+          returns the header row on its own.
+        example: 100
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int64
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: "Plain CSV text, streamed as the file is read"
+        "4XX":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Error response (4XX)
+      security: []
+      summary: Stream a sample of dropped domains with backlinks (CSV)
+      tags:
+      - Databases - Streaming
+    servers:
+    - url: https://files.whoisfreaks.com
   /v3.4/status:
     get:
       description: No API key required. Returns freshness of all downloadable files.
@@ -2691,6 +5516,122 @@ components:
         format: date
         type: string
       style: form
+    StreamDateParam:
+      description: "yyyy-MM-dd. Streaming always requires a date, unlike the download\
+        \ endpoints."
+      example: 2026-10-01
+      explode: true
+      in: query
+      name: date
+      required: true
+      schema:
+        format: date
+        type: string
+      style: form
+    StreamOffset:
+      description: "Data rows to skip from the start of the file. The header row is\
+        \ never counted. Rows are skipped by reading forward, so a large offset costs\
+        \ more than a small one."
+      example: 0
+      explode: true
+      in: query
+      name: offset
+      required: false
+      schema:
+        format: int64
+        minimum: 0
+        type: integer
+      style: form
+    StreamLimit:
+      description: Maximum data rows to return. Omit for the whole file. limit=0 returns
+        the header row on its own.
+      example: 100
+      explode: true
+      in: query
+      name: limit
+      required: false
+      schema:
+        format: int64
+        minimum: 0
+        type: integer
+      style: form
+    StreamWhois:
+      description: "true streams the full WHOIS record per domain with a CSV header\
+        \ row; false streams only the domain names, one per line and with no header.\
+        \ The cleaned file types exist only in the WHOIS form, so pass true for those."
+      example: true
+      explode: true
+      in: query
+      name: whois
+      required: false
+      schema:
+        default: false
+        type: boolean
+      style: form
+    SortOrder:
+      description: Sort direction. Omit to leave the results unsorted.
+      explode: true
+      in: query
+      name: sort
+      required: false
+      schema:
+        enum:
+        - asc
+        - desc
+        type: string
+      style: form
+    SortBy:
+      description: Field to sort on. Only applies when sort is given.
+      explode: true
+      in: query
+      name: sortBy
+      required: false
+      schema:
+        default: lastSeen
+        enum:
+        - firstSeen
+        - lastSeen
+        type: string
+      style: form
+    ReverseValue:
+      description: "IP, CIDR, or record value"
+      example: 8.8.8.8
+      explode: true
+      in: query
+      name: value
+      required: true
+      schema:
+        type: string
+      style: form
+    ReverseType:
+      description: DNS record type to search by.
+      explode: true
+      in: query
+      name: type
+      required: true
+      schema:
+        enum:
+        - a
+        - mx
+        - cname
+        - ns
+        - aaaa
+        - txt
+        - soa
+        type: string
+      style: form
+    ReverseExact:
+      description: "Set true to match value exactly. Defaults to false, where value\
+        \ is treated as a pattern and '*' matches any characters. Ignored for A and\
+        \ AAAA records, which always match the IP."
+      explode: true
+      in: query
+      name: exact
+      required: false
+      schema:
+        default: false
+        type: boolean
+      style: form
   responses:
     Unauthorized:
       content:
@@ -2716,6 +5657,12 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
       description: Too many requests
+    RequestTimeout:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+      description: The query ran past the server time limit and was cancelled
     ErrorResponse:
       content:
         application/json:
@@ -4918,6 +7865,447 @@ components:
             $ref: '#/components/schemas/DnsResponse'
           type: array
       type: object
+    DnsEntryV2_2:
+      additionalProperties: true
+      description: DNS entry as returned from v2.2 onwards. The single queryTime of
+        earlier versions is replaced by the firstSeen and lastSeen pair.
+      example:
+        lastSeen: lastSeen
+        firstSeen: firstSeen
+        domainRegistered: true
+        domainName: domainName
+        dnsRecords:
+        - singleName: singleName
+          dnsType: dnsType
+          address: address
+          admin: admin
+          refresh: 2
+          type: 0
+          priority: 5
+          ttl: 6
+          target: target
+          rawText: rawText
+          strings:
+          - strings
+          - strings
+          serial: 5
+          rRsetType: 1
+          expire: 9
+          name: name
+          host: host
+          exchange: exchange
+          minimum: 3
+          retry: 7
+        - singleName: singleName
+          dnsType: dnsType
+          address: address
+          admin: admin
+          refresh: 2
+          type: 0
+          priority: 5
+          ttl: 6
+          target: target
+          rawText: rawText
+          strings:
+          - strings
+          - strings
+          serial: 5
+          rRsetType: 1
+          expire: 9
+          name: name
+          host: host
+          exchange: exchange
+          minimum: 3
+          retry: 7
+        ipAddress: ipAddress
+        dnsTypes: "{}"
+        status: true
+      properties:
+        domainName:
+          type: string
+        ipAddress:
+          type: string
+        firstSeen:
+          description: Date the record was first observed (yyyy-MM-dd)
+          type: string
+        lastSeen:
+          description: Date the record was last observed (yyyy-MM-dd)
+          type: string
+        status:
+          type: boolean
+        domainRegistered:
+          type: boolean
+        dnsTypes:
+          type: object
+        dnsRecords:
+          items:
+            $ref: '#/components/schemas/DnsRecord'
+          type: array
+      type: object
+    HistoricalDnsResponseV2_2:
+      additionalProperties: true
+      example:
+        totalRecords: 0
+        historicalDnsRecords:
+        - lastSeen: lastSeen
+          firstSeen: firstSeen
+          domainRegistered: true
+          domainName: domainName
+          dnsRecords:
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          ipAddress: ipAddress
+          dnsTypes: "{}"
+          status: true
+        - lastSeen: lastSeen
+          firstSeen: firstSeen
+          domainRegistered: true
+          domainName: domainName
+          dnsRecords:
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          ipAddress: ipAddress
+          dnsTypes: "{}"
+          status: true
+        totalPages: 6
+        currentPage: 1
+      properties:
+        totalRecords:
+          type: integer
+        totalPages:
+          type: integer
+        currentPage:
+          type: integer
+        historicalDnsRecords:
+          items:
+            $ref: '#/components/schemas/DnsEntryV2_2'
+          type: array
+      type: object
+    ReverseDnsResponseV2_2:
+      additionalProperties: true
+      example:
+        totalRecords: 0
+        totalPages: 6
+        currentPage: 1
+        reverseDnsRecords:
+        - lastSeen: lastSeen
+          firstSeen: firstSeen
+          domainRegistered: true
+          domainName: domainName
+          dnsRecords:
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          ipAddress: ipAddress
+          dnsTypes: "{}"
+          status: true
+        - lastSeen: lastSeen
+          firstSeen: firstSeen
+          domainRegistered: true
+          domainName: domainName
+          dnsRecords:
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          ipAddress: ipAddress
+          dnsTypes: "{}"
+          status: true
+      properties:
+        totalRecords:
+          type: integer
+        totalPages:
+          type: integer
+        currentPage:
+          type: integer
+        reverseDnsRecords:
+          items:
+            $ref: '#/components/schemas/DnsEntryV2_2'
+          type: array
+      type: object
+    ReverseDnsResponseV2_3:
+      additionalProperties: true
+      example:
+        totalRecords: 0
+        totalPages: 6
+        totalRecordsCapped: true
+        currentPage: 1
+        reverseDnsRecords:
+        - lastSeen: lastSeen
+          firstSeen: firstSeen
+          domainRegistered: true
+          domainName: domainName
+          dnsRecords:
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          ipAddress: ipAddress
+          dnsTypes: "{}"
+          status: true
+        - lastSeen: lastSeen
+          firstSeen: firstSeen
+          domainRegistered: true
+          domainName: domainName
+          dnsRecords:
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          - singleName: singleName
+            dnsType: dnsType
+            address: address
+            admin: admin
+            refresh: 2
+            type: 0
+            priority: 5
+            ttl: 6
+            target: target
+            rawText: rawText
+            strings:
+            - strings
+            - strings
+            serial: 5
+            rRsetType: 1
+            expire: 9
+            name: name
+            host: host
+            exchange: exchange
+            minimum: 3
+            retry: 7
+          ipAddress: ipAddress
+          dnsTypes: "{}"
+          status: true
+      properties:
+        totalRecords:
+          description: "Matching records. When totalRecordsCapped is true this is\
+            \ the cap, not the real total."
+          type: integer
+        totalRecordsCapped:
+          description: "True when counting stopped at the 10,000 cap, so the real\
+            \ total is higher. Present from v2.3 only."
+          type: boolean
+        totalPages:
+          type: integer
+        currentPage:
+          type: integer
+        reverseDnsRecords:
+          items:
+            $ref: '#/components/schemas/DnsEntryV2_2'
+          type: array
+      type: object
     BulkDnsResponse:
       additionalProperties: true
       example:
@@ -5285,6 +8673,78 @@ components:
           items:
             $ref: '#/components/schemas/DomainAvailabilityItem'
           type: array
+      type: object
+    TyposquatSubdomainsResponse:
+      additionalProperties: true
+      example:
+        subdomains:
+        - lastSeen: lastSeen
+          firstSeen: firstSeen
+          domain: domain
+          subdomain: subdomain
+          inactiveFrom: inactiveFrom
+          status: active
+        - lastSeen: lastSeen
+          firstSeen: firstSeen
+          domain: domain
+          subdomain: subdomain
+          inactiveFrom: inactiveFrom
+          status: active
+        totalRecords: 0
+        hasNextPage: true
+        nextPageToken: nextPageToken
+        totalPages: 1
+        currentPage: 6
+        status: true
+      properties:
+        status:
+          type: boolean
+        totalRecords:
+          type: integer
+        currentPage:
+          type: integer
+        totalPages:
+          type: integer
+        hasNextPage:
+          type: boolean
+        nextPageToken:
+          type: string
+        subdomains:
+          items:
+            $ref: '#/components/schemas/TyposquatSubdomain'
+          type: array
+      type: object
+    TyposquatSubdomain:
+      additionalProperties: true
+      example:
+        lastSeen: lastSeen
+        firstSeen: firstSeen
+        domain: domain
+        subdomain: subdomain
+        inactiveFrom: inactiveFrom
+        status: active
+      properties:
+        subdomain:
+          description: The matching hostname.
+          type: string
+        domain:
+          description: The registrable domain the subdomain belongs to.
+          type: string
+        status:
+          description: Whether the subdomain is still resolving.
+          enum:
+          - active
+          - inactive
+          type: string
+        firstSeen:
+          description: "Date the subdomain was first seen, in YYYY-MM-DD format."
+          type: string
+        lastSeen:
+          description: "Date the subdomain was last seen, in YYYY-MM-DD format."
+          type: string
+        inactiveFrom:
+          description: "Date the subdomain stopped resolving, absent while it is active."
+          type: string
       type: object
     TyposquattingDomain:
       additionalProperties: true
@@ -9367,6 +12827,21 @@ components:
           type: array
       type: object
     bulkGeolocation_request:
+      properties:
+        ips:
+          items:
+            type: string
+          maxItems: 100
+          type: array
+      required:
+      - ips
+      type: object
+    bulkIpReputationV2_request:
+      example:
+        ips:
+        - 1.1.1.1
+        - 2.2.2.2
+        - 8.8.8.8
       properties:
         ips:
           items:

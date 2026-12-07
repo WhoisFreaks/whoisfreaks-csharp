@@ -16,6 +16,7 @@ docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
 docs/BulkGeolocationRequest.md
+docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
 docs/BulkWhoisRequest.md
 docs/BulkWhoisResponse.md
@@ -34,6 +35,7 @@ docs/DatabasesIPGeolocationApi.md
 docs/DatabasesIPSecurityApi.md
 docs/DatabasesIPWHOISApi.md
 docs/DatabasesNewlyRegisteredApi.md
+docs/DatabasesStreamingApi.md
 docs/DatabasesSubdomainsApi.md
 docs/DatabasesThreatFeedApi.md
 docs/DatabasesWHOISApi.md
@@ -41,6 +43,7 @@ docs/DateRangeStatus.md
 docs/DgaFeatures.md
 docs/DgaScore.md
 docs/DnsBulkRequest.md
+docs/DnsEntryV22.md
 docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
@@ -58,6 +61,7 @@ docs/GeoNetwork.md
 docs/GeolocationApi.md
 docs/GeolocationResponse.md
 docs/HistoricalDnsResponse.md
+docs/HistoricalDnsResponseV22.md
 docs/IPReputationApi.md
 docs/IPWHOISApi.md
 docs/InetNum.md
@@ -80,6 +84,8 @@ docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
 docs/ReverseDnsResponse.md
+docs/ReverseDnsResponseV22.md
+docs/ReverseDnsResponseV23.md
 docs/ReverseWhoisResponse.md
 docs/RiskCategory.md
 docs/Route.md
@@ -108,6 +114,8 @@ docs/SubdomainsResponse.md
 docs/ThreatFeedStatus.md
 docs/ThreatSource.md
 docs/TrustSignals.md
+docs/TyposquatSubdomain.md
+docs/TyposquatSubdomainsResponse.md
 docs/TyposquattingApi.md
 docs/TyposquattingDomain.md
 docs/TyposquattingResponse.md
@@ -131,6 +139,7 @@ src/WhoisFreaks.Test/Api/DatabasesIPGeolocationApiTests.cs
 src/WhoisFreaks.Test/Api/DatabasesIPSecurityApiTests.cs
 src/WhoisFreaks.Test/Api/DatabasesIPWHOISApiTests.cs
 src/WhoisFreaks.Test/Api/DatabasesNewlyRegisteredApiTests.cs
+src/WhoisFreaks.Test/Api/DatabasesStreamingApiTests.cs
 src/WhoisFreaks.Test/Api/DatabasesSubdomainsApiTests.cs
 src/WhoisFreaks.Test/Api/DatabasesThreatFeedApiTests.cs
 src/WhoisFreaks.Test/Api/DatabasesWHOISApiTests.cs
@@ -154,6 +163,7 @@ src/WhoisFreaks.Test/Model/BulkDnsResponseTests.cs
 src/WhoisFreaks.Test/Model/BulkDomainAvailabilityRequestTests.cs
 src/WhoisFreaks.Test/Model/BulkDomainAvailabilityResponseTests.cs
 src/WhoisFreaks.Test/Model/BulkGeolocationRequestTests.cs
+src/WhoisFreaks.Test/Model/BulkIpReputationV2RequestTests.cs
 src/WhoisFreaks.Test/Model/BulkWhoisItemTests.cs
 src/WhoisFreaks.Test/Model/BulkWhoisRequestTests.cs
 src/WhoisFreaks.Test/Model/BulkWhoisResponseTests.cs
@@ -167,6 +177,7 @@ src/WhoisFreaks.Test/Model/DateRangeStatusTests.cs
 src/WhoisFreaks.Test/Model/DgaFeaturesTests.cs
 src/WhoisFreaks.Test/Model/DgaScoreTests.cs
 src/WhoisFreaks.Test/Model/DnsBulkRequestTests.cs
+src/WhoisFreaks.Test/Model/DnsEntryV22Tests.cs
 src/WhoisFreaks.Test/Model/DnsRecordTests.cs
 src/WhoisFreaks.Test/Model/DnsResponseTests.cs
 src/WhoisFreaks.Test/Model/DomainAvailabilityItemTests.cs
@@ -181,6 +192,7 @@ src/WhoisFreaks.Test/Model/GeoCompanyTests.cs
 src/WhoisFreaks.Test/Model/GeoNetworkTests.cs
 src/WhoisFreaks.Test/Model/GeolocationResponseTests.cs
 src/WhoisFreaks.Test/Model/HistoricalDnsResponseTests.cs
+src/WhoisFreaks.Test/Model/HistoricalDnsResponseV22Tests.cs
 src/WhoisFreaks.Test/Model/InetNumTests.cs
 src/WhoisFreaks.Test/Model/IpLocationTests.cs
 src/WhoisFreaks.Test/Model/IpReputationResponseTests.cs
@@ -201,6 +213,8 @@ src/WhoisFreaks.Test/Model/ReputationSignalTests.cs
 src/WhoisFreaks.Test/Model/ReputationSignalsTests.cs
 src/WhoisFreaks.Test/Model/ResellerContactTests.cs
 src/WhoisFreaks.Test/Model/ReverseDnsResponseTests.cs
+src/WhoisFreaks.Test/Model/ReverseDnsResponseV22Tests.cs
+src/WhoisFreaks.Test/Model/ReverseDnsResponseV23Tests.cs
 src/WhoisFreaks.Test/Model/ReverseWhoisResponseTests.cs
 src/WhoisFreaks.Test/Model/RiskCategoryTests.cs
 src/WhoisFreaks.Test/Model/RouteTests.cs
@@ -226,6 +240,8 @@ src/WhoisFreaks.Test/Model/SubdomainsResponseTests.cs
 src/WhoisFreaks.Test/Model/ThreatFeedStatusTests.cs
 src/WhoisFreaks.Test/Model/ThreatSourceTests.cs
 src/WhoisFreaks.Test/Model/TrustSignalsTests.cs
+src/WhoisFreaks.Test/Model/TyposquatSubdomainTests.cs
+src/WhoisFreaks.Test/Model/TyposquatSubdomainsResponseTests.cs
 src/WhoisFreaks.Test/Model/TyposquattingDomainTests.cs
 src/WhoisFreaks.Test/Model/TyposquattingResponseTests.cs
 src/WhoisFreaks.Test/Model/UpdateFrequenciesTests.cs
@@ -247,6 +263,7 @@ src/WhoisFreaks/Api/DatabasesIPGeolocationApi.cs
 src/WhoisFreaks/Api/DatabasesIPSecurityApi.cs
 src/WhoisFreaks/Api/DatabasesIPWHOISApi.cs
 src/WhoisFreaks/Api/DatabasesNewlyRegisteredApi.cs
+src/WhoisFreaks/Api/DatabasesStreamingApi.cs
 src/WhoisFreaks/Api/DatabasesSubdomainsApi.cs
 src/WhoisFreaks/Api/DatabasesThreatFeedApi.cs
 src/WhoisFreaks/Api/DatabasesWHOISApi.cs
@@ -288,6 +305,7 @@ src/WhoisFreaks/Model/BulkDnsResponse.cs
 src/WhoisFreaks/Model/BulkDomainAvailabilityRequest.cs
 src/WhoisFreaks/Model/BulkDomainAvailabilityResponse.cs
 src/WhoisFreaks/Model/BulkGeolocationRequest.cs
+src/WhoisFreaks/Model/BulkIpReputationV2Request.cs
 src/WhoisFreaks/Model/BulkWhoisItem.cs
 src/WhoisFreaks/Model/BulkWhoisRequest.cs
 src/WhoisFreaks/Model/BulkWhoisResponse.cs
@@ -301,6 +319,7 @@ src/WhoisFreaks/Model/DateRangeStatus.cs
 src/WhoisFreaks/Model/DgaFeatures.cs
 src/WhoisFreaks/Model/DgaScore.cs
 src/WhoisFreaks/Model/DnsBulkRequest.cs
+src/WhoisFreaks/Model/DnsEntryV22.cs
 src/WhoisFreaks/Model/DnsRecord.cs
 src/WhoisFreaks/Model/DnsResponse.cs
 src/WhoisFreaks/Model/DomainAvailabilityItem.cs
@@ -315,6 +334,7 @@ src/WhoisFreaks/Model/GeoCompany.cs
 src/WhoisFreaks/Model/GeoNetwork.cs
 src/WhoisFreaks/Model/GeolocationResponse.cs
 src/WhoisFreaks/Model/HistoricalDnsResponse.cs
+src/WhoisFreaks/Model/HistoricalDnsResponseV22.cs
 src/WhoisFreaks/Model/InetNum.cs
 src/WhoisFreaks/Model/IpLocation.cs
 src/WhoisFreaks/Model/IpReputationResponse.cs
@@ -335,6 +355,8 @@ src/WhoisFreaks/Model/ReputationSignal.cs
 src/WhoisFreaks/Model/ReputationSignals.cs
 src/WhoisFreaks/Model/ResellerContact.cs
 src/WhoisFreaks/Model/ReverseDnsResponse.cs
+src/WhoisFreaks/Model/ReverseDnsResponseV22.cs
+src/WhoisFreaks/Model/ReverseDnsResponseV23.cs
 src/WhoisFreaks/Model/ReverseWhoisResponse.cs
 src/WhoisFreaks/Model/RiskCategory.cs
 src/WhoisFreaks/Model/Route.cs
@@ -360,6 +382,8 @@ src/WhoisFreaks/Model/SubdomainsResponse.cs
 src/WhoisFreaks/Model/ThreatFeedStatus.cs
 src/WhoisFreaks/Model/ThreatSource.cs
 src/WhoisFreaks/Model/TrustSignals.cs
+src/WhoisFreaks/Model/TyposquatSubdomain.cs
+src/WhoisFreaks/Model/TyposquatSubdomainsResponse.cs
 src/WhoisFreaks/Model/TyposquattingDomain.cs
 src/WhoisFreaks/Model/TyposquattingResponse.cs
 src/WhoisFreaks/Model/UpdateFrequencies.cs

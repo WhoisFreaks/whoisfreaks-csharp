@@ -7,7 +7,7 @@ All URIs are relative to *https://api.whoisfreaks.com*
 | [**BulkWhois**](WHOISApi.md#bulkwhois) | **POST** /v2.0/bulkwhois/live | Bulk WHOIS Lookup |
 | [**WhoisHistory**](WHOISApi.md#whoishistory) | **GET** /v2.0/whois/history | Historical WHOIS records for a domain |
 | [**WhoisLive**](WHOISApi.md#whoislive) | **GET** /v2.0/whois/live | Live WHOIS Lookup |
-| [**WhoisReverse**](WHOISApi.md#whoisreverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword |
+| [**WhoisReverse**](WHOISApi.md#whoisreverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword, email, owner or company |
 
 <a id="bulkwhois"></a>
 # **BulkWhois**
@@ -324,9 +324,11 @@ catch (ApiException e)
 
 <a id="whoisreverse"></a>
 # **WhoisReverse**
-> ReverseWhoisResponse WhoisReverse (string keyword, int? page = null, string? format = null)
+> ReverseWhoisResponse WhoisReverse (string? keyword = null, int? page = null, string? format = null, string? email = null, string? owner = null, string? company = null, string? mode = null, bool? exact = null)
 
-Reverse WHOIS lookup by keyword
+Reverse WHOIS lookup by keyword, email, owner or company
+
+Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
 
 ### Example
 ```csharp
@@ -355,14 +357,19 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new WHOISApi(httpClient, config, httpClientHandler);
-            var keyword = "whoisfreaks";  // string | Keyword to search across WHOIS records
+            var keyword = "whoisfreaks";  // string? | Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional) 
             var page = 1;  // int? | Page number (optional) 
             var format = "json";  // string? |  (optional) 
+            var email = "email_example";  // string? | Email address in the WHOIS record, matched exactly or as a regex. (optional) 
+            var owner = "owner_example";  // string? | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional) 
+            var company = "company_example";  // string? | Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional) 
+            var mode = "default";  // string? | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name. (optional)  (default to default)
+            var exact = false;  // bool? | Set true to match keyword, owner or company exactly. Defaults to false. (optional)  (default to false)
 
             try
             {
-                // Reverse WHOIS lookup by keyword
-                ReverseWhoisResponse result = apiInstance.WhoisReverse(keyword, page, format);
+                // Reverse WHOIS lookup by keyword, email, owner or company
+                ReverseWhoisResponse result = apiInstance.WhoisReverse(keyword, page, format, email, owner, company, mode, exact);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -382,8 +389,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Reverse WHOIS lookup by keyword
-    ApiResponse<ReverseWhoisResponse> response = apiInstance.WhoisReverseWithHttpInfo(keyword, page, format);
+    // Reverse WHOIS lookup by keyword, email, owner or company
+    ApiResponse<ReverseWhoisResponse> response = apiInstance.WhoisReverseWithHttpInfo(keyword, page, format, email, owner, company, mode, exact);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -400,9 +407,14 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **keyword** | **string** | Keyword to search across WHOIS records |  |
+| **keyword** | **string?** | Domain keyword to search for. Matches every domain that contains it unless exact is true. | [optional]  |
 | **page** | **int?** | Page number | [optional]  |
 | **format** | **string?** |  | [optional]  |
+| **email** | **string?** | Email address in the WHOIS record, matched exactly or as a regex. | [optional]  |
+| **owner** | **string?** | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. | [optional]  |
+| **company** | **string?** | Company name in the WHOIS record. Matched as a phrase unless exact is true. | [optional]  |
+| **mode** | **string?** | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. | [optional] [default to default] |
+| **exact** | **bool?** | Set true to match keyword, owner or company exactly. Defaults to false. | [optional] [default to false] |
 
 ### Return type
 

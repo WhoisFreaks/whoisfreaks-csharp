@@ -29,6 +29,33 @@ namespace WhoisFreaks.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Subdomain Typosquatting Lookup
+        /// </summary>
+        /// <remarks>
+        /// Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)</param>
+        /// <param name="fetchSize">Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)</param>
+        /// <returns>TyposquatSubdomainsResponse</returns>
+        TyposquatSubdomainsResponse SubdomainTyposquatting(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), int? fetchSize = default(int?));
+
+        /// <summary>
+        /// Subdomain Typosquatting Lookup
+        /// </summary>
+        /// <remarks>
+        /// Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)</param>
+        /// <param name="fetchSize">Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)</param>
+        /// <returns>ApiResponse of TyposquatSubdomainsResponse</returns>
+        ApiResponse<TyposquatSubdomainsResponse> SubdomainTyposquattingWithHttpInfo(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), int? fetchSize = default(int?));
+        /// <summary>
         /// Typosquatting Lookup
         /// </summary>
         /// <remarks>
@@ -62,6 +89,35 @@ namespace WhoisFreaks.Api
     public interface ITyposquattingApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Subdomain Typosquatting Lookup
+        /// </summary>
+        /// <remarks>
+        /// Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)</param>
+        /// <param name="fetchSize">Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TyposquatSubdomainsResponse</returns>
+        System.Threading.Tasks.Task<TyposquatSubdomainsResponse> SubdomainTyposquattingAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), int? fetchSize = default(int?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Subdomain Typosquatting Lookup
+        /// </summary>
+        /// <remarks>
+        /// Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)</param>
+        /// <param name="fetchSize">Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TyposquatSubdomainsResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<TyposquatSubdomainsResponse>> SubdomainTyposquattingWithHttpInfoAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), int? fetchSize = default(int?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Typosquatting Lookup
         /// </summary>
@@ -300,6 +356,169 @@ namespace WhoisFreaks.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Subdomain Typosquatting Lookup Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)</param>
+        /// <param name="fetchSize">Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)</param>
+        /// <returns>TyposquatSubdomainsResponse</returns>
+        public TyposquatSubdomainsResponse SubdomainTyposquatting(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), int? fetchSize = default(int?))
+        {
+            WhoisFreaks.Client.ApiResponse<TyposquatSubdomainsResponse> localVarResponse = SubdomainTyposquattingWithHttpInfo(keyword, pattern, pageToken, fetchSize);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Subdomain Typosquatting Lookup Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)</param>
+        /// <param name="fetchSize">Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)</param>
+        /// <returns>ApiResponse of TyposquatSubdomainsResponse</returns>
+        public WhoisFreaks.Client.ApiResponse<TyposquatSubdomainsResponse> SubdomainTyposquattingWithHttpInfo(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), int? fetchSize = default(int?))
+        {
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (keyword != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "keyword", keyword));
+            }
+            if (pattern != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pattern", pattern));
+            }
+            if (pageToken != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pageToken", pageToken));
+            }
+            if (fetchSize != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "fetch_size", fetchSize));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v3.0/subdomains/typos";
+
+            var localVarResponse = this.Client.Get<TyposquatSubdomainsResponse>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SubdomainTyposquatting", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Subdomain Typosquatting Lookup Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)</param>
+        /// <param name="fetchSize">Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TyposquatSubdomainsResponse</returns>
+        public async System.Threading.Tasks.Task<TyposquatSubdomainsResponse> SubdomainTyposquattingAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), int? fetchSize = default(int?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<TyposquatSubdomainsResponse> localVarResponse = await SubdomainTyposquattingWithHttpInfoAsync(keyword, pattern, pageToken, fetchSize, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Subdomain Typosquatting Lookup Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. (optional)</param>
+        /// <param name="fetchSize">Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (optional, default to 100)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TyposquatSubdomainsResponse)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<TyposquatSubdomainsResponse>> SubdomainTyposquattingWithHttpInfoAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), int? fetchSize = default(int?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (keyword != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "keyword", keyword));
+            }
+            if (pattern != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pattern", pattern));
+            }
+            if (pageToken != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pageToken", pageToken));
+            }
+            if (fetchSize != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "fetch_size", fetchSize));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v3.0/subdomains/typos";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<TyposquatSubdomainsResponse>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SubdomainTyposquatting", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

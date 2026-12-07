@@ -81,6 +81,68 @@ namespace WhoisFreaks.Api
         /// <returns>ApiResponse of HistoricalDnsResponse</returns>
         ApiResponse<HistoricalDnsResponse> DnsHistoricalWithHttpInfo(string domainName, string type, int? page = default(int?), string? format = default(string?));
         /// <summary>
+        /// Historical DNS Lookup (v2.2)
+        /// </summary>
+        /// <remarks>
+        /// Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>HistoricalDnsResponseV22</returns>
+        HistoricalDnsResponseV22 DnsHistoricalV22(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.2)
+        /// </summary>
+        /// <remarks>
+        /// Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of HistoricalDnsResponseV22</returns>
+        ApiResponse<HistoricalDnsResponseV22> DnsHistoricalV22WithHttpInfo(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+        /// <summary>
+        /// Historical DNS Lookup (v2.3)
+        /// </summary>
+        /// <remarks>
+        /// Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>HistoricalDnsResponseV22</returns>
+        HistoricalDnsResponseV22 DnsHistoricalV23(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.3)
+        /// </summary>
+        /// <remarks>
+        /// Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of HistoricalDnsResponseV22</returns>
+        ApiResponse<HistoricalDnsResponseV22> DnsHistoricalV23WithHttpInfo(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+        /// <summary>
         /// Live DNS Lookup
         /// </summary>
         /// <remarks>
@@ -116,11 +178,12 @@ namespace WhoisFreaks.Api
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="value">IP, CIDR, or record value</param>
         /// <param name="type"></param>
-        /// <param name="exact"> (optional, default to true)</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <returns>ReverseDnsResponse</returns>
-        ReverseDnsResponse DnsReverse(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?));
+        ReverseDnsResponse DnsReverse(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), string? sort = default(string?));
 
         /// <summary>
         /// Reverse DNS Lookup
@@ -131,11 +194,78 @@ namespace WhoisFreaks.Api
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="value">IP, CIDR, or record value</param>
         /// <param name="type"></param>
-        /// <param name="exact"> (optional, default to true)</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <returns>ApiResponse of ReverseDnsResponse</returns>
-        ApiResponse<ReverseDnsResponse> DnsReverseWithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?));
+        ApiResponse<ReverseDnsResponse> DnsReverseWithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), string? sort = default(string?));
+        /// <summary>
+        /// Reverse DNS Lookup (v2.2)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ReverseDnsResponseV22</returns>
+        ReverseDnsResponseV22 DnsReverseV22(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.2)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of ReverseDnsResponseV22</returns>
+        ApiResponse<ReverseDnsResponseV22> DnsReverseV22WithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+        /// <summary>
+        /// Reverse DNS Lookup (v2.3)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ReverseDnsResponseV23</returns>
+        ReverseDnsResponseV23 DnsReverseV23(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.3)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of ReverseDnsResponseV23</returns>
+        ApiResponse<ReverseDnsResponseV23> DnsReverseV23WithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
         #endregion Synchronous Operations
     }
 
@@ -202,6 +332,72 @@ namespace WhoisFreaks.Api
         /// <returns>Task of ApiResponse (HistoricalDnsResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<HistoricalDnsResponse>> DnsHistoricalWithHttpInfoAsync(string domainName, string type, int? page = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
+        /// Historical DNS Lookup (v2.2)
+        /// </summary>
+        /// <remarks>
+        /// Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of HistoricalDnsResponseV22</returns>
+        System.Threading.Tasks.Task<HistoricalDnsResponseV22> DnsHistoricalV22Async(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.2)
+        /// </summary>
+        /// <remarks>
+        /// Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (HistoricalDnsResponseV22)</returns>
+        System.Threading.Tasks.Task<ApiResponse<HistoricalDnsResponseV22>> DnsHistoricalV22WithHttpInfoAsync(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Historical DNS Lookup (v2.3)
+        /// </summary>
+        /// <remarks>
+        /// Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of HistoricalDnsResponseV22</returns>
+        System.Threading.Tasks.Task<HistoricalDnsResponseV22> DnsHistoricalV23Async(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.3)
+        /// </summary>
+        /// <remarks>
+        /// Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (HistoricalDnsResponseV22)</returns>
+        System.Threading.Tasks.Task<ApiResponse<HistoricalDnsResponseV22>> DnsHistoricalV23WithHttpInfoAsync(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
         /// Live DNS Lookup
         /// </summary>
         /// <remarks>
@@ -239,12 +435,13 @@ namespace WhoisFreaks.Api
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="value">IP, CIDR, or record value</param>
         /// <param name="type"></param>
-        /// <param name="exact"> (optional, default to true)</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ReverseDnsResponse</returns>
-        System.Threading.Tasks.Task<ReverseDnsResponse> DnsReverseAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ReverseDnsResponse> DnsReverseAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), string? sort = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Reverse DNS Lookup
@@ -255,12 +452,83 @@ namespace WhoisFreaks.Api
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="value">IP, CIDR, or record value</param>
         /// <param name="type"></param>
-        /// <param name="exact"> (optional, default to true)</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ReverseDnsResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ReverseDnsResponse>> DnsReverseWithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ReverseDnsResponse>> DnsReverseWithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), string? sort = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Reverse DNS Lookup (v2.2)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReverseDnsResponseV22</returns>
+        System.Threading.Tasks.Task<ReverseDnsResponseV22> DnsReverseV22Async(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.2)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReverseDnsResponseV22)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ReverseDnsResponseV22>> DnsReverseV22WithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Reverse DNS Lookup (v2.3)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReverseDnsResponseV23</returns>
+        System.Threading.Tasks.Task<ReverseDnsResponseV23> DnsReverseV23Async(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.3)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReverseDnsResponseV23)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ReverseDnsResponseV23>> DnsReverseV23WithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -799,6 +1067,388 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
+        /// Historical DNS Lookup (v2.2) Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>HistoricalDnsResponseV22</returns>
+        public HistoricalDnsResponseV22 DnsHistoricalV22(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV22> localVarResponse = DnsHistoricalV22WithHttpInfo(domainName, type, page, sort, sortBy, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.2) Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of HistoricalDnsResponseV22</returns>
+        public WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV22> DnsHistoricalV22WithHttpInfo(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            // verify the required parameter 'domainName' is set
+            if (domainName == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'domainName' when calling DNSApi->DnsHistoricalV22");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsHistoricalV22");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domainName", domainName));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.2/dns/historical";
+
+            var localVarResponse = this.Client.Get<HistoricalDnsResponseV22>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsHistoricalV22", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.2) Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of HistoricalDnsResponseV22</returns>
+        public async System.Threading.Tasks.Task<HistoricalDnsResponseV22> DnsHistoricalV22Async(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV22> localVarResponse = await DnsHistoricalV22WithHttpInfoAsync(domainName, type, page, sort, sortBy, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.2) Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (HistoricalDnsResponseV22)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV22>> DnsHistoricalV22WithHttpInfoAsync(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'domainName' is set
+            if (domainName == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'domainName' when calling DNSApi->DnsHistoricalV22");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsHistoricalV22");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domainName", domainName));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.2/dns/historical";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<HistoricalDnsResponseV22>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsHistoricalV22", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.3) Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>HistoricalDnsResponseV22</returns>
+        public HistoricalDnsResponseV22 DnsHistoricalV23(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV22> localVarResponse = DnsHistoricalV23WithHttpInfo(domainName, type, page, sort, sortBy, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.3) Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of HistoricalDnsResponseV22</returns>
+        public WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV22> DnsHistoricalV23WithHttpInfo(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            // verify the required parameter 'domainName' is set
+            if (domainName == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'domainName' when calling DNSApi->DnsHistoricalV23");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsHistoricalV23");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domainName", domainName));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.3/dns/historical";
+
+            var localVarResponse = this.Client.Get<HistoricalDnsResponseV22>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsHistoricalV23", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.3) Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of HistoricalDnsResponseV22</returns>
+        public async System.Threading.Tasks.Task<HistoricalDnsResponseV22> DnsHistoricalV23Async(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV22> localVarResponse = await DnsHistoricalV23WithHttpInfoAsync(domainName, type, page, sort, sortBy, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.3) Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (HistoricalDnsResponseV22)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV22>> DnsHistoricalV23WithHttpInfoAsync(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'domainName' is set
+            if (domainName == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'domainName' when calling DNSApi->DnsHistoricalV23");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsHistoricalV23");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domainName", domainName));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.3/dns/historical";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<HistoricalDnsResponseV22>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsHistoricalV23", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Live DNS Lookup Real-time DNS record lookup. 1 credit per query.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
@@ -969,13 +1619,14 @@ namespace WhoisFreaks.Api
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="value">IP, CIDR, or record value</param>
         /// <param name="type"></param>
-        /// <param name="exact"> (optional, default to true)</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <returns>ReverseDnsResponse</returns>
-        public ReverseDnsResponse DnsReverse(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?))
+        public ReverseDnsResponse DnsReverse(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), string? sort = default(string?))
         {
-            WhoisFreaks.Client.ApiResponse<ReverseDnsResponse> localVarResponse = DnsReverseWithHttpInfo(value, type, exact, page, format);
+            WhoisFreaks.Client.ApiResponse<ReverseDnsResponse> localVarResponse = DnsReverseWithHttpInfo(value, type, exact, page, format, sort);
             return localVarResponse.Data;
         }
 
@@ -985,11 +1636,12 @@ namespace WhoisFreaks.Api
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="value">IP, CIDR, or record value</param>
         /// <param name="type"></param>
-        /// <param name="exact"> (optional, default to true)</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <returns>ApiResponse of ReverseDnsResponse</returns>
-        public WhoisFreaks.Client.ApiResponse<ReverseDnsResponse> DnsReverseWithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?))
+        public WhoisFreaks.Client.ApiResponse<ReverseDnsResponse> DnsReverseWithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), string? sort = default(string?))
         {
             // verify the required parameter 'value' is set
             if (value == null)
@@ -1028,6 +1680,10 @@ namespace WhoisFreaks.Api
             if (format != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
             }
 
             // authentication (ApiKeyAuth) required
@@ -1056,14 +1712,15 @@ namespace WhoisFreaks.Api
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="value">IP, CIDR, or record value</param>
         /// <param name="type"></param>
-        /// <param name="exact"> (optional, default to true)</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ReverseDnsResponse</returns>
-        public async System.Threading.Tasks.Task<ReverseDnsResponse> DnsReverseAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ReverseDnsResponse> DnsReverseAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), string? sort = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            WhoisFreaks.Client.ApiResponse<ReverseDnsResponse> localVarResponse = await DnsReverseWithHttpInfoAsync(value, type, exact, page, format, cancellationToken).ConfigureAwait(false);
+            WhoisFreaks.Client.ApiResponse<ReverseDnsResponse> localVarResponse = await DnsReverseWithHttpInfoAsync(value, type, exact, page, format, sort, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1073,12 +1730,13 @@ namespace WhoisFreaks.Api
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="value">IP, CIDR, or record value</param>
         /// <param name="type"></param>
-        /// <param name="exact"> (optional, default to true)</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ReverseDnsResponse)</returns>
-        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<ReverseDnsResponse>> DnsReverseWithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<ReverseDnsResponse>> DnsReverseWithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? format = default(string?), string? sort = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'value' is set
             if (value == null)
@@ -1120,6 +1778,10 @@ namespace WhoisFreaks.Api
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
             }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
@@ -1136,6 +1798,412 @@ namespace WhoisFreaks.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DnsReverse", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.2) Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ReverseDnsResponseV22</returns>
+        public ReverseDnsResponseV22 DnsReverseV22(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV22> localVarResponse = DnsReverseV22WithHttpInfo(value, type, exact, page, sort, sortBy, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.2) Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of ReverseDnsResponseV22</returns>
+        public WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV22> DnsReverseV22WithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            // verify the required parameter 'value' is set
+            if (value == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'value' when calling DNSApi->DnsReverseV22");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsReverseV22");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "value", value));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (exact != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "exact", exact));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.2/dns/reverse";
+
+            var localVarResponse = this.Client.Get<ReverseDnsResponseV22>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsReverseV22", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.2) Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReverseDnsResponseV22</returns>
+        public async System.Threading.Tasks.Task<ReverseDnsResponseV22> DnsReverseV22Async(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV22> localVarResponse = await DnsReverseV22WithHttpInfoAsync(value, type, exact, page, sort, sortBy, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.2) Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReverseDnsResponseV22)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV22>> DnsReverseV22WithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'value' is set
+            if (value == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'value' when calling DNSApi->DnsReverseV22");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsReverseV22");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "value", value));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (exact != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "exact", exact));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.2/dns/reverse";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ReverseDnsResponseV22>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsReverseV22", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.3) Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ReverseDnsResponseV23</returns>
+        public ReverseDnsResponseV23 DnsReverseV23(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV23> localVarResponse = DnsReverseV23WithHttpInfo(value, type, exact, page, sort, sortBy, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.3) Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of ReverseDnsResponseV23</returns>
+        public WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV23> DnsReverseV23WithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            // verify the required parameter 'value' is set
+            if (value == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'value' when calling DNSApi->DnsReverseV23");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsReverseV23");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "value", value));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (exact != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "exact", exact));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.3/dns/reverse";
+
+            var localVarResponse = this.Client.Get<ReverseDnsResponseV23>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsReverseV23", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.3) Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReverseDnsResponseV23</returns>
+        public async System.Threading.Tasks.Task<ReverseDnsResponseV23> DnsReverseV23Async(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV23> localVarResponse = await DnsReverseV23WithHttpInfoAsync(value, type, exact, page, sort, sortBy, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.3) Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReverseDnsResponseV23)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV23>> DnsReverseV23WithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'value' is set
+            if (value == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'value' when calling DNSApi->DnsReverseV23");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsReverseV23");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "value", value));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (exact != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "exact", exact));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.3/dns/reverse";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ReverseDnsResponseV23>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsReverseV23", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

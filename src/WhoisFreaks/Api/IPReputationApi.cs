@@ -50,6 +50,27 @@ namespace WhoisFreaks.Api
         /// <returns>ApiResponse of List&lt;IpReputationResponse&gt;</returns>
         ApiResponse<List<IpReputationResponse>> BulkIpReputationWithHttpInfo(BulkGeolocationRequest bulkGeolocationRequest);
         /// <summary>
+        /// Bulk IP Reputation (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkIpReputationV2Request"></param>
+        /// <returns>List&lt;IpReputationResponse&gt;</returns>
+        List<IpReputationResponse> BulkIpReputationV2(BulkIpReputationV2Request bulkIpReputationV2Request);
+
+        /// <summary>
+        /// Bulk IP Reputation (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkIpReputationV2Request"></param>
+        /// <returns>ApiResponse of List&lt;IpReputationResponse&gt;</returns>
+        ApiResponse<List<IpReputationResponse>> BulkIpReputationV2WithHttpInfo(BulkIpReputationV2Request bulkIpReputationV2Request);
+        /// <summary>
         /// IP Reputation Lookup
         /// </summary>
         /// <remarks>
@@ -70,6 +91,27 @@ namespace WhoisFreaks.Api
         /// <param name="ip"></param>
         /// <returns>ApiResponse of IpReputationResponse</returns>
         ApiResponse<IpReputationResponse> IpReputationWithHttpInfo(string ip);
+        /// <summary>
+        /// IP Reputation Lookup (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ip">IP address to look up.</param>
+        /// <returns>IpReputationResponse</returns>
+        IpReputationResponse IpReputationV2(string ip);
+
+        /// <summary>
+        /// IP Reputation Lookup (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ip">IP address to look up.</param>
+        /// <returns>ApiResponse of IpReputationResponse</returns>
+        ApiResponse<IpReputationResponse> IpReputationV2WithHttpInfo(string ip);
         #endregion Synchronous Operations
     }
 
@@ -103,6 +145,29 @@ namespace WhoisFreaks.Api
         /// <returns>Task of ApiResponse (List&lt;IpReputationResponse&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<IpReputationResponse>>> BulkIpReputationWithHttpInfoAsync(BulkGeolocationRequest bulkGeolocationRequest, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
+        /// Bulk IP Reputation (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkIpReputationV2Request"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;IpReputationResponse&gt;</returns>
+        System.Threading.Tasks.Task<List<IpReputationResponse>> BulkIpReputationV2Async(BulkIpReputationV2Request bulkIpReputationV2Request, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Bulk IP Reputation (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkIpReputationV2Request"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;IpReputationResponse&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<IpReputationResponse>>> BulkIpReputationV2WithHttpInfoAsync(BulkIpReputationV2Request bulkIpReputationV2Request, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
         /// IP Reputation Lookup
         /// </summary>
         /// <remarks>
@@ -125,6 +190,29 @@ namespace WhoisFreaks.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (IpReputationResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<IpReputationResponse>> IpReputationWithHttpInfoAsync(string ip, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// IP Reputation Lookup (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ip">IP address to look up.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IpReputationResponse</returns>
+        System.Threading.Tasks.Task<IpReputationResponse> IpReputationV2Async(string ip, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// IP Reputation Lookup (v2.0)
+        /// </summary>
+        /// <remarks>
+        /// Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ip">IP address to look up.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IpReputationResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<IpReputationResponse>> IpReputationV2WithHttpInfoAsync(string ip, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -470,6 +558,137 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
+        /// Bulk IP Reputation (v2.0) Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkIpReputationV2Request"></param>
+        /// <returns>List&lt;IpReputationResponse&gt;</returns>
+        public List<IpReputationResponse> BulkIpReputationV2(BulkIpReputationV2Request bulkIpReputationV2Request)
+        {
+            WhoisFreaks.Client.ApiResponse<List<IpReputationResponse>> localVarResponse = BulkIpReputationV2WithHttpInfo(bulkIpReputationV2Request);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Bulk IP Reputation (v2.0) Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkIpReputationV2Request"></param>
+        /// <returns>ApiResponse of List&lt;IpReputationResponse&gt;</returns>
+        public WhoisFreaks.Client.ApiResponse<List<IpReputationResponse>> BulkIpReputationV2WithHttpInfo(BulkIpReputationV2Request bulkIpReputationV2Request)
+        {
+            // verify the required parameter 'bulkIpReputationV2Request' is set
+            if (bulkIpReputationV2Request == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'bulkIpReputationV2Request' when calling IPReputationApi->BulkIpReputationV2");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = bulkIpReputationV2Request;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.0/security";
+
+            var localVarResponse = this.Client.Post<List<IpReputationResponse>>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BulkIpReputationV2", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Bulk IP Reputation (v2.0) Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkIpReputationV2Request"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;IpReputationResponse&gt;</returns>
+        public async System.Threading.Tasks.Task<List<IpReputationResponse>> BulkIpReputationV2Async(BulkIpReputationV2Request bulkIpReputationV2Request, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<List<IpReputationResponse>> localVarResponse = await BulkIpReputationV2WithHttpInfoAsync(bulkIpReputationV2Request, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Bulk IP Reputation (v2.0) Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkIpReputationV2Request"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;IpReputationResponse&gt;)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<List<IpReputationResponse>>> BulkIpReputationV2WithHttpInfoAsync(BulkIpReputationV2Request bulkIpReputationV2Request, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'bulkIpReputationV2Request' is set
+            if (bulkIpReputationV2Request == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'bulkIpReputationV2Request' when calling IPReputationApi->BulkIpReputationV2");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = bulkIpReputationV2Request;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.0/security";
+
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<IpReputationResponse>>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BulkIpReputationV2", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// IP Reputation Lookup Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
@@ -592,6 +811,135 @@ namespace WhoisFreaks.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("IpReputation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// IP Reputation Lookup (v2.0) Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ip">IP address to look up.</param>
+        /// <returns>IpReputationResponse</returns>
+        public IpReputationResponse IpReputationV2(string ip)
+        {
+            WhoisFreaks.Client.ApiResponse<IpReputationResponse> localVarResponse = IpReputationV2WithHttpInfo(ip);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// IP Reputation Lookup (v2.0) Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ip">IP address to look up.</param>
+        /// <returns>ApiResponse of IpReputationResponse</returns>
+        public WhoisFreaks.Client.ApiResponse<IpReputationResponse> IpReputationV2WithHttpInfo(string ip)
+        {
+            // verify the required parameter 'ip' is set
+            if (ip == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'ip' when calling IPReputationApi->IpReputationV2");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "ip", ip));
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.0/security";
+
+            var localVarResponse = this.Client.Get<IpReputationResponse>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("IpReputationV2", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// IP Reputation Lookup (v2.0) Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ip">IP address to look up.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IpReputationResponse</returns>
+        public async System.Threading.Tasks.Task<IpReputationResponse> IpReputationV2Async(string ip, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<IpReputationResponse> localVarResponse = await IpReputationV2WithHttpInfoAsync(ip, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// IP Reputation Lookup (v2.0) Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ip">IP address to look up.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IpReputationResponse)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<IpReputationResponse>> IpReputationV2WithHttpInfoAsync(string ip, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'ip' is set
+            if (ip == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'ip' when calling IPReputationApi->IpReputationV2");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "ip", ip));
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.0/security";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<IpReputationResponse>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("IpReputationV2", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

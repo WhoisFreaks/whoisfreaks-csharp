@@ -248,6 +248,18 @@ WHOIS, DNS, subdomain, IP, newly registered, expiring and dropped domain databas
 
 Database downloads and `DatabaseFileStatus` go to `https://files.whoisfreaks.com` unless you set `config.BasePath`, in which case every request goes to that address.
 
+A download loads the whole file into memory before the call returns. For large files, `ApiClient.StreamAsync` returns the response body as a live `Stream` instead:
+
+```csharp
+var db = new DatabasesWHOISApi(config);
+
+using Stream body = await ApiClient.StreamAsync(() => db.DbWhoisDailyAsync());
+using FileStream file = File.Create("whois-daily.csv");
+await body.CopyToAsync(file);
+```
+
+`ApiClient.Stream(() => db.DbWhoisDaily())` does the same synchronously. API errors still throw `ApiException`.
+
 ## Requirements
 
 .NET 8.0 or later.
