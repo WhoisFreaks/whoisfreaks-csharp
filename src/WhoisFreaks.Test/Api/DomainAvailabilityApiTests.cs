@@ -69,6 +69,20 @@ namespace WhoisFreaks.Test.Api
         }
 
         /// <summary>
+        /// Test BulkDomainAvailabilityV3
+        /// </summary>
+        [Fact]
+        public void BulkDomainAvailabilityV3Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest = null;
+            //string? domain = null;
+            //string? format = null;
+            //var response = instance.BulkDomainAvailabilityV3(bulkDomainAvailabilityRequest, domain, format);
+            //Assert.IsType<BulkDomainAvailabilityResponseV3>(response);
+        }
+
+        /// <summary>
         /// Test DomainAvailabilityV2
         /// </summary>
         [Fact]
@@ -81,6 +95,21 @@ namespace WhoisFreaks.Test.Api
             //string? format = null;
             //var response = instance.DomainAvailabilityV2(domain, sug, count, format);
             //Assert.IsType<DomainAvailabilityResponse>(response);
+        }
+
+        /// <summary>
+        /// Test DomainAvailabilityV3
+        /// </summary>
+        [Fact]
+        public void DomainAvailabilityV3Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string domain = null;
+            //bool? sug = null;
+            //int? count = null;
+            //string? format = null;
+            //var response = instance.DomainAvailabilityV3(domain, sug, count, format);
+            //Assert.IsType<DomainAvailabilityResponseV3>(response);
         }
     }
 }

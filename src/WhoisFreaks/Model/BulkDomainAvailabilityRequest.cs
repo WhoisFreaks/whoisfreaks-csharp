@@ -28,7 +28,7 @@ using OpenAPIDateConverter = WhoisFreaks.Client.OpenAPIDateConverter;
 namespace WhoisFreaks.Model
 {
     /// <summary>
-    /// Request body for POST /v2.0/domain/availability. Use domainNames OR tld.
+    /// Request body for POST /v2.0 and /v3.0/domain/availability. Use domainNames OR tld.
     /// </summary>
     [DataContract(Name = "BulkDomainAvailabilityRequest")]
     public partial class BulkDomainAvailabilityRequest : IValidatableObject

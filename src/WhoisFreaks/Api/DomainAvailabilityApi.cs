@@ -54,6 +54,31 @@ namespace WhoisFreaks.Api
         /// <returns>ApiResponse of BulkDomainAvailabilityResponse</returns>
         ApiResponse<BulkDomainAvailabilityResponse> BulkDomainAvailabilityV2WithHttpInfo(BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest, string? domain = default(string?), string? format = default(string?));
         /// <summary>
+        /// Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkDomainAvailabilityRequest"></param>
+        /// <param name="domain">Required for TLD-mode bulk check (base domain). (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>BulkDomainAvailabilityResponseV3</returns>
+        BulkDomainAvailabilityResponseV3 BulkDomainAvailabilityV3(BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest, string? domain = default(string?), string? format = default(string?));
+
+        /// <summary>
+        /// Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkDomainAvailabilityRequest"></param>
+        /// <param name="domain">Required for TLD-mode bulk check (base domain). (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of BulkDomainAvailabilityResponseV3</returns>
+        ApiResponse<BulkDomainAvailabilityResponseV3> BulkDomainAvailabilityV3WithHttpInfo(BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest, string? domain = default(string?), string? format = default(string?));
+        /// <summary>
         /// Domain Availability Check with Suggestions
         /// </summary>
         /// <remarks>
@@ -80,6 +105,33 @@ namespace WhoisFreaks.Api
         /// <param name="format"> (optional, default to json)</param>
         /// <returns>ApiResponse of DomainAvailabilityResponse</returns>
         ApiResponse<DomainAvailabilityResponse> DomainAvailabilityV2WithHttpInfo(string domain, bool? sug = default(bool?), int? count = default(int?), string? format = default(string?));
+        /// <summary>
+        /// Domain Availability Check with Lifecycle Stage (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domain">The domain name to check</param>
+        /// <param name="sug">Whether to return TLD suggestions alongside the queried domain. (optional, default to false)</param>
+        /// <param name="count">Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>DomainAvailabilityResponseV3</returns>
+        DomainAvailabilityResponseV3 DomainAvailabilityV3(string domain, bool? sug = default(bool?), int? count = default(int?), string? format = default(string?));
+
+        /// <summary>
+        /// Domain Availability Check with Lifecycle Stage (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domain">The domain name to check</param>
+        /// <param name="sug">Whether to return TLD suggestions alongside the queried domain. (optional, default to false)</param>
+        /// <param name="count">Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of DomainAvailabilityResponseV3</returns>
+        ApiResponse<DomainAvailabilityResponseV3> DomainAvailabilityV3WithHttpInfo(string domain, bool? sug = default(bool?), int? count = default(int?), string? format = default(string?));
         #endregion Synchronous Operations
     }
 
@@ -117,6 +169,33 @@ namespace WhoisFreaks.Api
         /// <returns>Task of ApiResponse (BulkDomainAvailabilityResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<BulkDomainAvailabilityResponse>> BulkDomainAvailabilityV2WithHttpInfoAsync(BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest, string? domain = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
+        /// Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkDomainAvailabilityRequest"></param>
+        /// <param name="domain">Required for TLD-mode bulk check (base domain). (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BulkDomainAvailabilityResponseV3</returns>
+        System.Threading.Tasks.Task<BulkDomainAvailabilityResponseV3> BulkDomainAvailabilityV3Async(BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest, string? domain = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkDomainAvailabilityRequest"></param>
+        /// <param name="domain">Required for TLD-mode bulk check (base domain). (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BulkDomainAvailabilityResponseV3)</returns>
+        System.Threading.Tasks.Task<ApiResponse<BulkDomainAvailabilityResponseV3>> BulkDomainAvailabilityV3WithHttpInfoAsync(BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest, string? domain = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
         /// Domain Availability Check with Suggestions
         /// </summary>
         /// <remarks>
@@ -145,6 +224,35 @@ namespace WhoisFreaks.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DomainAvailabilityResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<DomainAvailabilityResponse>> DomainAvailabilityV2WithHttpInfoAsync(string domain, bool? sug = default(bool?), int? count = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Domain Availability Check with Lifecycle Stage (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domain">The domain name to check</param>
+        /// <param name="sug">Whether to return TLD suggestions alongside the queried domain. (optional, default to false)</param>
+        /// <param name="count">Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DomainAvailabilityResponseV3</returns>
+        System.Threading.Tasks.Task<DomainAvailabilityResponseV3> DomainAvailabilityV3Async(string domain, bool? sug = default(bool?), int? count = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Domain Availability Check with Lifecycle Stage (v3.0)
+        /// </summary>
+        /// <remarks>
+        /// Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domain">The domain name to check</param>
+        /// <param name="sug">Whether to return TLD suggestions alongside the queried domain. (optional, default to false)</param>
+        /// <param name="count">Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DomainAvailabilityResponseV3)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DomainAvailabilityResponseV3>> DomainAvailabilityV3WithHttpInfoAsync(string domain, bool? sug = default(bool?), int? count = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -514,6 +622,161 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
+        /// Bulk Domain Availability Check with Lifecycle Stage (v3.0) Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkDomainAvailabilityRequest"></param>
+        /// <param name="domain">Required for TLD-mode bulk check (base domain). (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>BulkDomainAvailabilityResponseV3</returns>
+        public BulkDomainAvailabilityResponseV3 BulkDomainAvailabilityV3(BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest, string? domain = default(string?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<BulkDomainAvailabilityResponseV3> localVarResponse = BulkDomainAvailabilityV3WithHttpInfo(bulkDomainAvailabilityRequest, domain, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Bulk Domain Availability Check with Lifecycle Stage (v3.0) Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkDomainAvailabilityRequest"></param>
+        /// <param name="domain">Required for TLD-mode bulk check (base domain). (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of BulkDomainAvailabilityResponseV3</returns>
+        public WhoisFreaks.Client.ApiResponse<BulkDomainAvailabilityResponseV3> BulkDomainAvailabilityV3WithHttpInfo(BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest, string? domain = default(string?), string? format = default(string?))
+        {
+            // verify the required parameter 'bulkDomainAvailabilityRequest' is set
+            if (bulkDomainAvailabilityRequest == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'bulkDomainAvailabilityRequest' when calling DomainAvailabilityApi->BulkDomainAvailabilityV3");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (domain != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domain", domain));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            localVarRequestOptions.Data = bulkDomainAvailabilityRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v3.0/domain/availability";
+
+            var localVarResponse = this.Client.Post<BulkDomainAvailabilityResponseV3>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BulkDomainAvailabilityV3", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Bulk Domain Availability Check with Lifecycle Stage (v3.0) Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkDomainAvailabilityRequest"></param>
+        /// <param name="domain">Required for TLD-mode bulk check (base domain). (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BulkDomainAvailabilityResponseV3</returns>
+        public async System.Threading.Tasks.Task<BulkDomainAvailabilityResponseV3> BulkDomainAvailabilityV3Async(BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest, string? domain = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<BulkDomainAvailabilityResponseV3> localVarResponse = await BulkDomainAvailabilityV3WithHttpInfoAsync(bulkDomainAvailabilityRequest, domain, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Bulk Domain Availability Check with Lifecycle Stage (v3.0) Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkDomainAvailabilityRequest"></param>
+        /// <param name="domain">Required for TLD-mode bulk check (base domain). (optional)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BulkDomainAvailabilityResponseV3)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<BulkDomainAvailabilityResponseV3>> BulkDomainAvailabilityV3WithHttpInfoAsync(BulkDomainAvailabilityRequest bulkDomainAvailabilityRequest, string? domain = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'bulkDomainAvailabilityRequest' is set
+            if (bulkDomainAvailabilityRequest == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'bulkDomainAvailabilityRequest' when calling DomainAvailabilityApi->BulkDomainAvailabilityV3");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (domain != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domain", domain));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            localVarRequestOptions.Data = bulkDomainAvailabilityRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v3.0/domain/availability";
+
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BulkDomainAvailabilityResponseV3>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BulkDomainAvailabilityV3", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Domain Availability Check with Suggestions Check availability of a single domain and optionally get suggestions across multiple TLDs. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
@@ -672,6 +935,171 @@ namespace WhoisFreaks.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DomainAvailabilityV2", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Domain Availability Check with Lifecycle Stage (v3.0) Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domain">The domain name to check</param>
+        /// <param name="sug">Whether to return TLD suggestions alongside the queried domain. (optional, default to false)</param>
+        /// <param name="count">Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>DomainAvailabilityResponseV3</returns>
+        public DomainAvailabilityResponseV3 DomainAvailabilityV3(string domain, bool? sug = default(bool?), int? count = default(int?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<DomainAvailabilityResponseV3> localVarResponse = DomainAvailabilityV3WithHttpInfo(domain, sug, count, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Domain Availability Check with Lifecycle Stage (v3.0) Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domain">The domain name to check</param>
+        /// <param name="sug">Whether to return TLD suggestions alongside the queried domain. (optional, default to false)</param>
+        /// <param name="count">Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of DomainAvailabilityResponseV3</returns>
+        public WhoisFreaks.Client.ApiResponse<DomainAvailabilityResponseV3> DomainAvailabilityV3WithHttpInfo(string domain, bool? sug = default(bool?), int? count = default(int?), string? format = default(string?))
+        {
+            // verify the required parameter 'domain' is set
+            if (domain == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'domain' when calling DomainAvailabilityApi->DomainAvailabilityV3");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domain", domain));
+            if (sug != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sug", sug));
+            }
+            if (count != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "count", count));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v3.0/domain/availability";
+
+            var localVarResponse = this.Client.Get<DomainAvailabilityResponseV3>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DomainAvailabilityV3", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Domain Availability Check with Lifecycle Stage (v3.0) Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domain">The domain name to check</param>
+        /// <param name="sug">Whether to return TLD suggestions alongside the queried domain. (optional, default to false)</param>
+        /// <param name="count">Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DomainAvailabilityResponseV3</returns>
+        public async System.Threading.Tasks.Task<DomainAvailabilityResponseV3> DomainAvailabilityV3Async(string domain, bool? sug = default(bool?), int? count = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<DomainAvailabilityResponseV3> localVarResponse = await DomainAvailabilityV3WithHttpInfoAsync(domain, sug, count, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Domain Availability Check with Lifecycle Stage (v3.0) Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domain">The domain name to check</param>
+        /// <param name="sug">Whether to return TLD suggestions alongside the queried domain. (optional, default to false)</param>
+        /// <param name="count">Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5. (optional, default to 5)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DomainAvailabilityResponseV3)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<DomainAvailabilityResponseV3>> DomainAvailabilityV3WithHttpInfoAsync(string domain, bool? sug = default(bool?), int? count = default(int?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'domain' is set
+            if (domain == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'domain' when calling DomainAvailabilityApi->DomainAvailabilityV3");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domain", domain));
+            if (sug != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sug", sug));
+            }
+            if (count != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "count", count));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v3.0/domain/availability";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<DomainAvailabilityResponseV3>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DomainAvailabilityV3", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

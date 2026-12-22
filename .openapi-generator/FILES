@@ -15,6 +15,7 @@ docs/AsnWhoisResponse.md
 docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
+docs/BulkDomainAvailabilityResponseV3.md
 docs/BulkGeolocationRequest.md
 docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
@@ -49,7 +50,9 @@ docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
 docs/DomainAvailabilityItem.md
+docs/DomainAvailabilityItemV3.md
 docs/DomainAvailabilityResponse.md
+docs/DomainAvailabilityResponseV3.md
 docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
@@ -170,6 +173,7 @@ src/WhoisFreaks.Test/Model/AsnWhoisResponseTests.cs
 src/WhoisFreaks.Test/Model/BulkDnsResponseTests.cs
 src/WhoisFreaks.Test/Model/BulkDomainAvailabilityRequestTests.cs
 src/WhoisFreaks.Test/Model/BulkDomainAvailabilityResponseTests.cs
+src/WhoisFreaks.Test/Model/BulkDomainAvailabilityResponseV3Tests.cs
 src/WhoisFreaks.Test/Model/BulkGeolocationRequestTests.cs
 src/WhoisFreaks.Test/Model/BulkIpReputationV2RequestTests.cs
 src/WhoisFreaks.Test/Model/BulkWhoisItemTests.cs
@@ -190,7 +194,9 @@ src/WhoisFreaks.Test/Model/DnsEntryV22Tests.cs
 src/WhoisFreaks.Test/Model/DnsRecordTests.cs
 src/WhoisFreaks.Test/Model/DnsResponseTests.cs
 src/WhoisFreaks.Test/Model/DomainAvailabilityItemTests.cs
+src/WhoisFreaks.Test/Model/DomainAvailabilityItemV3Tests.cs
 src/WhoisFreaks.Test/Model/DomainAvailabilityResponseTests.cs
+src/WhoisFreaks.Test/Model/DomainAvailabilityResponseV3Tests.cs
 src/WhoisFreaks.Test/Model/DomainReputationInputTests.cs
 src/WhoisFreaks.Test/Model/DomainReputationResponseTests.cs
 src/WhoisFreaks.Test/Model/EligibilityInfoTests.cs
@@ -320,6 +326,7 @@ src/WhoisFreaks/Model/AsnWhoisResponse.cs
 src/WhoisFreaks/Model/BulkDnsResponse.cs
 src/WhoisFreaks/Model/BulkDomainAvailabilityRequest.cs
 src/WhoisFreaks/Model/BulkDomainAvailabilityResponse.cs
+src/WhoisFreaks/Model/BulkDomainAvailabilityResponseV3.cs
 src/WhoisFreaks/Model/BulkGeolocationRequest.cs
 src/WhoisFreaks/Model/BulkIpReputationV2Request.cs
 src/WhoisFreaks/Model/BulkWhoisItem.cs
@@ -340,7 +347,9 @@ src/WhoisFreaks/Model/DnsEntryV22.cs
 src/WhoisFreaks/Model/DnsRecord.cs
 src/WhoisFreaks/Model/DnsResponse.cs
 src/WhoisFreaks/Model/DomainAvailabilityItem.cs
+src/WhoisFreaks/Model/DomainAvailabilityItemV3.cs
 src/WhoisFreaks/Model/DomainAvailabilityResponse.cs
+src/WhoisFreaks/Model/DomainAvailabilityResponseV3.cs
 src/WhoisFreaks/Model/DomainReputationInput.cs
 src/WhoisFreaks/Model/DomainReputationResponse.cs
 src/WhoisFreaks/Model/EligibilityInfo.cs
