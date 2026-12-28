@@ -38,8 +38,10 @@ namespace WhoisFreaks.Api
         /// <param name="type"></param>
         /// <param name="dnsBulkRequest"></param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)</param>
+        /// <param name="isAuthoritative">Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <returns>BulkDnsResponse</returns>
-        BulkDnsResponse DnsBulk(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?));
+        BulkDnsResponse DnsBulk(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), int? cnameDepth = default(int?), bool? isAuthoritative = default(bool?));
 
         /// <summary>
         /// Bulk DNS Lookup
@@ -51,8 +53,10 @@ namespace WhoisFreaks.Api
         /// <param name="type"></param>
         /// <param name="dnsBulkRequest"></param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)</param>
+        /// <param name="isAuthoritative">Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <returns>ApiResponse of BulkDnsResponse</returns>
-        ApiResponse<BulkDnsResponse> DnsBulkWithHttpInfo(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?));
+        ApiResponse<BulkDnsResponse> DnsBulkWithHttpInfo(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), int? cnameDepth = default(int?), bool? isAuthoritative = default(bool?));
         /// <summary>
         /// Historical DNS Lookup
         /// </summary>
@@ -88,7 +92,7 @@ namespace WhoisFreaks.Api
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -104,7 +108,7 @@ namespace WhoisFreaks.Api
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -119,7 +123,7 @@ namespace WhoisFreaks.Api
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -135,7 +139,7 @@ namespace WhoisFreaks.Api
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -143,18 +147,52 @@ namespace WhoisFreaks.Api
         /// <returns>ApiResponse of HistoricalDnsResponseV22</returns>
         ApiResponse<HistoricalDnsResponseV22> DnsHistoricalV23WithHttpInfo(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
         /// <summary>
+        /// Historical DNS Lookup (v2.4)
+        /// </summary>
+        /// <remarks>
+        /// Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>HistoricalDnsResponseV24</returns>
+        HistoricalDnsResponseV24 DnsHistoricalV24(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.4)
+        /// </summary>
+        /// <remarks>
+        /// Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of HistoricalDnsResponseV24</returns>
+        ApiResponse<HistoricalDnsResponseV24> DnsHistoricalV24WithHttpInfo(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+        /// <summary>
         /// Live DNS Lookup
         /// </summary>
         /// <remarks>
         /// Real-time DNS record lookup. 1 credit per query.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="type">all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="domainName"> (optional)</param>
         /// <param name="ipAddress">Use for PTR lookups (optional)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)</param>
+        /// <param name="relativeRecords">Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)</param>
+        /// <param name="isAuthoritative">Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <returns>DnsResponse</returns>
-        DnsResponse DnsLive(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?));
+        DnsResponse DnsLive(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), int? cnameDepth = default(int?), bool? relativeRecords = default(bool?), bool? isAuthoritative = default(bool?));
 
         /// <summary>
         /// Live DNS Lookup
@@ -163,12 +201,15 @@ namespace WhoisFreaks.Api
         /// Real-time DNS record lookup. 1 credit per query.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="type">all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="domainName"> (optional)</param>
         /// <param name="ipAddress">Use for PTR lookups (optional)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)</param>
+        /// <param name="relativeRecords">Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)</param>
+        /// <param name="isAuthoritative">Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <returns>ApiResponse of DnsResponse</returns>
-        ApiResponse<DnsResponse> DnsLiveWithHttpInfo(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?));
+        ApiResponse<DnsResponse> DnsLiveWithHttpInfo(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), int? cnameDepth = default(int?), bool? relativeRecords = default(bool?), bool? isAuthoritative = default(bool?));
         /// <summary>
         /// Reverse DNS Lookup
         /// </summary>
@@ -176,7 +217,7 @@ namespace WhoisFreaks.Api
         /// Search domains by IP or DNS value. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type"></param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
@@ -192,7 +233,7 @@ namespace WhoisFreaks.Api
         /// Search domains by IP or DNS value. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type"></param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
@@ -207,7 +248,7 @@ namespace WhoisFreaks.Api
         /// Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -224,7 +265,7 @@ namespace WhoisFreaks.Api
         /// Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -240,7 +281,7 @@ namespace WhoisFreaks.Api
         /// Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -257,7 +298,7 @@ namespace WhoisFreaks.Api
         /// Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -266,6 +307,39 @@ namespace WhoisFreaks.Api
         /// <param name="format"> (optional, default to json)</param>
         /// <returns>ApiResponse of ReverseDnsResponseV23</returns>
         ApiResponse<ReverseDnsResponseV23> DnsReverseV23WithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+        /// <summary>
+        /// Reverse DNS Lookup (v2.4)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ReverseDnsResponseV24</returns>
+        ReverseDnsResponseV24 DnsReverseV24(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.4)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of ReverseDnsResponseV24</returns>
+        ApiResponse<ReverseDnsResponseV24> DnsReverseV24WithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?));
         #endregion Synchronous Operations
     }
 
@@ -285,9 +359,11 @@ namespace WhoisFreaks.Api
         /// <param name="type"></param>
         /// <param name="dnsBulkRequest"></param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)</param>
+        /// <param name="isAuthoritative">Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BulkDnsResponse</returns>
-        System.Threading.Tasks.Task<BulkDnsResponse> DnsBulkAsync(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<BulkDnsResponse> DnsBulkAsync(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), int? cnameDepth = default(int?), bool? isAuthoritative = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Bulk DNS Lookup
@@ -299,9 +375,11 @@ namespace WhoisFreaks.Api
         /// <param name="type"></param>
         /// <param name="dnsBulkRequest"></param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)</param>
+        /// <param name="isAuthoritative">Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BulkDnsResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<BulkDnsResponse>> DnsBulkWithHttpInfoAsync(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<BulkDnsResponse>> DnsBulkWithHttpInfoAsync(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), int? cnameDepth = default(int?), bool? isAuthoritative = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Historical DNS Lookup
         /// </summary>
@@ -339,7 +417,7 @@ namespace WhoisFreaks.Api
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -356,7 +434,7 @@ namespace WhoisFreaks.Api
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -372,7 +450,7 @@ namespace WhoisFreaks.Api
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -389,7 +467,7 @@ namespace WhoisFreaks.Api
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -398,19 +476,55 @@ namespace WhoisFreaks.Api
         /// <returns>Task of ApiResponse (HistoricalDnsResponseV22)</returns>
         System.Threading.Tasks.Task<ApiResponse<HistoricalDnsResponseV22>> DnsHistoricalV23WithHttpInfoAsync(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
+        /// Historical DNS Lookup (v2.4)
+        /// </summary>
+        /// <remarks>
+        /// Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of HistoricalDnsResponseV24</returns>
+        System.Threading.Tasks.Task<HistoricalDnsResponseV24> DnsHistoricalV24Async(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.4)
+        /// </summary>
+        /// <remarks>
+        /// Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (HistoricalDnsResponseV24)</returns>
+        System.Threading.Tasks.Task<ApiResponse<HistoricalDnsResponseV24>> DnsHistoricalV24WithHttpInfoAsync(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
         /// Live DNS Lookup
         /// </summary>
         /// <remarks>
         /// Real-time DNS record lookup. 1 credit per query.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="type">all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="domainName"> (optional)</param>
         /// <param name="ipAddress">Use for PTR lookups (optional)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)</param>
+        /// <param name="relativeRecords">Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)</param>
+        /// <param name="isAuthoritative">Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DnsResponse</returns>
-        System.Threading.Tasks.Task<DnsResponse> DnsLiveAsync(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<DnsResponse> DnsLiveAsync(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), int? cnameDepth = default(int?), bool? relativeRecords = default(bool?), bool? isAuthoritative = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Live DNS Lookup
@@ -419,13 +533,16 @@ namespace WhoisFreaks.Api
         /// Real-time DNS record lookup. 1 credit per query.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="type">all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="domainName"> (optional)</param>
         /// <param name="ipAddress">Use for PTR lookups (optional)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)</param>
+        /// <param name="relativeRecords">Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)</param>
+        /// <param name="isAuthoritative">Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DnsResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DnsResponse>> DnsLiveWithHttpInfoAsync(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<DnsResponse>> DnsLiveWithHttpInfoAsync(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), int? cnameDepth = default(int?), bool? relativeRecords = default(bool?), bool? isAuthoritative = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Reverse DNS Lookup
         /// </summary>
@@ -433,7 +550,7 @@ namespace WhoisFreaks.Api
         /// Search domains by IP or DNS value. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type"></param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
@@ -450,7 +567,7 @@ namespace WhoisFreaks.Api
         /// Search domains by IP or DNS value. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type"></param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
@@ -466,7 +583,7 @@ namespace WhoisFreaks.Api
         /// Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -484,7 +601,7 @@ namespace WhoisFreaks.Api
         /// Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -501,7 +618,7 @@ namespace WhoisFreaks.Api
         /// Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -519,7 +636,7 @@ namespace WhoisFreaks.Api
         /// Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
         /// </remarks>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -529,6 +646,41 @@ namespace WhoisFreaks.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ReverseDnsResponseV23)</returns>
         System.Threading.Tasks.Task<ApiResponse<ReverseDnsResponseV23>> DnsReverseV23WithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Reverse DNS Lookup (v2.4)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReverseDnsResponseV24</returns>
+        System.Threading.Tasks.Task<ReverseDnsResponseV24> DnsReverseV24Async(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.4)
+        /// </summary>
+        /// <remarks>
+        /// Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReverseDnsResponseV24)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ReverseDnsResponseV24>> DnsReverseV24WithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -749,10 +901,12 @@ namespace WhoisFreaks.Api
         /// <param name="type"></param>
         /// <param name="dnsBulkRequest"></param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)</param>
+        /// <param name="isAuthoritative">Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <returns>BulkDnsResponse</returns>
-        public BulkDnsResponse DnsBulk(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?))
+        public BulkDnsResponse DnsBulk(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), int? cnameDepth = default(int?), bool? isAuthoritative = default(bool?))
         {
-            WhoisFreaks.Client.ApiResponse<BulkDnsResponse> localVarResponse = DnsBulkWithHttpInfo(type, dnsBulkRequest, format);
+            WhoisFreaks.Client.ApiResponse<BulkDnsResponse> localVarResponse = DnsBulkWithHttpInfo(type, dnsBulkRequest, format, cnameDepth, isAuthoritative);
             return localVarResponse.Data;
         }
 
@@ -763,8 +917,10 @@ namespace WhoisFreaks.Api
         /// <param name="type"></param>
         /// <param name="dnsBulkRequest"></param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)</param>
+        /// <param name="isAuthoritative">Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <returns>ApiResponse of BulkDnsResponse</returns>
-        public WhoisFreaks.Client.ApiResponse<BulkDnsResponse> DnsBulkWithHttpInfo(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?))
+        public WhoisFreaks.Client.ApiResponse<BulkDnsResponse> DnsBulkWithHttpInfo(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), int? cnameDepth = default(int?), bool? isAuthoritative = default(bool?))
         {
             // verify the required parameter 'type' is set
             if (type == null)
@@ -795,6 +951,14 @@ namespace WhoisFreaks.Api
             if (format != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (cnameDepth != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "cname_depth", cnameDepth));
+            }
+            if (isAuthoritative != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "isAuthoritative", isAuthoritative));
             }
             localVarRequestOptions.Data = dnsBulkRequest;
 
@@ -825,11 +989,13 @@ namespace WhoisFreaks.Api
         /// <param name="type"></param>
         /// <param name="dnsBulkRequest"></param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)</param>
+        /// <param name="isAuthoritative">Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BulkDnsResponse</returns>
-        public async System.Threading.Tasks.Task<BulkDnsResponse> DnsBulkAsync(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<BulkDnsResponse> DnsBulkAsync(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), int? cnameDepth = default(int?), bool? isAuthoritative = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            WhoisFreaks.Client.ApiResponse<BulkDnsResponse> localVarResponse = await DnsBulkWithHttpInfoAsync(type, dnsBulkRequest, format, cancellationToken).ConfigureAwait(false);
+            WhoisFreaks.Client.ApiResponse<BulkDnsResponse> localVarResponse = await DnsBulkWithHttpInfoAsync(type, dnsBulkRequest, format, cnameDepth, isAuthoritative, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -840,9 +1006,11 @@ namespace WhoisFreaks.Api
         /// <param name="type"></param>
         /// <param name="dnsBulkRequest"></param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (optional, default to 0)</param>
+        /// <param name="isAuthoritative">Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BulkDnsResponse)</returns>
-        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<BulkDnsResponse>> DnsBulkWithHttpInfoAsync(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<BulkDnsResponse>> DnsBulkWithHttpInfoAsync(string type, DnsBulkRequest dnsBulkRequest, string? format = default(string?), int? cnameDepth = default(int?), bool? isAuthoritative = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'type' is set
             if (type == null)
@@ -875,6 +1043,14 @@ namespace WhoisFreaks.Api
             if (format != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (cnameDepth != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "cname_depth", cnameDepth));
+            }
+            if (isAuthoritative != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "isAuthoritative", isAuthoritative));
             }
             localVarRequestOptions.Data = dnsBulkRequest;
 
@@ -1071,7 +1247,7 @@ namespace WhoisFreaks.Api
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -1088,7 +1264,7 @@ namespace WhoisFreaks.Api
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -1164,7 +1340,7 @@ namespace WhoisFreaks.Api
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -1182,7 +1358,7 @@ namespace WhoisFreaks.Api
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -1262,7 +1438,7 @@ namespace WhoisFreaks.Api
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -1279,7 +1455,7 @@ namespace WhoisFreaks.Api
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -1355,7 +1531,7 @@ namespace WhoisFreaks.Api
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -1373,7 +1549,7 @@ namespace WhoisFreaks.Api
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainName">Domain to look up.</param>
-        /// <param name="type">Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
         /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
         /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
@@ -1449,17 +1625,211 @@ namespace WhoisFreaks.Api
         }
 
         /// <summary>
+        /// Historical DNS Lookup (v2.4) Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>HistoricalDnsResponseV24</returns>
+        public HistoricalDnsResponseV24 DnsHistoricalV24(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV24> localVarResponse = DnsHistoricalV24WithHttpInfo(domainName, type, page, sort, sortBy, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.4) Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of HistoricalDnsResponseV24</returns>
+        public WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV24> DnsHistoricalV24WithHttpInfo(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            // verify the required parameter 'domainName' is set
+            if (domainName == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'domainName' when calling DNSApi->DnsHistoricalV24");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsHistoricalV24");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domainName", domainName));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.4/dns/historical";
+
+            var localVarResponse = this.Client.Get<HistoricalDnsResponseV24>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsHistoricalV24", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.4) Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of HistoricalDnsResponseV24</returns>
+        public async System.Threading.Tasks.Task<HistoricalDnsResponseV24> DnsHistoricalV24Async(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV24> localVarResponse = await DnsHistoricalV24WithHttpInfoAsync(domainName, type, page, sort, sortBy, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Historical DNS Lookup (v2.4) Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="domainName">Domain to look up.</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (HistoricalDnsResponseV24)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<HistoricalDnsResponseV24>> DnsHistoricalV24WithHttpInfoAsync(string domainName, string type, int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'domainName' is set
+            if (domainName == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'domainName' when calling DNSApi->DnsHistoricalV24");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsHistoricalV24");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "domainName", domainName));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.4/dns/historical";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<HistoricalDnsResponseV24>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsHistoricalV24", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Live DNS Lookup Real-time DNS record lookup. 1 credit per query.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="type">all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="domainName"> (optional)</param>
         /// <param name="ipAddress">Use for PTR lookups (optional)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)</param>
+        /// <param name="relativeRecords">Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)</param>
+        /// <param name="isAuthoritative">Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <returns>DnsResponse</returns>
-        public DnsResponse DnsLive(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?))
+        public DnsResponse DnsLive(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), int? cnameDepth = default(int?), bool? relativeRecords = default(bool?), bool? isAuthoritative = default(bool?))
         {
-            WhoisFreaks.Client.ApiResponse<DnsResponse> localVarResponse = DnsLiveWithHttpInfo(type, domainName, ipAddress, format);
+            WhoisFreaks.Client.ApiResponse<DnsResponse> localVarResponse = DnsLiveWithHttpInfo(type, domainName, ipAddress, format, cnameDepth, relativeRecords, isAuthoritative);
             return localVarResponse.Data;
         }
 
@@ -1467,12 +1837,15 @@ namespace WhoisFreaks.Api
         /// Live DNS Lookup Real-time DNS record lookup. 1 credit per query.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="type">all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="domainName"> (optional)</param>
         /// <param name="ipAddress">Use for PTR lookups (optional)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)</param>
+        /// <param name="relativeRecords">Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)</param>
+        /// <param name="isAuthoritative">Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <returns>ApiResponse of DnsResponse</returns>
-        public WhoisFreaks.Client.ApiResponse<DnsResponse> DnsLiveWithHttpInfo(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?))
+        public WhoisFreaks.Client.ApiResponse<DnsResponse> DnsLiveWithHttpInfo(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), int? cnameDepth = default(int?), bool? relativeRecords = default(bool?), bool? isAuthoritative = default(bool?))
         {
             // verify the required parameter 'type' is set
             if (type == null)
@@ -1506,6 +1879,18 @@ namespace WhoisFreaks.Api
             if (format != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (cnameDepth != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "cnameDepth", cnameDepth));
+            }
+            if (relativeRecords != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "relativeRecords", relativeRecords));
+            }
+            if (isAuthoritative != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "isAuthoritative", isAuthoritative));
             }
 
             // authentication (ApiKeyAuth) required
@@ -1532,15 +1917,18 @@ namespace WhoisFreaks.Api
         /// Live DNS Lookup Real-time DNS record lookup. 1 credit per query.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="type">all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="domainName"> (optional)</param>
         /// <param name="ipAddress">Use for PTR lookups (optional)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)</param>
+        /// <param name="relativeRecords">Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)</param>
+        /// <param name="isAuthoritative">Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of DnsResponse</returns>
-        public async System.Threading.Tasks.Task<DnsResponse> DnsLiveAsync(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<DnsResponse> DnsLiveAsync(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), int? cnameDepth = default(int?), bool? relativeRecords = default(bool?), bool? isAuthoritative = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            WhoisFreaks.Client.ApiResponse<DnsResponse> localVarResponse = await DnsLiveWithHttpInfoAsync(type, domainName, ipAddress, format, cancellationToken).ConfigureAwait(false);
+            WhoisFreaks.Client.ApiResponse<DnsResponse> localVarResponse = await DnsLiveWithHttpInfoAsync(type, domainName, ipAddress, format, cnameDepth, relativeRecords, isAuthoritative, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1548,13 +1936,16 @@ namespace WhoisFreaks.Api
         /// Live DNS Lookup Real-time DNS record lookup. 1 credit per query.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="type">all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME</param>
+        /// <param name="type">all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.</param>
         /// <param name="domainName"> (optional)</param>
         /// <param name="ipAddress">Use for PTR lookups (optional)</param>
         /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cnameDepth">How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (optional, default to 0)</param>
+        /// <param name="relativeRecords">Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (optional, default to true)</param>
+        /// <param name="isAuthoritative">Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DnsResponse)</returns>
-        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<DnsResponse>> DnsLiveWithHttpInfoAsync(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<DnsResponse>> DnsLiveWithHttpInfoAsync(string type, string? domainName = default(string?), string? ipAddress = default(string?), string? format = default(string?), int? cnameDepth = default(int?), bool? relativeRecords = default(bool?), bool? isAuthoritative = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'type' is set
             if (type == null)
@@ -1590,6 +1981,18 @@ namespace WhoisFreaks.Api
             if (format != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+            if (cnameDepth != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "cnameDepth", cnameDepth));
+            }
+            if (relativeRecords != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "relativeRecords", relativeRecords));
+            }
+            if (isAuthoritative != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "isAuthoritative", isAuthoritative));
             }
 
             // authentication (ApiKeyAuth) required
@@ -1617,7 +2020,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup Search domains by IP or DNS value. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type"></param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
@@ -1634,7 +2037,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup Search domains by IP or DNS value. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type"></param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
@@ -1710,7 +2113,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup Search domains by IP or DNS value. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type"></param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
@@ -1728,7 +2131,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup Search domains by IP or DNS value. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type"></param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page"> (optional, default to 1)</param>
@@ -1808,7 +2211,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup (v2.2) Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -1826,7 +2229,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup (v2.2) Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -1907,7 +2310,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup (v2.2) Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -1926,7 +2329,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup (v2.2) Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -2011,7 +2414,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup (v2.3) Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -2029,7 +2432,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup (v2.3) Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -2110,7 +2513,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup (v2.3) Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -2129,7 +2532,7 @@ namespace WhoisFreaks.Api
         /// Reverse DNS Lookup (v2.3) Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
         /// </summary>
         /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="value">IP, CIDR, or record value</param>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
         /// <param name="type">DNS record type to search by.</param>
         /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
         /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
@@ -2204,6 +2607,209 @@ namespace WhoisFreaks.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DnsReverseV23", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.4) Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ReverseDnsResponseV24</returns>
+        public ReverseDnsResponseV24 DnsReverseV24(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV24> localVarResponse = DnsReverseV24WithHttpInfo(value, type, exact, page, sort, sortBy, format);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.4) Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <returns>ApiResponse of ReverseDnsResponseV24</returns>
+        public WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV24> DnsReverseV24WithHttpInfo(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?))
+        {
+            // verify the required parameter 'value' is set
+            if (value == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'value' when calling DNSApi->DnsReverseV24");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsReverseV24");
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "value", value));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (exact != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "exact", exact));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.4/dns/reverse";
+
+            var localVarResponse = this.Client.Get<ReverseDnsResponseV24>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsReverseV24", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.4) Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ReverseDnsResponseV24</returns>
+        public async System.Threading.Tasks.Task<ReverseDnsResponseV24> DnsReverseV24Async(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV24> localVarResponse = await DnsReverseV24WithHttpInfoAsync(value, type, exact, page, sort, sortBy, format, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reverse DNS Lookup (v2.4) Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="value">What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.</param>
+        /// <param name="type">DNS record type to search by.</param>
+        /// <param name="exact">Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)</param>
+        /// <param name="page">Page of results to return. Defaults to 1. (optional, default to 1)</param>
+        /// <param name="sort">Sort direction. Omit to leave the results unsorted. (optional)</param>
+        /// <param name="sortBy">Field to sort on. Only applies when sort is given. (optional, default to lastSeen)</param>
+        /// <param name="format"> (optional, default to json)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ReverseDnsResponseV24)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<ReverseDnsResponseV24>> DnsReverseV24WithHttpInfoAsync(string value, string type, bool? exact = default(bool?), int? page = default(int?), string? sort = default(string?), string? sortBy = default(string?), string? format = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'value' is set
+            if (value == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'value' when calling DNSApi->DnsReverseV24");
+
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new WhoisFreaks.Client.ApiException(400, "Missing required parameter 'type' when calling DNSApi->DnsReverseV24");
+
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "value", value));
+            localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            if (exact != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "exact", exact));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (sort != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sort", sort));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (format != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "format", format));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v2.4/dns/reverse";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ReverseDnsResponseV24>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DnsReverseV24", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

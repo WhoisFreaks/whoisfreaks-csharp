@@ -46,7 +46,9 @@ docs/DgaFeatures.md
 docs/DgaScore.md
 docs/DnsBulkRequest.md
 docs/DnsEntryV22.md
+docs/DnsEntryV24.md
 docs/DnsRecord.md
+docs/DnsRecordV24.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
 docs/DomainAvailabilityItem.md
@@ -67,6 +69,7 @@ docs/GeolocationApi.md
 docs/GeolocationResponse.md
 docs/HistoricalDnsResponse.md
 docs/HistoricalDnsResponseV22.md
+docs/HistoricalDnsResponseV24.md
 docs/IPReputationApi.md
 docs/IPWHOISApi.md
 docs/InetNum.md
@@ -93,6 +96,7 @@ docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseDnsResponseV24.md
 docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
 docs/ReverseWhoisV3Response.md
@@ -191,7 +195,9 @@ src/WhoisFreaks.Test/Model/DgaFeaturesTests.cs
 src/WhoisFreaks.Test/Model/DgaScoreTests.cs
 src/WhoisFreaks.Test/Model/DnsBulkRequestTests.cs
 src/WhoisFreaks.Test/Model/DnsEntryV22Tests.cs
+src/WhoisFreaks.Test/Model/DnsEntryV24Tests.cs
 src/WhoisFreaks.Test/Model/DnsRecordTests.cs
+src/WhoisFreaks.Test/Model/DnsRecordV24Tests.cs
 src/WhoisFreaks.Test/Model/DnsResponseTests.cs
 src/WhoisFreaks.Test/Model/DomainAvailabilityItemTests.cs
 src/WhoisFreaks.Test/Model/DomainAvailabilityItemV3Tests.cs
@@ -209,6 +215,7 @@ src/WhoisFreaks.Test/Model/GeoNetworkTests.cs
 src/WhoisFreaks.Test/Model/GeolocationResponseTests.cs
 src/WhoisFreaks.Test/Model/HistoricalDnsResponseTests.cs
 src/WhoisFreaks.Test/Model/HistoricalDnsResponseV22Tests.cs
+src/WhoisFreaks.Test/Model/HistoricalDnsResponseV24Tests.cs
 src/WhoisFreaks.Test/Model/InetNumTests.cs
 src/WhoisFreaks.Test/Model/IpLocationTests.cs
 src/WhoisFreaks.Test/Model/IpReputationResponseTests.cs
@@ -233,6 +240,7 @@ src/WhoisFreaks.Test/Model/ResellerContactV3Tests.cs
 src/WhoisFreaks.Test/Model/ReverseDnsResponseTests.cs
 src/WhoisFreaks.Test/Model/ReverseDnsResponseV22Tests.cs
 src/WhoisFreaks.Test/Model/ReverseDnsResponseV23Tests.cs
+src/WhoisFreaks.Test/Model/ReverseDnsResponseV24Tests.cs
 src/WhoisFreaks.Test/Model/ReverseWhoisCountResponseTests.cs
 src/WhoisFreaks.Test/Model/ReverseWhoisResponseTests.cs
 src/WhoisFreaks.Test/Model/ReverseWhoisV3ResponseTests.cs
@@ -344,7 +352,9 @@ src/WhoisFreaks/Model/DgaFeatures.cs
 src/WhoisFreaks/Model/DgaScore.cs
 src/WhoisFreaks/Model/DnsBulkRequest.cs
 src/WhoisFreaks/Model/DnsEntryV22.cs
+src/WhoisFreaks/Model/DnsEntryV24.cs
 src/WhoisFreaks/Model/DnsRecord.cs
+src/WhoisFreaks/Model/DnsRecordV24.cs
 src/WhoisFreaks/Model/DnsResponse.cs
 src/WhoisFreaks/Model/DomainAvailabilityItem.cs
 src/WhoisFreaks/Model/DomainAvailabilityItemV3.cs
@@ -362,6 +372,7 @@ src/WhoisFreaks/Model/GeoNetwork.cs
 src/WhoisFreaks/Model/GeolocationResponse.cs
 src/WhoisFreaks/Model/HistoricalDnsResponse.cs
 src/WhoisFreaks/Model/HistoricalDnsResponseV22.cs
+src/WhoisFreaks/Model/HistoricalDnsResponseV24.cs
 src/WhoisFreaks/Model/InetNum.cs
 src/WhoisFreaks/Model/IpLocation.cs
 src/WhoisFreaks/Model/IpReputationResponse.cs
@@ -386,6 +397,7 @@ src/WhoisFreaks/Model/ResellerContactV3.cs
 src/WhoisFreaks/Model/ReverseDnsResponse.cs
 src/WhoisFreaks/Model/ReverseDnsResponseV22.cs
 src/WhoisFreaks/Model/ReverseDnsResponseV23.cs
+src/WhoisFreaks/Model/ReverseDnsResponseV24.cs
 src/WhoisFreaks/Model/ReverseWhoisCountResponse.cs
 src/WhoisFreaks/Model/ReverseWhoisResponse.cs
 src/WhoisFreaks/Model/ReverseWhoisV3Response.cs
