@@ -120,7 +120,7 @@ catch (ApiException e)
 
 <a id="typosquatting"></a>
 # **Typosquatting**
-> TyposquattingResponse Typosquatting (string? keyword = null, string? pattern = null, string? pageToken = null)
+> TyposquattingResponse Typosquatting (string? keyword = null, string? pattern = null, string? pageToken = null, bool? includeCombos = null)
 
 Typosquatting Lookup
 
@@ -156,11 +156,12 @@ namespace Example
             var keyword = "whoisfreaks";  // string? |  (optional) 
             var pattern = "whois*";  // string? |  (optional) 
             var pageToken = "pageToken_example";  // string? |  (optional) 
+            var includeCombos = false;  // bool? | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional)  (default to false)
 
             try
             {
                 // Typosquatting Lookup
-                TyposquattingResponse result = apiInstance.Typosquatting(keyword, pattern, pageToken);
+                TyposquattingResponse result = apiInstance.Typosquatting(keyword, pattern, pageToken, includeCombos);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -181,7 +182,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Typosquatting Lookup
-    ApiResponse<TyposquattingResponse> response = apiInstance.TyposquattingWithHttpInfo(keyword, pattern, pageToken);
+    ApiResponse<TyposquattingResponse> response = apiInstance.TyposquattingWithHttpInfo(keyword, pattern, pageToken, includeCombos);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -201,6 +202,7 @@ catch (ApiException e)
 | **keyword** | **string?** |  | [optional]  |
 | **pattern** | **string?** |  | [optional]  |
 | **pageToken** | **string?** |  | [optional]  |
+| **includeCombos** | **bool?** | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. | [optional] [default to false] |
 
 ### Return type
 

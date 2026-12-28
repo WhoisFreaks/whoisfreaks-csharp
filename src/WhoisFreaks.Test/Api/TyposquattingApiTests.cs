@@ -79,7 +79,8 @@ namespace WhoisFreaks.Test.Api
             //string? keyword = null;
             //string? pattern = null;
             //string? pageToken = null;
-            //var response = instance.Typosquatting(keyword, pattern, pageToken);
+            //bool? includeCombos = null;
+            //var response = instance.Typosquatting(keyword, pattern, pageToken, includeCombos);
             //Assert.IsType<TyposquattingResponse>(response);
         }
     }

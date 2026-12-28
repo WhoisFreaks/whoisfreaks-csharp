@@ -65,8 +65,9 @@ namespace WhoisFreaks.Api
         /// <param name="keyword"> (optional)</param>
         /// <param name="pattern"> (optional)</param>
         /// <param name="pageToken"> (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
         /// <returns>TyposquattingResponse</returns>
-        TyposquattingResponse Typosquatting(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?));
+        TyposquattingResponse Typosquatting(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?));
 
         /// <summary>
         /// Typosquatting Lookup
@@ -78,8 +79,9 @@ namespace WhoisFreaks.Api
         /// <param name="keyword"> (optional)</param>
         /// <param name="pattern"> (optional)</param>
         /// <param name="pageToken"> (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
         /// <returns>ApiResponse of TyposquattingResponse</returns>
-        ApiResponse<TyposquattingResponse> TyposquattingWithHttpInfo(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?));
+        ApiResponse<TyposquattingResponse> TyposquattingWithHttpInfo(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?));
         #endregion Synchronous Operations
     }
 
@@ -128,9 +130,10 @@ namespace WhoisFreaks.Api
         /// <param name="keyword"> (optional)</param>
         /// <param name="pattern"> (optional)</param>
         /// <param name="pageToken"> (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TyposquattingResponse</returns>
-        System.Threading.Tasks.Task<TyposquattingResponse> TyposquattingAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<TyposquattingResponse> TyposquattingAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Typosquatting Lookup
@@ -142,9 +145,10 @@ namespace WhoisFreaks.Api
         /// <param name="keyword"> (optional)</param>
         /// <param name="pattern"> (optional)</param>
         /// <param name="pageToken"> (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TyposquattingResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TyposquattingResponse>> TyposquattingWithHttpInfoAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<TyposquattingResponse>> TyposquattingWithHttpInfoAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -528,10 +532,11 @@ namespace WhoisFreaks.Api
         /// <param name="keyword"> (optional)</param>
         /// <param name="pattern"> (optional)</param>
         /// <param name="pageToken"> (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
         /// <returns>TyposquattingResponse</returns>
-        public TyposquattingResponse Typosquatting(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?))
+        public TyposquattingResponse Typosquatting(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?))
         {
-            WhoisFreaks.Client.ApiResponse<TyposquattingResponse> localVarResponse = TyposquattingWithHttpInfo(keyword, pattern, pageToken);
+            WhoisFreaks.Client.ApiResponse<TyposquattingResponse> localVarResponse = TyposquattingWithHttpInfo(keyword, pattern, pageToken, includeCombos);
             return localVarResponse.Data;
         }
 
@@ -542,8 +547,9 @@ namespace WhoisFreaks.Api
         /// <param name="keyword"> (optional)</param>
         /// <param name="pattern"> (optional)</param>
         /// <param name="pageToken"> (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
         /// <returns>ApiResponse of TyposquattingResponse</returns>
-        public WhoisFreaks.Client.ApiResponse<TyposquattingResponse> TyposquattingWithHttpInfo(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?))
+        public WhoisFreaks.Client.ApiResponse<TyposquattingResponse> TyposquattingWithHttpInfo(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?))
         {
             WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
 
@@ -572,6 +578,10 @@ namespace WhoisFreaks.Api
             if (pageToken != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pageToken", pageToken));
+            }
+            if (includeCombos != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "includeCombos", includeCombos));
             }
 
             // authentication (ApiKeyAuth) required
@@ -601,11 +611,12 @@ namespace WhoisFreaks.Api
         /// <param name="keyword"> (optional)</param>
         /// <param name="pattern"> (optional)</param>
         /// <param name="pageToken"> (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TyposquattingResponse</returns>
-        public async System.Threading.Tasks.Task<TyposquattingResponse> TyposquattingAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<TyposquattingResponse> TyposquattingAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            WhoisFreaks.Client.ApiResponse<TyposquattingResponse> localVarResponse = await TyposquattingWithHttpInfoAsync(keyword, pattern, pageToken, cancellationToken).ConfigureAwait(false);
+            WhoisFreaks.Client.ApiResponse<TyposquattingResponse> localVarResponse = await TyposquattingWithHttpInfoAsync(keyword, pattern, pageToken, includeCombos, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -616,9 +627,10 @@ namespace WhoisFreaks.Api
         /// <param name="keyword"> (optional)</param>
         /// <param name="pattern"> (optional)</param>
         /// <param name="pageToken"> (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TyposquattingResponse)</returns>
-        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<TyposquattingResponse>> TyposquattingWithHttpInfoAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<TyposquattingResponse>> TyposquattingWithHttpInfoAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
@@ -649,6 +661,10 @@ namespace WhoisFreaks.Api
             if (pageToken != null)
             {
                 localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pageToken", pageToken));
+            }
+            if (includeCombos != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "includeCombos", includeCombos));
             }
 
             // authentication (ApiKeyAuth) required

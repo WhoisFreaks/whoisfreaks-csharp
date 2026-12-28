@@ -1147,6 +1147,17 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Set true to also return registered domains whose name starts\
+          \ with the keyword, such as googlepay.net for google. Works only with keyword\
+          \ and is ignored with pattern. Send it again with pageToken on every page."
+        explode: true
+        in: query
+        name: includeCombos
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
       responses:
         "200":
           content:
