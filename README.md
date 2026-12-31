@@ -223,6 +223,7 @@ All URIs are relative to `https://api.whoisfreaks.com`, except `DatabaseFileStat
 | DomainAvailabilityApi | [BulkDomainAvailabilityV2](docs/DomainAvailabilityApi.md#bulkdomainavailabilityv2) | POST /v2.0/domain/availability | Bulk Domain Availability Check |
 | DomainAvailabilityApi | [DomainAvailabilityV2](docs/DomainAvailabilityApi.md#domainavailabilityv2) | GET /v2.0/domain/availability | Domain Availability Check with Suggestions |
 | TyposquattingApi | [Typosquatting](docs/TyposquattingApi.md#typosquatting) | GET /v3.0/domain/typos | Typosquatting Lookup |
+| TyposquattingApi | [TyposquattingV31](docs/TyposquattingApi.md#typosquattingv31) | GET /v3.1/domain/typos | Typosquatting Lookup with Variant Type (v3.1) |
 | DomainReputationApi | [DomainReputation](docs/DomainReputationApi.md#domainreputation) | GET /v1/domain/security | Domain Reputation Lookup |
 
 ### IP geolocation and reputation

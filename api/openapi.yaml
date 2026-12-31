@@ -1544,6 +1544,77 @@ paths:
       summary: Typosquatting Lookup
       tags:
       - Typosquatting
+  /v3.1/domain/typos:
+    get:
+      description: "Find registered domains that look like a brand. Same request,\
+        \ results and price as v3.0; v3.1 also returns variantType for each domain,\
+        \ which says what kind of lookalike it is. Pass either keyword or pattern,\
+        \ not both. 5 credits per page."
+      operationId: typosquattingV31
+      parameters:
+      - description: "Brand or label to find lookalike domains for. Pass either keyword\
+          \ or pattern, not both."
+        example: whoisfreaks
+        explode: true
+        in: query
+        name: keyword
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Wildcard search string, where '*' matches any characters. Pass\
+          \ either keyword or pattern, not both."
+        example: whois*
+        explode: true
+        in: query
+        name: pattern
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Token from nextPageToken in the previous response, needed from\
+          \ page 2 onward. Send it with the original keyword or pattern, and send\
+          \ includeCombos again if the first request used it."
+        explode: true
+        in: query
+        name: pageToken
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Set true to also return registered domains whose name starts\
+          \ with the keyword, such as googlepay.net for google. Works only with keyword\
+          \ and is ignored with pattern. Send it again with pageToken on every page."
+        explode: true
+        in: query
+        name: includeCombos
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TyposquattingResponseV3_1'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Invalid API key
+      summary: Typosquatting Lookup with Variant Type (v3.1)
+      tags:
+      - Typosquatting
   /v3.0/subdomains/typos:
     get:
       description: "Find subdomains that carry a typo variant of a brand as one of\
@@ -11056,6 +11127,82 @@ components:
         domains:
           items:
             $ref: '#/components/schemas/TyposquattingDomain'
+          type: array
+      type: object
+    TyposquattingDomainV3_1:
+      additionalProperties: true
+      example:
+        expiryDate: expiryDate
+        variantType: homoglyph
+        lastSeen: lastSeen
+        domainName: domainName
+        createDate: createDate
+        isDropped: true
+      properties:
+        domainName:
+          type: string
+        createDate:
+          type: string
+        expiryDate:
+          type: string
+        lastSeen:
+          type: string
+        isDropped:
+          type: boolean
+        variantType:
+          description: "Kind of lookalike the domain is. typo: a misspelling. keyboard_slip:\
+            \ one letter swapped for the key beside it. homoglyph: looks like the\
+            \ brand, such as 0 for o or a Cyrillic letter in an xn-- name. added_word:\
+            \ the brand plus a word. other_extension: the exact name on any extension.\
+            \ pattern_match: only matches the wildcards of the pattern."
+          enum:
+          - typo
+          - keyboard_slip
+          - homoglyph
+          - added_word
+          - other_extension
+          - pattern_match
+          example: homoglyph
+          type: string
+      type: object
+    TyposquattingResponseV3_1:
+      additionalProperties: true
+      example:
+        totalRecords: 0
+        hasNextPage: true
+        nextPageToken: nextPageToken
+        totalPages: 1
+        domains:
+        - expiryDate: expiryDate
+          variantType: homoglyph
+          lastSeen: lastSeen
+          domainName: domainName
+          createDate: createDate
+          isDropped: true
+        - expiryDate: expiryDate
+          variantType: homoglyph
+          lastSeen: lastSeen
+          domainName: domainName
+          createDate: createDate
+          isDropped: true
+        currentPage: 6
+        status: true
+      properties:
+        status:
+          type: boolean
+        totalRecords:
+          type: integer
+        currentPage:
+          type: integer
+        totalPages:
+          type: integer
+        hasNextPage:
+          type: boolean
+        nextPageToken:
+          type: string
+        domains:
+          items:
+            $ref: '#/components/schemas/TyposquattingDomainV3_1'
           type: array
       type: object
     SslUnitInfo:

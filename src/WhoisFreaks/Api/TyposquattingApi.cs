@@ -82,6 +82,33 @@ namespace WhoisFreaks.Api
         /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
         /// <returns>ApiResponse of TyposquattingResponse</returns>
         ApiResponse<TyposquattingResponse> TyposquattingWithHttpInfo(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?));
+        /// <summary>
+        /// Typosquatting Lookup with Variant Type (v3.1)
+        /// </summary>
+        /// <remarks>
+        /// Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
+        /// <returns>TyposquattingResponseV31</returns>
+        TyposquattingResponseV31 TyposquattingV31(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?));
+
+        /// <summary>
+        /// Typosquatting Lookup with Variant Type (v3.1)
+        /// </summary>
+        /// <remarks>
+        /// Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
+        /// <returns>ApiResponse of TyposquattingResponseV31</returns>
+        ApiResponse<TyposquattingResponseV31> TyposquattingV31WithHttpInfo(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?));
         #endregion Synchronous Operations
     }
 
@@ -149,6 +176,35 @@ namespace WhoisFreaks.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TyposquattingResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<TyposquattingResponse>> TyposquattingWithHttpInfoAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Typosquatting Lookup with Variant Type (v3.1)
+        /// </summary>
+        /// <remarks>
+        /// Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TyposquattingResponseV31</returns>
+        System.Threading.Tasks.Task<TyposquattingResponseV31> TyposquattingV31Async(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Typosquatting Lookup with Variant Type (v3.1)
+        /// </summary>
+        /// <remarks>
+        /// Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </remarks>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TyposquattingResponseV31)</returns>
+        System.Threading.Tasks.Task<ApiResponse<TyposquattingResponseV31>> TyposquattingV31WithHttpInfoAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -682,6 +738,169 @@ namespace WhoisFreaks.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Typosquatting", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Typosquatting Lookup with Variant Type (v3.1) Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
+        /// <returns>TyposquattingResponseV31</returns>
+        public TyposquattingResponseV31 TyposquattingV31(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?))
+        {
+            WhoisFreaks.Client.ApiResponse<TyposquattingResponseV31> localVarResponse = TyposquattingV31WithHttpInfo(keyword, pattern, pageToken, includeCombos);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Typosquatting Lookup with Variant Type (v3.1) Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
+        /// <returns>ApiResponse of TyposquattingResponseV31</returns>
+        public WhoisFreaks.Client.ApiResponse<TyposquattingResponseV31> TyposquattingV31WithHttpInfo(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?))
+        {
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (keyword != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "keyword", keyword));
+            }
+            if (pattern != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pattern", pattern));
+            }
+            if (pageToken != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pageToken", pageToken));
+            }
+            if (includeCombos != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "includeCombos", includeCombos));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v3.1/domain/typos";
+
+            var localVarResponse = this.Client.Get<TyposquattingResponseV31>(localVarPath, localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TyposquattingV31", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Typosquatting Lookup with Variant Type (v3.1) Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TyposquattingResponseV31</returns>
+        public async System.Threading.Tasks.Task<TyposquattingResponseV31> TyposquattingV31Async(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            WhoisFreaks.Client.ApiResponse<TyposquattingResponseV31> localVarResponse = await TyposquattingV31WithHttpInfoAsync(keyword, pattern, pageToken, includeCombos, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Typosquatting Lookup with Variant Type (v3.1) Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+        /// </summary>
+        /// <exception cref="WhoisFreaks.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="keyword">Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pattern">Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. (optional)</param>
+        /// <param name="pageToken">Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. (optional)</param>
+        /// <param name="includeCombos">Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (optional, default to false)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TyposquattingResponseV31)</returns>
+        public async System.Threading.Tasks.Task<WhoisFreaks.Client.ApiResponse<TyposquattingResponseV31>> TyposquattingV31WithHttpInfoAsync(string? keyword = default(string?), string? pattern = default(string?), string? pageToken = default(string?), bool? includeCombos = default(bool?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+
+            WhoisFreaks.Client.RequestOptions localVarRequestOptions = new WhoisFreaks.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = WhoisFreaks.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = WhoisFreaks.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (keyword != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "keyword", keyword));
+            }
+            if (pattern != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pattern", pattern));
+            }
+            if (pageToken != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "pageToken", pageToken));
+            }
+            if (includeCombos != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "includeCombos", includeCombos));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("apiKey")))
+            {
+                localVarRequestOptions.QueryParameters.Add(WhoisFreaks.Client.ClientUtils.ParameterToMultiMap("", "apiKey", this.Configuration.GetApiKeyWithPrefix("apiKey")));
+            }
+
+            // make the HTTP request
+            var localVarPath = "/v3.1/domain/typos";
+
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<TyposquattingResponseV31>(localVarPath, localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TyposquattingV31", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

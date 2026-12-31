@@ -132,7 +132,9 @@ docs/TyposquatSubdomain.md
 docs/TyposquatSubdomainsResponse.md
 docs/TyposquattingApi.md
 docs/TyposquattingDomain.md
+docs/TyposquattingDomainV31.md
 docs/TyposquattingResponse.md
+docs/TyposquattingResponseV31.md
 docs/UpdateFrequencies.md
 docs/WHOISApi.md
 docs/WhoisHistoricalItem.md
@@ -272,7 +274,9 @@ src/WhoisFreaks.Test/Model/TrustSignalsTests.cs
 src/WhoisFreaks.Test/Model/TyposquatSubdomainTests.cs
 src/WhoisFreaks.Test/Model/TyposquatSubdomainsResponseTests.cs
 src/WhoisFreaks.Test/Model/TyposquattingDomainTests.cs
+src/WhoisFreaks.Test/Model/TyposquattingDomainV31Tests.cs
 src/WhoisFreaks.Test/Model/TyposquattingResponseTests.cs
+src/WhoisFreaks.Test/Model/TyposquattingResponseV31Tests.cs
 src/WhoisFreaks.Test/Model/UpdateFrequenciesTests.cs
 src/WhoisFreaks.Test/Model/WhoisHistoricalItemTests.cs
 src/WhoisFreaks.Test/Model/WhoisHistoricalResponseTests.cs
@@ -429,7 +433,9 @@ src/WhoisFreaks/Model/TrustSignals.cs
 src/WhoisFreaks/Model/TyposquatSubdomain.cs
 src/WhoisFreaks/Model/TyposquatSubdomainsResponse.cs
 src/WhoisFreaks/Model/TyposquattingDomain.cs
+src/WhoisFreaks/Model/TyposquattingDomainV31.cs
 src/WhoisFreaks/Model/TyposquattingResponse.cs
+src/WhoisFreaks/Model/TyposquattingResponseV31.cs
 src/WhoisFreaks/Model/UpdateFrequencies.cs
 src/WhoisFreaks/Model/WhoisHistoricalItem.cs
 src/WhoisFreaks/Model/WhoisHistoricalResponse.cs

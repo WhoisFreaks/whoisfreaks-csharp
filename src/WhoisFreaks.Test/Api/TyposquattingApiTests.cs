@@ -83,5 +83,20 @@ namespace WhoisFreaks.Test.Api
             //var response = instance.Typosquatting(keyword, pattern, pageToken, includeCombos);
             //Assert.IsType<TyposquattingResponse>(response);
         }
+
+        /// <summary>
+        /// Test TyposquattingV31
+        /// </summary>
+        [Fact]
+        public void TyposquattingV31Test()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string? keyword = null;
+            //string? pattern = null;
+            //string? pageToken = null;
+            //bool? includeCombos = null;
+            //var response = instance.TyposquattingV31(keyword, pattern, pageToken, includeCombos);
+            //Assert.IsType<TyposquattingResponseV31>(response);
+        }
     }
 }
